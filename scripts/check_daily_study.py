@@ -16,7 +16,7 @@ class Page(HTMLParser):
         values = dict(attrs)
         if values.get('id') in {'assets', 'seed-archive', 'questions-pdf', 'answers-pdf', 'exam-builder', 'embedded-records'}:
             raise ValueError('A private payload slot was published')
-        if tag in {'a', 'link', 'script'}:
+        if tag in {'a', 'link', 'script', 'img'}:
             url = values.get('href') or values.get('src') or ''
             if url.lower().startswith('data:') or '/releases/download/' in url:
                 raise ValueError('Packaged asset link in public room')
@@ -70,6 +70,25 @@ def validate():
     for f in DAILY.rglob('*'):
         if f.is_file() and (f.relative_to(DAILY).as_posix() not in allowed or EMBEDDED.search(f.read_bytes())):
             raise ValueError('Unexpected public file or embedded download: ' + str(f))
+
+    # Version previews are outside the study rooms and use rendered screens.
+    for preview in sorted((SITE / 'previews').glob('daily-*')):
+        parser = Page()
+        parser.directory = preview
+        parser.feed((preview / 'index.html').read_text(encoding='utf-8'))
+        for file in preview.rglob('*'):
+            if not file.is_file():
+                continue
+            raw = file.read_bytes()
+            if file.suffix in {'.html', '.css', '.js'} and not EMBEDDED.search(raw):
+                continue
+            if file.suffix in {'.jpg', '.jpeg'} and raw.startswith(bytes.fromhex('FFD8FF')) and raw.endswith(bytes.fromhex('FFD9')):
+                continue
+            if file.suffix == '.png' and raw.startswith(bytes.fromhex('89504E470D0A1A0A')):
+                continue
+            if file.suffix == '.webp' and raw[:4] == b'RIFF' and raw[8:12] == b'WEBP':
+                continue
+            raise ValueError('Unexpected file or embedded download in daily preview: ' + str(file))
 
 
 if __name__ == '__main__':

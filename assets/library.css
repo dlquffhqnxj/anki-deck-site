@@ -240,6 +240,14 @@ main:focus { outline: none; }
 .study-home-actions { display: flex; flex-wrap: wrap; gap: 7px; }
 .home-shortcuts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 12px 24px; margin-bottom: 16px; }
 .home-shortcuts nav { padding: 0 0 12px; border-bottom: 1px solid var(--line); scroll-margin-top: 5rem; }
+/* Latest daily release preview with real study screens. */
+.daily-edition-preview { display: inline-flex; align-items: center; gap: 10px; margin-top: 10px; }
+.daily-edition-preview strong, .daily-edition-preview small { display: block; }
+.daily-edition-preview strong { font-size: .94rem; }
+.daily-edition-preview small { font-size: .84rem; color: var(--muted); }
+.daily-edition-preview:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.daily-edition-shots { display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0; }
+.daily-edition-shots img { border: 1px solid var(--line); border-radius: 3px; background: white; object-fit: contain; }
 .home-shortcuts h2 { margin-bottom: 7px; font-size: 1rem; }
 .home-shortcut-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
 

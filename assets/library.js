@@ -154,6 +154,13 @@
               <a class="button" href="daily/electrical/">전기기사 데일리</a>
               <a class="button" href="daily/jlpt/">JLPT 데일리</a>
             </div>
+            <a class="daily-edition-preview" href="previews/daily-2026-12-02/">
+              <span class="daily-edition-shots" aria-hidden="true">
+                <img src="previews/daily-2026-12-02/screens/rc-1000.jpg" alt="" width="59" height="38">
+                <img src="previews/daily-2026-12-02/screens/n2-exam.jpg" alt="" width="34" height="38">
+              </span>
+              <span><strong>12월 2일 업데이트 미리보기</strong><small>전기기사 회로 실험 · JLPT 모의시험과 오답 복습</small></span>
+            </a>
           </nav>
           <nav id="tools" aria-labelledby="tools-title">
             <h2 id="tools-title">번역·덱 제작</h2>

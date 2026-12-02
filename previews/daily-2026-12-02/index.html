@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="전기기사 DAY 001 v1.5.0-RC1의 가상실험과 JLPT 데일리 v1.3.0 R2의 모의시험·오답 복습을 실제 학습 화면으로 살펴보세요.">
+  <title>데일리 학습실 업데이트 · 2026년 12월 2일</title>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="preview.css">
+  <script src="preview.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="../../"><img src="../../favicon.svg" alt="" width="29" height="29"> Anki 학습 홈</a>
+    <nav aria-label="미리보기 메뉴">
+      <a href="#electrical">전기기사</a><a href="#jlpt">JLPT</a>
+      <button type="button" class="print-control" hidden>인쇄 · PDF 저장</button>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <header class="intro">
+    <time datetime="2026-12-02">2026년 12월 2일</time>
+    <h1>데일리 학습실 업데이트</h1>
+    <p>전기기사의 충전 곡선을 비교하고 JLPT 모의시험과 오답 복습을 살펴보세요. 화면을 누르면 크게 볼 수 있습니다.</p>
+  </header>
+
+  <section class="subject electrical" id="electrical" aria-labelledby="ee-heading">
+    <div class="section-head">
+      <div><div class="title-row"><h2 id="ee-heading">전기기사 데일리</h2><span class="version">v1.5.0-RC1</span></div>
+      <p>DAY 001 · 5과목 · 핵심 개념 50개 · 정규 문제 100개 · 별도 변형 8개</p></div>
+      <a class="room-link" href="../../daily/electrical/">전기기사 공개 학습실 · v1.3.0-RC1</a>
+    </div>
+    <p class="print-note print-lead"><strong>RC 충전 곡선 비교</strong> · 전원 10 V, 커패시터 1,000 µF에서 저항만 바꿔 충전 시작 1초 후의 전압을 읽었습니다.</p>
+    <div class="print-panels rc-print" aria-hidden="true">
+      <figure><img src="screens/rc-1000.jpg" alt=""><figcaption>저항 1 kΩ · 시정수 1초 · 1초 후 전압 6.32 V</figcaption></figure>
+      <figure><img src="screens/rc-2000.jpg" alt=""><figcaption>저항 2 kΩ · 시정수 2초 · 1초 후 전압 3.93 V</figcaption></figure>
+    </div>
+    <div class="cards">
+      <figure class="card" data-gallery>
+        <figcaption><h3>저항에 따라 달라지는 충전 곡선</h3><p>전원 10 V, 커패시터 1,000 µF에서 저항만 바꿨습니다. 두 화면의 커서는 모두 충전 시작 1초에 놓여 있습니다.</p></figcaption>
+        <div class="image-stage ee-stage">
+          <a class="image-link" data-enlarge href="screens/rc-1000.jpg" aria-label="RC 충전 곡선 크게 보기">
+            <img data-current-image src="screens/rc-1000.jpg" alt="저항 1 kΩ의 실제 전압 곡선. 1초에서 커서가 6.3212 V를 가리킨다." width="1023" height="726">
+            <span class="zoom-mark" aria-hidden="true">확대</span>
+          </a>
+        </div>
+        <div class="card-foot">
+          <div class="switches" aria-label="비교할 저항">
+            <a href="screens/rc-1000.jpg" data-view data-note="시정수 1초 · 1초 후 전압 6.32 V" data-alt="저항 1 kΩ의 실제 전압 곡선. 1초에서 커서가 6.3212 V를 가리킨다." aria-current="true">1 kΩ</a>
+            <a href="screens/rc-2000.jpg" data-view data-note="시정수 2초 · 1초 후 전압 3.93 V" data-alt="저항 2 kΩ의 실제 전압 곡선. 1초에서 커서가 3.9347 V를 가리킨다.">2 kΩ</a>
+          </div>
+          <p class="reading" data-caption aria-live="polite">시정수 1초 · 1초 후 전압 6.32 V</p>
+          <p class="print-note">1 kΩ → 2 kΩ에서 시정수는 1초 → 2초, 1초 후 전압은 6.32 V → 3.93 V입니다.</p>
+        </div>
+      </figure>
+      <figure class="card">
+        <figcaption><h3>개념끼리 이어 보는 연결도</h3><p>‘3상 전력과 선로손실’을 중심에 두면 송전단과 수전단, 평형 3상전력 등 연관 개념 7개가 한 화면에 모입니다.</p></figcaption>
+        <div class="image-stage ee-stage map-stage">
+          <a class="image-link" data-enlarge href="screens/concept-map.jpg" aria-label="전기기사 개념 연결도 크게 보기">
+            <img src="screens/concept-map.jpg" alt="3상 전력과 선로손실 주위로 7개 연관 개념이 연결된 실제 지도" width="1023" height="477">
+            <span class="zoom-mark" aria-hidden="true">확대</span>
+          </a>
+        </div>
+        <div class="card-foot text-foot">학습실에서 개념을 선택하면 그 개념을 중심으로 지도가 다시 그려집니다. 관련 문항으로도 이동할 수 있습니다.</div>
+      </figure>
+    </div>
+    <dl class="changes">
+      <div><dt>v1.3.0</dt><dd>개념과 관련 문제를 연결했습니다. 100문항·150분 CBT와 D+1·3·7·14·30일 누적 복습을 제공합니다.</dd></div>
+      <div><dt>v1.4.0</dt><dd>v1.3.1에서 보완한 필기 출제기준을 통합했습니다. 150개 학습 항목을 직접 대응 98개와 선행·연관 52개로 표시합니다. 확신도가 낮은 문제와 오답을 우선 복습하고, 별도 변형 8개를 연습할 수 있습니다.</dd></div>
+      <div><dt>v1.5.0-RC1</dt><dd>RC·RL 과도응답, RLC 공진, 변압기, 3상 송전, 보드선도 등 가상실험 12개를 추가했습니다. 값을 바꾸거나 그래프의 한 지점을 읽고, 계산값을 CSV로 저장할 수 있습니다. APKG·TSV·XLSX와 PDF 4종은 v1.4.0-RC1 자료를 사용합니다.</dd></div>
+    </dl>
+    <p class="print-note print-address">전체 화면과 저항 비교 · <a href="https://dlquffhqnxj.github.io/anki-deck-site/previews/daily-2026-12-02/#electrical">전기기사 웹 미리보기</a></p>
+  </section>
+
+  <section class="subject japanese" id="jlpt" aria-labelledby="jp-heading">
+    <div class="section-head">
+      <div><div class="title-row"><h2 id="jp-heading">JLPT 데일리</h2><span class="version">학습실 v1.3.0 · R2</span></div>
+      <p>12월 2일 회차 원고 v1.2.2 · N1·N2·N3 각 100문항</p></div>
+      <a class="room-link" href="../../daily/jlpt/">JLPT 공개 학습실 · v1.2.2 R1</a>
+    </div>
+    <div class="cards">
+      <figure class="card">
+        <figcaption><h3>시간을 재고 푸는 필기 모의시험</h3><p>N2의 첫 문항입니다. 남은 시간과 응답 수를 보며 문항을 이동하고, 교시를 제출한 뒤 정답률과 해설을 확인합니다.</p></figcaption>
+        <div class="image-stage jp-stage">
+          <a class="image-link" data-enlarge href="screens/n2-exam.jpg" aria-label="JLPT N2 모의시험 크게 보기">
+            <img src="screens/n2-exam.jpg" alt="N2 시험 시작 화면. 75문항, 남은 시간 105분과 첫 번째 한자 읽기 문제 및 네 개의 보기가 보인다." width="810" height="906">
+            <span class="zoom-mark" aria-hidden="true">확대</span>
+          </a>
+        </div>
+        <div class="card-foot text-foot">N1은 70문항·110분, N2는 75문항·105분입니다. N3는 어휘 35문항·30분과 문법·독해 39문항·70분으로 나눕니다.</div>
+      </figure>
+      <figure class="card" data-gallery>
+        <figcaption><h3>답을 가리고 다시 푸는 독해</h3><p>‘피팅룸 접수’ 한 문항의 복습 과정입니다. 보기로 다시 답한 뒤, 해설의 근거가 지문 어디에 있는지 확인할 수 있습니다.</p></figcaption>
+        <div class="image-stage jp-stage">
+          <a class="image-link" data-enlarge href="screens/n2-retry.jpg" aria-label="JLPT 오답 복습 화면 크게 보기">
+            <img data-current-image src="screens/n2-retry.jpg" alt="정답이 숨겨진 N2 독해 재도전. 번호 표시 후 7분이 지난 상황을 묻는 문제와 네 개의 보기" width="810" height="771">
+            <span class="zoom-mark" aria-hidden="true">확대</span>
+          </a>
+        </div>
+        <div class="card-foot">
+          <div class="switches" aria-label="복습 단계">
+            <a href="screens/n2-retry.jpg" data-view data-note="틀린 문제와 헷갈림으로 표시한 문제를 다시 풉니다." data-alt="정답이 숨겨진 N2 독해 재도전. 번호 표시 후 7분이 지난 상황을 묻는 문제와 네 개의 보기" aria-current="true">다시 풀기</a>
+            <a href="screens/n2-feedback.jpg" data-view data-note="채점하면 정답과 결정적 표현이 나타납니다. 첫 답과 재도전 답은 따로 기록합니다." data-alt="재도전 채점 화면. 정답 3번, 5분이 지나면 매장 중앙에서 번호를 다시 받아야 한다는 해설">채점 후</a>
+            <a href="screens/n2-evidence.jpg" data-view data-note="‘5분이 지나면 중앙에서 번호를 다시 받아야 한다’는 구절을 원문에서 확인합니다." data-alt="피팅룸 안내 지문에서 접수 시간을 넘긴 경우의 일본어 근거 문장을 노란색으로 강조한 화면">원문 근거</a>
+          </div>
+          <p class="reading" data-caption aria-live="polite">틀린 문제와 헷갈림으로 표시한 문제를 다시 풉니다.</p>
+        </div>
+      </figure>
+    </div>
+    <div class="print-panels" aria-hidden="true">
+      <figure><img src="screens/n2-feedback.jpg" alt=""><figcaption>재도전 채점 · 정답과 결정적 표현</figcaption></figure>
+      <figure><img src="screens/n2-evidence.jpg" alt=""><figcaption>원문 근거 · 제한시간을 넘긴 경우</figcaption></figure>
+    </div>
+    <details class="try">
+      <summary>‘피팅룸 접수’ 한 문항 직접 풀기</summary>
+      <div class="try-body">
+        <div class="passage"><h3 lang="ja">試着室の受付</h3>
+          <p lang="ja">当店では混雑時、<ruby>試着室<rt>しちゃくしつ</rt></ruby>の前ではなく売場中央で順番を受け付けます。係に商品を見せ、番号の書かれた紙をお受け取りください。番号が表示されたら試着室にお越しください。表示から五分以内なら案内できますが、<span data-evidence>それを過ぎた場合は中央で取り直す必要があります</span>。別の色が試したいときは、順番を取り直さずに係にお申し出ください。ただし、一度に試着室に持ち込めるのは三点までです。ほかの商品は売場へお戻しください。</p>
+        </div>
+        <form id="sample-quiz">
+          <fieldset><legend lang="ja">混雑時にすでに番号の表示から七分たった人は、試着するにはどうすればよいか。</legend>
+            <label><input type="radio" name="choice" value="0" required><span lang="ja">係に別の色を持ってきてほしいと伝えればよい。</span></label>
+            <label><input type="radio" name="choice" value="1"><span lang="ja">そのまま<ruby>試着室<rt>しちゃくしつ</rt></ruby>へ行き、番号の紙を見せる。</span></label>
+            <label><input type="radio" name="choice" value="2"><span lang="ja">売場の中央でもう一度番号を受け取る。</span></label>
+            <label><input type="radio" name="choice" value="3"><span lang="ja">試す服を三点に減らせば、番号は取り直さなくてよい。</span></label>
+          </fieldset>
+          <button class="grade" type="submit" hidden>채점하기</button><button class="reset" type="reset" hidden>다시 풀기</button>
+          <p id="sample-result" role="status" aria-live="polite"></p>
+          <noscript><p>위의 ‘채점 후’와 ‘원문 근거’에서 정답과 해설을 볼 수 있습니다.</p></noscript>
+        </form>
+      </div>
+    </details>
+    <p class="edition-note">필기 모의시험은 영역별 정답 수·정답률·미응답 수를 보여줍니다. 복습 기록에는 첫 답, 최근 재도전 답, 재도전 횟수가 남습니다.</p>
+    <p class="edition-note">R2에서 바뀐 파일은 통합 학습실 HTML입니다. 회차 원고와 APKG·PDF 등 8개 파일은 R1과 같습니다. 12월 2일 모의시험용 보충 4문항은 정규 300문항과 별도로 들어 있습니다.</p>
+    <p class="print-note print-address">문항 직접 풀기 · <a href="https://dlquffhqnxj.github.io/anki-deck-site/previews/daily-2026-12-02/#jlpt">JLPT 웹 미리보기</a></p>
+  </section>
+</main>
+<footer class="wrap page-foot">화면 출처 · 전기기사 DAY 001 v1.5.0-RC1 · JLPT 데일리 학습실 v1.3.0 R2 / 2026년 12월 2일</footer>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-top"><h2 id="viewer-title">화면 크게 보기</h2><button type="button" id="viewer-close">닫기</button></div>
+  <img id="viewer-image" alt=""><p id="viewer-caption"></p>
+</dialog>
+</body></html>
