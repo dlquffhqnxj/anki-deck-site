@@ -12,9 +12,12 @@
 
 [전기기사](daily/electrical/)는 DAY별 개념·문제·CBT·누적 복습을, [JLPT](daily/jlpt/)는 날짜별 N1·N2·N3 연습과 해설을 제공합니다. 각 폴더의 editions.json이 공개 회차 목록입니다. 새 회차는 같은 주소에 나타나고, 개인 기록은 해당 브라우저에 저장됩니다. 기존 파일의 내 기록 메뉴에서 백업한 뒤 웹 학습실에서 복원할 수 있습니다. 전체 자료 ZIP과 빌더는 비공개 제작 저장소의 회차별 Releases에 보관합니다.
 
-## 독립 웹 덱 제작기
+## 번역·덱 제작
 
-누적 덱 제작, 학습 기록으로 혼동 문제 만들기, 버전별 문항 검수는 독립 제작기에서 이용할 수 있습니다. 업데이트 때도 같은 주소를 사용합니다. [제작기 열기](https://dlquffhqnxj.github.io/anki-deck-site/deck-maker/) · [사용법](deck-maker/README.md) · [제작기 버전 이력](deck-maker/CHANGELOG.md)
+| 도구 | 하는 일 | 안내 |
+| --- | --- | --- |
+| [문결 · 한↔일 번역](https://dlquffhqnxj.github.io/anki-deck-site/munkyeol/) | 비즈니스 한·일 번역, 문장 교정, 보고서·주보 작성과 예문·단어 관리 | [사용법·버전 이력](munkyeol/README.md) |
+| [Anki 덱 제작기](https://dlquffhqnxj.github.io/anki-deck-site/deck-maker/) | 노트 누적 편집, 카드 앞·뒷면 미리보기, APKG 제작과 이전 제작본 비교 | [사용법](deck-maker/README.md) · [버전 이력](deck-maker/CHANGELOG.md) |
 
 ## 버전별 미리보기
 

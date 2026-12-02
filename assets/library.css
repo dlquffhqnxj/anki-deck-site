@@ -238,6 +238,10 @@ main:focus { outline: none; }
 .study-home-card h2 { font-size: clamp(1.15rem, 2.4vw, 1.35rem); }
 .study-home-card p { margin-top: 3px; color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; }
 .study-home-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+.home-shortcuts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 12px 24px; margin-bottom: 16px; }
+.home-shortcuts nav { padding: 0 0 12px; border-bottom: 1px solid var(--line); scroll-margin-top: 5rem; }
+.home-shortcuts h2 { margin-bottom: 7px; font-size: 1rem; }
+.home-shortcut-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
 
 .detail-actions, .card-links, .release-links, .preview-actions, .sample-controls {
   display: flex;

@@ -17,6 +17,10 @@ def check():
     index = json.loads(raw)
     expected_js = f'window.ANKI_LIBRARY = {raw.rstrip()};\n'
     errors = []
+    home = (ROOT / 'assets/library.js').read_text(encoding='utf-8')
+    for path in ('daily/electrical', 'daily/jlpt', 'munkyeol', 'deck-maker'):
+        if f'href="{path}/"' not in home or not (ROOT / path / 'index.html').is_file():
+            errors.append(f'Missing home shortcut or app entry for {path}/')
     if (ROOT / 'assets/library-data.js').read_text(encoding='utf-8') != expected_js:
         errors.append('assets/library-data.js differs from data/library.json')
     for filename in ('index.html', 'deck.html', 'preview.html', 'releases.html', 'trial.html', 'guide.html', 'assets/library-guide.js', 'assets/library-guide.css'):

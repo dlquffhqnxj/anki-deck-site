@@ -147,7 +147,22 @@
           <h1 id="today-study-title">오늘의 학습</h1>
           <p>이 브라우저에 저장된 풀이를 이어서 볼 수 있어요.</p>
         </header>
-        <nav class="study-home-actions" aria-label="데일리 학습실"><a class="button" href="daily/electrical/">전기기사 데일리</a> <a class="button" href="daily/jlpt/">JLPT 데일리</a></nav>
+        <div class="home-shortcuts">
+          <nav aria-labelledby="daily-title">
+            <h2 id="daily-title">데일리 학습실</h2>
+            <div class="home-shortcut-links">
+              <a class="button" href="daily/electrical/">전기기사 데일리</a>
+              <a class="button" href="daily/jlpt/">JLPT 데일리</a>
+            </div>
+          </nav>
+          <nav id="tools" aria-labelledby="tools-title">
+            <h2 id="tools-title">번역·덱 제작</h2>
+            <div class="home-shortcut-links">
+              <a class="button" href="munkyeol/">문결 · 한↔일 번역</a>
+              <a class="button" href="deck-maker/">Anki 덱 제작기</a>
+            </div>
+          </nav>
+        </div>
         <div class="study-home-grid" id="study-home-courses"></div>
       </section>
       <section class="catalog-section" id="decks" aria-labelledby="deck-list-title">
