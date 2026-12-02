@@ -203,6 +203,7 @@
         return `<a href="${url}"${course.id === bank.id ? ' aria-current="page"' : ''}>${esc(course.name)}</a>`;
       }).join('')}
     </nav>
+    <nav class="lab-subjects" aria-label="데일리 학습실"><a href="daily/electrical/">전기기사 데일리</a> <a href="daily/jlpt/">JLPT 데일리</a></nav>
     <div class="lab-tabs" role="group" aria-label="학습 체험 화면">
       ${[['practice','문제 풀이'],['progress','성장 기록']].map(([key,text])=>`<button data-view="${key}" aria-pressed="${view===key}">${text}</button>`).join('')}
     </div>

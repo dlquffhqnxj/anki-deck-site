@@ -1,0 +1,22 @@
+[
+  {
+    "id": "2026-12-01",
+    "date": "2026-12-01",
+    "version": "v1.2.0",
+    "revision": "r3",
+    "file": "editions/2026-12-01-r3.json",
+    "sha256": "e0f4d21768a16defb875a47db480ed0a76011d408d7a57ac4b472bfa1ad16af2",
+    "questions": 300,
+    "release": "daily-jlpt-20261201-v1.2.0-r3"
+  },
+  {
+    "id": "2026-12-02",
+    "date": "2026-12-02",
+    "version": "v1.2.2",
+    "revision": "r1",
+    "file": "editions/2026-12-02-r1.json",
+    "sha256": "a22fe6ad3cb877d493027cde8a54d0c8c9d605301cfaf0f008d066dbe04ddc5c",
+    "questions": 300,
+    "release": "daily-jlpt-20261202-v1.2.2-r1"
+  }
+]

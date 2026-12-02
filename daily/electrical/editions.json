@@ -1,0 +1,14 @@
+[
+  {
+    "id": "day001",
+    "date": "2026-12-02",
+    "version": "V1.3.0-RC1",
+    "revision": "rc1",
+    "file": "editions/day001-rc1.json",
+    "sha256": "b4aba3efc37604e3ea5780eae97fda07b238858c3f2c5c6f6b3f2a660c956146",
+    "questions": 100,
+    "release": "daily-electrical-day001-v1.3.0-rc1",
+    "day": 1,
+    "concepts": 50
+  }
+]

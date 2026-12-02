@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#152b2a">
+<meta name="description" content="N1·N2·N3 매일 연습문제와 해설, 어휘·문법 복습을 날짜별로 이어가는 학습실">
+<title>JLPT 데일리 학습실</title>
+
+
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#study-main">학습 영역으로 건너뛰기</a>
+<header class="site-top" id="top">
+  <div class="frame site-nav">
+    <div class="brand"><span class="brand-symbol" lang="ja" aria-hidden="true">習</span><span>JLPT 데일리</span></div>
+    <nav aria-label="플랫폼 기능">
+      <a class="daily-home" href="../../">학습 홈</a><button type="button" id="format-open">제작 기준</button>
+      <button type="button" id="record-open">내 기록</button>
+    </nav>
+  </div>
+</header>
+
+<div class="frame hero">
+  <div class="hero-copy">
+    <h1>JLPT 데일리 학습실</h1>
+    <p>매일 한 회차씩 풀고, 문제 해석과 선지별 해설로 복습하세요.</p>
+  </div>
+  <div class="hero-actions">
+    <button type="button" class="secondary" id="files-open">학습 자료</button>
+    <button type="button" class="primary" data-add-edition><span aria-hidden="true">＋</span> 회차 추가</button>
+  </div>
+</div>
+
+<div class="frame shell">
+  <aside class="rail" aria-label="회차 선택">
+    <section class="sidebar">
+      <div class="sidebar-head"><h2>학습 회차</h2><span id="date-count"></span></div>
+      <label class="sr-only" for="date-search">회차 날짜 찾기</label>
+      <input id="date-search" type="search" placeholder="날짜 검색" autocomplete="off">
+      <nav id="dates" class="date-list" aria-label="학습 회차 목록"></nav>
+      <p id="no-dates" class="hint" hidden>해당 날짜의 회차가 없습니다.</p>
+    </section>
+  </aside>
+
+  <main id="study-main" tabindex="-1">
+    <noscript><p class="notice">HTML 파일을 브라우저로 열어 JavaScript를 실행하면 학습할 수 있습니다.</p></noscript>
+    <div id="save-warning" class="notice" role="status" hidden></div>
+    <section class="session-head" aria-label="선택한 회차와 진도">
+      <div class="session-title">
+        <div><p class="session-day"><time id="edition-date" >회차 불러오는 중</time></p>
+          <h2 id="edition-heading">JLPT 데일리</h2><p id="edition-version" class="session-version"></p></div>
+        <div class="session-total"><span>회차 진도</span><strong id="edition-progress">0 / 300</strong><progress id="progress-bar" value="0" max="300" aria-label="회차의 응답 진도"></progress></div>
+      </div>
+      <div class="controls levels" role="group" aria-label="급수 선택" id="levels"></div>
+    </section>
+
+    <div class="sticky">
+      <div class="toolbar">
+        <nav class="tabs" aria-label="학습 메뉴">
+          <button type="button" data-view="core" aria-current="page">문법·독해</button>
+          <button type="button" data-view="vquiz">문자·어휘</button>
+          <button type="button" data-view="words">주요 단어</button>
+          <button type="button" data-view="grammar">주요 문법</button>
+          <button type="button" data-view="anki">Anki 미리보기</button>
+        </nav>
+      </div>
+    </div>
+    <div id="view"></div>
+  </main>
+</div>
+
+<dialog id="import-dialog" aria-labelledby="import-title">
+  <div class="dialog-head"><h2 id="import-title">회차 추가</h2><form method="dialog"><button type="submit">닫기</button></form></div>
+  <p>JLPT 일일 제작 ZIP이나 학습 HTML을 넣으면 날짜별로 등록됩니다. 이전에 푼 회차는 <strong>기록 포함 HTML</strong>로 넣으세요.</p>
+  <label id="upload-zone" class="upload-zone" for="edition-files">
+    <strong>파일 선택</strong><span>여러 날짜의 ZIP·HTML을 한 번에 등록할 수 있습니다.</span>
+  </label>
+  <input type="file" id="edition-files" class="sr-only" accept=".zip,.html,.htm" multiple aria-label="회차 파일 선택">
+  <div id="import-status" class="import-status" role="status" aria-live="polite"></div>
+</dialog>
+
+<dialog id="records" aria-labelledby="record-title">
+  <div class="dialog-head"><h2 id="record-title">내 기록</h2><form method="dialog"><button type="submit">닫기</button></form></div>
+  <div id="record-body"></div>
+  <div class="dialog-section">
+    <h3>현재 회차 결과</h3>
+    <div class="record-actions">
+      <button type="button" data-export-csv="core">문법·독해 CSV</button>
+      <button type="button" data-export-csv="vquiz">문자·어휘 CSV</button>
+    </div>
+  </div>
+  <div class="dialog-section">
+    <h3>회차와 기록 옮기기</h3>
+    <p class="hint">회차 문제와 학습 기록을 백업 ZIP으로 저장합니다. 다른 브라우저에서 받으려면 백업 ZIP을 불러오세요.</p>
+    <div class="record-actions">
+      <button class="primary" type="button" id="backup-save">학습 백업 저장</button>
+      <button type="button" id="backup-open">백업 불러오기</button>
+    </div>
+    <p id="backup-status" class="hint" role="status"></p>
+  </div>
+</dialog>
+
+<dialog id="files-dialog" aria-labelledby="files-title">
+  <div class="dialog-head"><h2 id="files-title">학습 자료</h2><form method="dialog"><button type="submit">닫기</button></form></div>
+  <p id="files-date" class="hint"></p>
+  <div id="file-actions"></div>
+  <p id="download-status" class="hint" role="status"></p>
+</dialog>
+
+<dialog id="format-dialog" aria-labelledby="format-title">
+  <div class="dialog-head"><h2 id="format-title">일일 제작 기준</h2><form method="dialog"><button type="submit">닫기</button></form></div>
+  <p>12월 2일자부터 적용하는 기준입니다. 문항 수는 일일 학습 분량이고, 유형과 독해 분량은 JLPT 공식 안내를 따릅니다.</p>
+  <ol id="format-rules" class="format-rules"></ol>
+  
+  <div class="format-action">
+    <label for="request-date">제작할 날짜</label><input id="request-date" type="date" required>
+    <button type="button" class="primary" id="request-copy">제작 요청문 복사</button>
+  </div>
+  <textarea id="request-text" aria-label="복사용 제작 요청문" readonly hidden rows="7"></textarea>
+  <p id="format-status" class="hint" role="status"></p>
+</dialog>
+<p id="flash" class="sr-only" role="status" aria-live="polite"></p>
+<div id="print-area" hidden></div>
+<button type="button" class="back-top" id="back-top" aria-label="맨 위로 이동" hidden>맨 위</button>
+<footer class="frame page-footer"><span>JLPT 데일리 학습실 v1.2.2</span><span>자체 제작 연습문제 · 브라우저에 학습 기록 저장</span></footer>
+<script type="application/json" id="exam-profile">{
+  "id": "jlpt-daily-exam-style-1",
+  "starts": "2026-12-02",
+  "lengthTolerancePercent": 15,
+  "n2Vocabulary": {
+    "한자 읽기": 8,
+    "표기(한자 쓰기)": 8,
+    "단어 형성": 8,
+    "문맥 규정": 10,
+    "유의 표현": 8,
+    "용법": 8
+  },
+  "reading": {
+    "N1": {"내용 이해 · 짧은 글": 200, "내용 이해 · 중간 글": 500, "내용 이해 · 긴 글": 1000, "통합 이해": 600, "주장 이해 · 긴 글": 1000, "정보 검색": 700},
+    "N2": {"내용 이해 · 짧은 글": 200, "내용 이해 · 중간 글": 500, "통합 이해": 600, "주장 이해 · 긴 글": 900, "정보 검색": 700},
+    "N3": {"내용 이해 · 짧은 글": [150, 200], "내용 이해 · 중간 글": 350, "내용 이해 · 긴 글": 550, "정보 검색": 600}
+  },
+  "workbook": "https://www.jlpt.jp/samples/sampleindex.html"
+}
+</script>
+
+
+
+
+
+
+<script src="../vendor/jszip.min.js"></script>
+<script src="../catalog.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

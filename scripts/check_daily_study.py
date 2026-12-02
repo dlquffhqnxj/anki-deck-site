@@ -1,0 +1,76 @@
+"""Validate daily study rooms, published edition hashes and the public-file boundary."""
+from collections import Counter
+from hashlib import sha256
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+import re
+
+SITE = Path(__file__).resolve().parents[1]
+DAILY = SITE / 'daily'
+EMBEDDED = re.compile(rb'(?:UEsDB|JVBERi0)[A-Za-z0-9+/=]{80}|data:[^,"\s]{1,100};base64,[A-Za-z0-9+/=]{60}', re.I)
+
+
+class Page(HTMLParser):
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        if values.get('id') in {'assets', 'seed-archive', 'questions-pdf', 'answers-pdf', 'exam-builder', 'embedded-records'}:
+            raise ValueError('A private payload slot was published')
+        if tag in {'a', 'link', 'script'}:
+            url = values.get('href') or values.get('src') or ''
+            if url.lower().startswith('data:') or '/releases/download/' in url:
+                raise ValueError('Packaged asset link in public room')
+            if url and not url.startswith(('#', 'https://')) and not (self.directory / url.split('#')[0]).exists():
+                raise ValueError('Missing public page resource: ' + url)
+
+
+def validate():
+    allowed = {'catalog.js', 'vendor/jszip.min.js', 'vendor/mathjax-tex-svg.js',
+               'vendor/JSZip-LICENSE.md', 'vendor/MathJax-LICENSE.txt', 'vendor/pako-LICENSE.txt'}
+    for room in ['electrical', 'jlpt']:
+        folder = DAILY / room
+        for name in ['index.html', 'editions.json', 'study.js', 'style.css']:
+            allowed.add(room + '/' + name)
+        parser = Page()
+        parser.directory = folder
+        parser.feed((folder / 'index.html').read_text())
+        rows = json.loads((folder / 'editions.json').read_bytes())
+        keys, tags = set(), set()
+        for row in rows:
+            key = row['id']
+            if key in keys or row['release'] in tags or not re.fullmatch(r'daily-[a-z0-9.-]+', row['release']):
+                raise ValueError('Duplicate edition or invalid release tag')
+            keys.add(key)
+            tags.add(row['release'])
+            expected = 'editions/' + key + '-' + row['revision'] + '.json'
+            if row['file'] != expected or not re.fullmatch(r'editions/[a-z0-9.-]+\.json', expected):
+                raise ValueError('Invalid edition path')
+            raw = (folder / expected).read_bytes()
+            data = json.loads(raw)
+            if sha256(raw).hexdigest() != row['sha256'] or (data['version'], data['date']) != (row['version'], row['date']):
+                raise ValueError('Catalog differs from edition ' + key)
+            if room == 'jlpt':
+                questions = data['quizzes']['core'] + data['quizzes']['vquiz']
+                counts = Counter(q['level'] for q in questions)
+                assert key == data['date'] and counts == {'N1':100, 'N2':100, 'N3':100}, key
+                answer = 'correct'
+            else:
+                questions = data['questions']
+                assert key == 'day%03d' % data['day'] and row['day'] == data['day'] and row['concepts'] == len(data['concepts']), key
+                answer = 'answer'
+            assert questions and len({q['id'] for q in questions}) == len(questions) == row['questions'], key
+            assert all(len(q['options']) == 4 and q[answer] in range(4) for q in questions), key
+        if not keys:
+            raise ValueError('Empty edition catalog')
+        for f in (folder / 'editions').glob('*.json'):
+            if not re.fullmatch(r'(?:day\d{3}|\d{4}-\d{2}-\d{2})-[a-z0-9.-]+\.json', f.name):
+                raise ValueError('Invalid archive name ' + f.name)
+            allowed.add(f.relative_to(DAILY).as_posix())
+        print(room, 'published editions', len(keys))
+    for f in DAILY.rglob('*'):
+        if f.is_file() and (f.relative_to(DAILY).as_posix() not in allowed or EMBEDDED.search(f.read_bytes())):
+            raise ValueError('Unexpected public file or embedded download: ' + str(f))
+
+
+if __name__ == '__main__':
+    validate()

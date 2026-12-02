@@ -147,6 +147,7 @@
           <h1 id="today-study-title">오늘의 학습</h1>
           <p>이 브라우저에 저장된 풀이를 이어서 볼 수 있어요.</p>
         </header>
+        <nav class="study-home-actions" aria-label="데일리 학습실"><a class="button" href="daily/electrical/">전기기사 데일리</a> <a class="button" href="daily/jlpt/">JLPT 데일리</a></nav>
         <div class="study-home-grid" id="study-home-courses"></div>
       </section>
       <section class="catalog-section" id="decks" aria-labelledby="deck-list-title">
