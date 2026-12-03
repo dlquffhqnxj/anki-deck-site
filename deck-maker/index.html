@@ -629,11 +629,11 @@ html.anki-guide body>.layout,html.anki-guide body>.skip-link{display:none}
     <main id="main" class="main" tabindex="-1">
       <header class="topbar">
         <div class="location"><span>워크스페이스</span><span aria-hidden="true">/</span><strong id="current-location">덱 제작</strong></div>
-        <div class="ug-entry-links"><a class="button secondary compact" href="?guide=anki" target="_blank" rel="noopener">Anki 사용법</a><a id="portable-link" class="button secondary compact" href="./index.html" download="Anki_Deck_Operations_v0.12.0.html">오프라인 실행본</a></div>
+        <div class="ug-entry-links"><a class="button secondary compact" href="?guide=anki" target="_blank" rel="noopener">Anki 사용법</a><a id="portable-link" class="button secondary compact" href="./index.html" download="Anki_Deck_Operations_v0.13.0.html">오프라인 실행본</a></div>
       </header>
       <div class="content">
         <section id="view-decks" class="view">
-          <div class="hero work-hero"><div><div class="hero-title"><h1>내 덱</h1><span class="version">v0.12.0</span></div><p>덱을 골라 오늘 작성한 노트를 더하고 누적된 카드로 Anki 덱을 만드세요.</p></div>
+          <div class="hero work-hero"><div><div class="hero-title"><h1>내 덱</h1><span class="version">v0.13.0</span></div><p>덱을 골라 오늘 작성한 노트를 더하고 누적된 카드로 Anki 덱을 만드세요.</p></div>
             <div class="desk-actions"><button type="button" id="desk-new" class="button primary">새 덱 만들기</button><button type="button" id="desk-contrast-sample" class="button secondary">혼동 표현 10쌍 열기</button><button type="button" id="desk-import" class="button secondary">백업 복원</button><input type="file" id="desk-backup-file" accept=".zip" hidden></div></div>
           <p id="desk-status" class="desk-status" role="status" aria-live="polite"></p>
           <form id="desk-create" class="panel" hidden><div class="panel-head"><h2>새 덱 만들기</h2></div><div class="form-body">
@@ -718,7 +718,7 @@ html.anki-guide body>.layout,html.anki-guide body>.skip-link{display:none}
         <section id="view-work" class="view" hidden>
           <div class="hero work-hero">
             <div>
-              <div class="hero-title"><h1>Anki 덱 운영 플랫폼</h1><span class="version">v0.12.0</span></div>
+              <div class="hero-title"><h1>Anki 덱 운영 플랫폼</h1><span class="version">v0.13.0</span></div>
               <p>제작 모델을 고르고, 학습할 내용을 입력해 나만의 Anki 덱을 만드세요.</p>
             </div>
             <a class="button secondary" href="#design">기존 APKG 디자인 편집</a>
@@ -993,10 +993,24 @@ html.anki-guide body>.layout,html.anki-guide body>.skip-link{display:none}
             <section class="panel rule-panel"><h2>RULE-06 v1.3.0</h2>
               <p>2026-11-19 운영 기준을 신규·누적 제작에 적용합니다. 후보 ZIP의 RUN.json과 manifest.json에 모델, 카드 템플릿, 기능 기본값과 검수 결과를 기록합니다.</p>
               <p><a href="https://chatgpt.com/library?file_id=libfile_fde3_f-6784c1c2338c8191a946cfcea8580c3f_17fbaae948688191b4639cf7c25daad8&amp;account_id=personal" target="_blank" rel="noopener noreferrer">운영 기준 원문</a></p>
+              <p>2.3절 운영 부록 v1.0.0(2026-12-03)에 따라 전체 덱과 이번 적용 수량, 카드 하단 업데이트 노트를 함께 기록합니다. 2026-11-20의 v1.4.0-RC1은 별도 후보입니다.</p>
+              <p><a href="https://github.com/dlquffhqnxj/anki-deck-site/blob/main/deck-maker/RULE-06-RELEASE-REPORTING.md">12월 3일 보완 기준 전문</a></p>
               <p><a href="https://dlquffhqnxj.github.io/anki-deck-site/deck-maker/rule-06/kanji-lab/">Kanji LAB 앞뒷면</a> ·
                 <a href="https://dlquffhqnxj.github.io/anki-deck-site/deck-maker/rule-06/kanji-revolution/">한자혁명 앞뒷면</a></p>
             </section>
-            <section class="panel rule-panel"><h2>제작기 변경 이력</h2><p><b>v0.12.0 · 2026-11-27</b> 정답 위치 이동, Anki 플래그, 개념 연결, 복습 프리셋, 반복 실패 노트 검수, 일본어 발음과 형제 카드 설정 안내를 추가했습니다.</p><p><b>v0.11.0 · 2026-11-27</b> 운영 기준, 검수 근거와 파트별 수량을 기록하고 APKG와 미리보기의 표본 앞뒷면을 대조합니다.</p><p><b>v0.10.1 · 2026-11-26</b> 이전 버전에서 만든 덱의 학습 설정을 불러올 때 발생한 오류를 수정했습니다. Anki 사용법 미리보기를 추가했습니다.</p><p><b>v0.10.0 · 2026-11-26</b> 내 덱에서 공부하고 오답·찍어서 맞힌 답·보기 도움을 세 장씩 복습합니다. 반복한 오답으로 같은 덱에 새 문제를 만들 수 있습니다.</p><p><b>v0.9.0 · 2026-11-26</b> 작성 중인 카드의 앞·뒷면, 누적 후 수량, 초안 이어쓰기와 내 덱에서 APKG 받기를 추가했습니다.</p><p><b>v0.8.0 · 2026-11-26</b> 반복 오답에서 대조 문항을 만들고, 읽기·활용은 보기를 열기 전에 직접 씁니다. 학습 기록을 가져오면 덱 버전별 응답과 오답 보기를 비교할 수 있습니다.</p><p><b>v0.7.0 · 2026-11-26</b> 찍어서 맞힌 문제 복습, 반복된 오답 보기 비교, 원문항과 7일 변형 문항 연결을 추가했습니다. 내 덱에서 누적 수량과 다음 제작 작업을 구분해 표시합니다.</p><p><b>v0.6.0 · 2026-11-26</b> 내 덱, 오늘 분량 비교·누적, 덱 전체 백업·복원, 오답 복습 미션을 추가했습니다.</p><p>v0.5.0 · 2026-11-24　Kanji LAB v1.9.2형과 한자혁명 v1.10.0형 제작 모델을 추가했습니다.</p><p>제작기 버전과 각 덱의 버전은 별도로 기록합니다.</p></section>
+            <section class="panel rule-panel" id="release-reporting"><h2>전체 덱과 이번 적용 수량</h2>
+              <p>카드 하단의 <strong>업데이트 노트</strong>에서 이전판과 이번 판을 비교합니다. 답면에서 해당 노트의 바뀐 필드를 볼 수 있습니다. 제작 결과에서는 같은 내용을 HTML 파일로 받습니다.</p>
+              <details><summary>Kanji LAB 2136 · v1.9.4-RC1 → v1.10.0-RC1</summary>
+                <table><thead><tr><th>항목</th><th>v1.9.4-RC1</th><th>v1.10.0-RC1</th></tr></thead><tbody>
+                <tr><th>전체 노트</th><td>11,975</td><td>11,980</td></tr><tr><th>전체 카드</th><td>16,247</td><td>16,252</td></tr>
+                <tr><th>N5</th><td>783</td><td>784</td></tr><tr><th>N4</th><td>1,522</td><td>1,523</td></tr><tr><th>N3</th><td>3,004</td><td>3,005</td></tr>
+                <tr><th>N2</th><td>3,508</td><td>3,509</td></tr><tr><th>N1</th><td>7,430</td><td>7,431</td></tr>
+                <tr><th>喜ばしい 음원</th><td>기기 합성 발음</td><td>교재 원음 추가<br>390쪽 · Day 24, 3번 트랙<br>39.395–40.745초</td></tr></tbody></table>
+                <p><span lang="ja">喜ばしい · よろこばしい</span>는 ‘기쁜, 기뻐할 만한’이라는 뜻입니다. 전체 16,252장에 업데이트 노트를 표시하고, 기존 3,769노트의 필드를 수정했습니다. 급수별 시작 카드 5장을 추가해 기존 90문항으로 회당 10문제를 풉니다.</p>
+                <p>원음 200트랙에서 표기·읽기 2,145쌍에 발췌 파일 2,144개를 연결했습니다. 52쌍은 추가 확인 대상입니다.</p>
+              </details>
+            </section>
+            <section class="panel rule-panel"><h2>제작기 변경 이력</h2><p><b>v0.13.0 · 2026-12-03</b> 카드 하단과 별도 HTML에서 이전판과 현재판의 전체·급수별 수량과 필드 변경을 비교합니다.</p><p><b>v0.12.0 · 2026-11-27</b> 정답 위치 이동, Anki 플래그, 개념 연결, 복습 프리셋, 반복 실패 노트 검수, 일본어 발음과 형제 카드 설정 안내를 추가했습니다.</p><p><b>v0.11.0 · 2026-11-27</b> 운영 기준, 검수 근거와 파트별 수량을 기록하고 APKG와 미리보기의 표본 앞뒷면을 대조합니다.</p><p><b>v0.10.1 · 2026-11-26</b> 이전 버전에서 만든 덱의 학습 설정을 불러올 때 발생한 오류를 수정했습니다. Anki 사용법 미리보기를 추가했습니다.</p><p><b>v0.10.0 · 2026-11-26</b> 내 덱에서 공부하고 오답·찍어서 맞힌 답·보기 도움을 세 장씩 복습합니다. 반복한 오답으로 같은 덱에 새 문제를 만들 수 있습니다.</p><p><b>v0.9.0 · 2026-11-26</b> 작성 중인 카드의 앞·뒷면, 누적 후 수량, 초안 이어쓰기와 내 덱에서 APKG 받기를 추가했습니다.</p><p><b>v0.8.0 · 2026-11-26</b> 반복 오답에서 대조 문항을 만들고, 읽기·활용은 보기를 열기 전에 직접 씁니다. 학습 기록을 가져오면 덱 버전별 응답과 오답 보기를 비교할 수 있습니다.</p><p><b>v0.7.0 · 2026-11-26</b> 찍어서 맞힌 문제 복습, 반복된 오답 보기 비교, 원문항과 7일 변형 문항 연결을 추가했습니다. 내 덱에서 누적 수량과 다음 제작 작업을 구분해 표시합니다.</p><p><b>v0.6.0 · 2026-11-26</b> 내 덱, 오늘 분량 비교·누적, 덱 전체 백업·복원, 오답 복습 미션을 추가했습니다.</p><p>v0.5.0 · 2026-11-24　Kanji LAB v1.9.2형과 한자혁명 v1.10.0형 제작 모델을 추가했습니다.</p><p>제작기 버전과 각 덱의 버전은 별도로 기록합니다.</p></section>
             <section class="panel rule-panel"><h2>원본과 모델</h2>
               <p>웹에서 카드 내용을 작성하거나 Excel 표를 붙여넣으면 NoteID를 발급합니다. 기존 NoteID가 있는 자료를 가져올 때는 그 값을 사용합니다. JLPT 한자 모델은 한자 인식·쓰기·대표어 읽기 카드 3장을 만들고, 객관식과 기본 회상은 노트당 1장을 만듭니다.</p>
               <p>기존 한자 MASTER는 핵심 필드를 읽어 신규 덱으로 제작합니다. N2·N3 일일 문항의 TSV 형식도 객관식 모델에서 읽을 수 있습니다.</p>
@@ -2143,6 +2157,8 @@ else if (typeof exports === 'object'){
   function fieldsFor(row, job) {
     const payload = row.contrast ? {mission:Practice.checkMission(JSON.parse(row.contrast))} : row._recall ? {recall:row._recall} : null;
     const seed = payload ? '<template data-note-practice>'+escape(JSON.stringify(payload)).replaceAll("{","&#123;").replaceAll("}","&#125;")+'</template>' : "";
+    const releaseFields = row._releaseChanges?.length
+      ? '<template data-release-fields>' + fieldComparison(row._releaseChanges,job.releaseNotes) + '</template>' : "";
     const extra = {};
     if (Profiles.models[job.model]) {
       for (const [key, name] of Profiles.columns) {
@@ -2160,7 +2176,7 @@ else if (typeof exports === 'object'){
       Category: escape(row.category || MODELS[job.model].name),
       Product: escape(job.product), Version: escape(job.version),
       Kanji: rich(row.kanji), Prompt: rich(row.prompt), Answer: rich(row.answer),
-      Explanation: rich(row.explanation)+seed, Word: rich(row.word), Reading: rich(row.reading),
+      Explanation: rich(row.explanation)+seed+releaseFields, Word: rich(row.word), Reading: rich(row.reading),
       OnReading: rich(row.onReading), KunReading: rich(row.kunReading), Example: rich(row.example),
       Translation: rich(row.translation), OptionA: rich(row.optionA), OptionB: rich(row.optionB),
       OptionC: rich(row.optionC), OptionD: rich(row.optionD), Correct: escape(row.correct),
@@ -3266,6 +3282,51 @@ else if (typeof exports === 'object'){
       draw();
     };
   }
+  function releaseText(value) {
+    return escape(value).replaceAll("{","&#123;").replaceAll("}","&#125;").replaceAll("[","&#91;");
+  }
+
+  function comparisonTable(headers, rows) {
+    return '<table><thead><tr>' + headers.map(h => '<th scope="col">' + releaseText(h) + '</th>').join("") +
+      '</tr></thead><tbody>' + rows.map(([label,before,after]) => '<tr><th scope="row">' + releaseText(label) +
+        '</th><td>' + releaseText(before) + '</td><td>' + releaseText(after) + '</td></tr>').join("") + '</tbody></table>';
+  }
+
+  function fieldComparison(changes, report) {
+    return comparisonTable(["필드","v" + report.previousVersion,"v" + report.version],
+      changes.map(([label,before,after]) => [label,before || "공란",after || "공란"]));
+  }
+
+  const RELEASE_CSS = `[data-release-notes]{box-sizing:border-box;min-width:0;margin:12px 0 4px;padding:8px 0;text-align:start;font:inherit;color:inherit;overflow-wrap:anywhere}
+[data-release-notes] summary{display:list-item;cursor:pointer;min-height:32px;padding:6px 0;font-weight:650}
+[data-release-notes] p{margin:6px 0}[data-release-notes] table{display:table;width:100%;table-layout:fixed;border-collapse:collapse;font:inherit;font-size:.9em;background:transparent;color:inherit}
+[data-release-notes] th,[data-release-notes] td{text-align:start;vertical-align:top;white-space:pre-wrap;overflow-wrap:anywhere;background:transparent;color:inherit;border:0;border-bottom:1px solid #8886;padding:6px 4px}
+[data-release-notes] h3{font-size:1em;margin:12px 0 5px}.release-dates{margin:6px 0;font-size:.8em;overflow-wrap:anywhere}`;
+
+  function releaseSummary(report) {
+    const fmt = (value,unit) => value == null ? "—" : value.toLocaleString("ko-KR") + unit;
+    const headers = ["항목",report.previousVersion ? "v" + report.previousVersion : "첫 제작","v" + report.version];
+    const counts = [["전체 노트",fmt(report.previousNotes,"개"),fmt(report.notes,"개")],
+      ["전체 카드",fmt(report.previousCards,"장"),fmt(report.cards,"장")],
+      ...report.levels.map(row => [row.level,fmt(row.before,"장"),fmt(row.after,"장")])];
+    const change = report.previousVersion
+      ? '신규 ' + fmt(report.addedNotes,"노트") + ' · ' + fmt(report.addedCards,"카드") + ' / 수정 ' +
+        fmt(report.updatedNotes,"노트") + ' / 유지 ' + fmt(report.unchangedNotes,"노트") + ' / 삭제 ' + fmt(report.removedCards,"카드")
+      : '첫 제작 · ' + fmt(report.notes,"노트") + '에서 ' + fmt(report.cards,"카드") + ' 생성';
+    return comparisonTable(headers,counts) + '<p>' + change + '</p><p>업데이트 노트 적용 ' +
+      fmt(report.cards,"장") + '</p>';
+  }
+
+  function releasePanel(job,answer,val) {
+    const report = job.releaseNotes;
+    if (!report) return "";
+    const detail = answer && report.previousVersion
+      ? '<template data-release-source>' + val("Explanation") + '</template><div data-release-current></div>' : "";
+    return '<style>' + RELEASE_CSS + '</style><p class="release-dates">운영 기준 ' + report.operatingDate +
+      ' · RULE-06 v' + releaseText(job.rule06Version) + ' · 수정 ' + report.revised + '</p>' +
+      '<details data-release-notes><summary>업데이트 노트</summary>' + releaseSummary(report) + detail + '</details>';
+  }
+
   function markup(job, ordinal, answer, val, group, bank) {
     const html = baseMarkup(job,ordinal,answer,val,group,bank);
     const included=learningProfile(job.model,job.learning).included;
@@ -3273,7 +3334,7 @@ else if (typeof exports === 'object'){
     const shell='<section data-learn data-deck="'+escape(scope)+'" data-records="'+included.records+'" data-typing="'+included.firstRecall+'"><style>'+"[data-learn]{margin:10px 0;font:inherit;text-align:start;color:inherit;overflow-wrap:anywhere}\n:is([data-learn],[data-learn-focus]) [hidden]{display:none!important}\n:is([data-learn],[data-learn-focus]) h3,:is([data-learn],[data-learn-focus]) p{margin:4px 0}\n:is([data-learn],[data-learn-focus]) fieldset{min-width:0;margin:8px 0;padding:9px;border:1px solid currentColor;border-radius:8px}\n:is([data-learn],[data-learn-focus]) legend{font-weight:650;padding:0 4px}\n:is([data-learn],[data-learn-focus]) input,:is([data-learn],[data-learn-focus]) textarea{box-sizing:border-box;width:100%;font:inherit;padding:7px;color:inherit;background:transparent;border:1px solid currentColor;border-radius:7px}\n:is([data-learn],[data-learn-focus]) button{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:7px;padding:6px 9px;min-height:40px;cursor:pointer}\n:is([data-learn],[data-learn-focus]) button[aria-pressed=\"true\"]{box-shadow:inset 0 0 0 2px currentColor;font-weight:700}\n:is([data-learn],[data-learn-focus]) .learn-row{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}\n:is([data-learn],[data-learn-focus]) output{display:block;white-space:pre-line;margin:6px 0}\n:is([data-learn],[data-learn-focus]) details>summary{cursor:pointer;font-weight:650;padding:6px 0}\n[data-special-front] [data-choice], [data-special-front] .dc-result{display:none!important}\n[data-contrast-note] [data-choice], [data-contrast-note] .pq-question, [data-contrast-note] .kr-quiz-expression, [data-contrast-note] .dc-focus{display:none!important}\n[data-typed-mission]>:not([data-learn]){display:none!important}\n\n[data-learn-focus]{text-align:start;color:inherit;min-width:0}\n[data-special-front] rt,[data-special-front] .kf-front>.kf-prompt,[data-special-front] .kr-hero>.kr-prompt{display:none!important}\n[data-special-front] [data-learn-focus] [data-exercise]>p:first-of-type{font-size:1.35em;font-weight:650;line-height:1.45}\n:is([data-contrast-note],[data-special-front]) [data-anki-ops-feature=\"level\"]{background:#405c53!important;color:#fff!important;border-color:#405c53!important}\n:is([data-learn],[data-learn-focus]) button{min-height:44px}\n:is([data-learn],[data-learn-focus]) button:focus-visible{outline:3px solid var(--accent,#4d6c80);outline-offset:2px}\n[data-learn-focus] fieldset{border-color:var(--line,#b8bcb7);padding:10px 12px}\n[data-learn-focus] fieldset p{font-size:1.09em;line-height:1.55}\n[data-learn-focus] button[aria-pressed=\"true\"]{background:#405c53;color:white;border-color:#405c53}\n[data-exercise]>.learn-submit{background:#405c53;color:white;border-color:#405c53}\n[data-exercise]>.learn-submit:disabled{opacity:.55;cursor:default}"+ '</style><template data-seed-source>'+val("Explanation")+'</template><div data-exercise></div><div data-study-transfer></div></section>';
     const footer = Profiles.models[job.model] ? '<footer class="op-footer">' : '<div class="dc-meta">';
     const at = html.lastIndexOf(footer);
-    return html.slice(0,at) + shell + (included.recovery ? recoveryMarkup(job,ordinal,answer,val) : "") + html.slice(at);
+    return html.slice(0,at) + shell + (included.recovery ? recoveryMarkup(job,ordinal,answer,val) : "") + releasePanel(job,answer,val) + html.slice(at);
   }
   function baseMarkup(job, ordinal, answer, val, group, bank) {
     const { model } = job;
@@ -3676,6 +3737,15 @@ else if (typeof exports === 'object'){
       card.setAttribute("data-bound","");
       const data = card.dataset;
       const side = data.side;
+      const releaseSource = card.querySelector("template[data-release-source]");
+      const changedFields = releaseSource?.content.querySelector("[data-release-fields]");
+      if (changedFields) {
+        const target = card.querySelector("[data-release-current]");
+        const heading = card.ownerDocument.createElement("h3");
+        heading.textContent = "이 노트에서 바뀐 필드";
+        target.append(heading,changedFields.content.cloneNode(true));
+      }
+      releaseSource?.remove();
       const scope = data.product + (data.uiFamily ? ":" + data.uiFamily + ":" + data.mode : "");
       const key = "anki-ops-card:" + scope + ":" + data.note + ":" + data.ordinal;
       const settingsKey = "anki-ops-card-settings:" + scope;
@@ -4003,6 +4073,7 @@ else if (typeof exports === 'object'){
 
   return { Practice,REVISION,CSS,FIELDS,MODELS,LEARNING_FEATURES,STUDY_FEATURES,APPEARANCE,learningProfile,escape,rich,plain,noteTags,scrollToAnswer,
     Profiles,featureSupported,appearanceFor,fieldList,fieldsFor,install,renderInto,previewCard,ankiCard,
+    releaseSummary,fieldComparison,RELEASE_CSS,
     browserSource:model => "(" + createCardApi.toString() + ")(" + Profiles.browserSource(model) + ")" };
 
 });
@@ -4021,13 +4092,19 @@ else if (typeof exports === 'object'){
 })(globalThis, function (Card, Zip, Excel, initSql, sqlBinary) {
   "use strict";
 
-  const VERSION = "0.12.0";
+  const VERSION = "0.13.0";
   const Profiles = Card.Profiles;
   const SCHEMA = 1;
   const RULE06 = Object.freeze({
     id:"RULE-06", version:"1.3.0", effectiveDate:"2026-11-19",
     url:"https://chatgpt.com/library?file_id=libfile_fde3_f-6784c1c2338c8191a946cfcea8580c3f_17fbaae948688191b4639cf7c25daad8&account_id=personal",
-    sha256:"d9e7f43651797fc97423c6454f4a9a4444ecadeeb6cc0ec9a9e09b73770dbf48",
+    sha256:"b969676b9fc338f33d0555a1da6d1b31603dc9a5f158a6164489e59d8f3b6fc2",
+    baselineSHA256:"d9e7f43651797fc97423c6454f4a9a4444ecadeeb6cc0ec9a9e09b73770dbf48",
+  });
+  const RELEASE_REPORTING = Object.freeze({
+    version:"1.0.0", section:"2.3", effectiveDate:"2026-12-03", file:"UPDATE_NOTES.html", textFile:"UPDATE_NOTES.txt",
+    url:"https://github.com/dlquffhqnxj/anki-deck-site/blob/main/deck-maker/RULE-06-RELEASE-REPORTING.md",
+    sha256:"2032888cc643ef04e1d87fff6e6bb3be92605b5a1662c57e359e820f2f4c108c",
   });
   const MAX_INPUT = 24 * 1024 * 1024;
   const MAX_NOTES = 35000;
@@ -4709,7 +4786,7 @@ else if (typeof exports === 'object'){
         const label = groupLabel({ level:cells[indexes.Level],part:cells[indexes.Part],category:cells[indexes.Category] },manifest.job.model);
         const questions = questionModel(manifest.job.model)
           ? /<template data-note-practice>&#123;&quot;mission&quot;:/.test(cells[indexes.Explanation]) ? 2 : 1 : 0;
-        baseline.set(id,{ label,questions });
+        baseline.set(id,{ label,questions,level:cells[indexes.Level] || "공통" });
         return [nid,{ guid,id,cards:[] }];
       }));
       for (const [cid,nid] of db.exec("SELECT id,nid FROM cards ORDER BY ord")[0].values) notes.get(nid).cards.push(cid);
@@ -4721,6 +4798,21 @@ else if (typeof exports === 'object'){
         }
       }
     } finally { db.close(); }
+    const sourceEntry = zip.file("NOTES.tsv");
+    if (sourceEntry && manifest.files["NOTES.tsv"]) {
+      const source = await sourceEntry.async("uint8array");
+      if (await digest(source) !== manifest.files["NOTES.tsv"].sha256) throw new Error("이전판 NOTES.tsv의 SHA-256이 다릅니다.");
+      const table = parseDelimited(DECODER.decode(source),"\t");
+      const keys = new Map(columnsFor(manifest.job.model).map(([key,header]) => [header,key]));
+      const headers = table.shift().row.map(name => keys.get(name));
+      const idColumn = headers.indexOf("id");
+      if (idColumn < 0 || table.length !== baseline.size) throw new Error("이전 TSV와 APKG의 노트 수 또는 NoteID 열이 다릅니다.");
+      for (const {row} of table) {
+        const target = baseline.get(row[idColumn]);
+        if (!target || target.values) throw new Error("이전 TSV와 APKG의 NoteID가 다릅니다.");
+        target.values = Object.fromEntries(headers.flatMap((key,i) => key ? [[key,row[i] ?? ""]] : []));
+      }
+    }
     return { manifest, baseline, digest: await digest(bytes(zipBytes)) };
   }
 
@@ -4765,20 +4857,25 @@ CREATE INDEX ix_revlog_cid ON revlog(cid);`;
     lapse: { delays:[10], leechAction:0, leechFails:8, minInt:1, mult:0 },
   };
 
-  async function modelMeta(job, clock, bank) {
+  async function modelMapping(job) {
     const scope = job.product + "\0" + job.model;
     const id = slugValue(await digest(scope + "\0model"));
     const did = slugValue(await digest(scope + "\0deck"));
     const names = Card.fieldList(job.model);
     const profile = Profiles.models[job.model];
-    const css = profile ? Profiles.cssFor(job.model,job.learning.appearance.palette) : Card.CSS;
+    return { scope,id,did,template:profile ? "release-profile-1" : Card.REVISION,fields:names,cards:Card.MODELS[job.model].types };
+  }
+
+  async function modelMeta(job, clock, bank, mapping) {
+    const {id,did,fields:names} = mapping;
+    const css = Profiles.models[job.model] ? Profiles.cssFor(job.model,job.learning.appearance.palette) : Card.CSS;
     const fields = names.map((name, ord) => ({ name, ord, sticky:false, rtl:false, font:"Arial", size:20, id:ord + 1 }));
     const templates = Card.MODELS[job.model].types.map((name, ord) => ({
       name, ord, did:null, bqfmt:"", bafmt:"", bfont:"", bsize:0, id:ord + 1,
       qfmt:Card.ankiCard(job,ord,false,bank), afmt:Card.ankiCard(job,ord,true,bank),
     }));
-    const shape = { id, did, template:profile ? "release-profile-1" : Card.REVISION, fields:names, cards:Card.MODELS[job.model].types,
-      schemaHash:await digest(asJSON({ fields, templates, css })) };
+    const {scope,...identity} = mapping;
+    const shape = { ...identity, schemaHash:await digest(asJSON({ fields,templates,css })) };
     const model = {
       id, name:job.name + " [" + job.product + "]", type:0, mod:clock, usn:-1, sortf:0, did,
       flds:fields, tmpls:templates, css:".card{margin:0;background:transparent}" + css,
@@ -5072,6 +5169,12 @@ CREATE INDEX ix_revlog_cid ON revlog(cid);`;
       sheet("CORRECTION_LOG",[["NoteID",32],["변경 항목",34],["정정 근거",72]],[]);
       sheet("MEDIA_INDEX",[["파일명",40],["형식",24],["출처",72]],[]);
       sheet("QA",[["자동 검사",28],["결과",16],["근거",85]],run.verification.automated.map(gate => [gate.id,gate.status,gate.evidence]));
+      const report = job.releaseNotes;
+      sheet("RELEASE_NOTES",[["항목",32],[report.previousVersion ? "v"+report.previousVersion : "첫 제작",24],["v"+report.version,24]],[
+        ["전체 노트",report.previousNotes,report.notes],["전체 카드",report.previousCards,report.cards],
+        ...report.levels.map(row => [row.level,row.before,row.after])]);
+      sheet("FIELD_CHANGES",[["NoteID",32],["변경 필드",26],["이전 값",54],["현재 값",54]],
+        rows.flatMap(row => (row._releaseChanges ?? []).map(cells => [row.id,...cells])));
       const counts = run.dataset.counts;
       sheet("CHANGELOG",[["파트·영역",34],["이전 노트",14],["추가 노트",14],["누적 노트",14],["누적 카드",14],
         ["추가 문항",14],["누적 문항",14],["이동 유입 노트",17],["이동 유출 노트",17]],
@@ -5965,7 +6068,7 @@ copy of the Program in return for a fee.
     }));
     if (questionModel(job.model)) modules.push({ id:"quiz.level_bank",version:"1.0.0",included:true });
     return {
-      ...RULE06,
+      ...RULE06, releaseReporting:RELEASE_REPORTING,
       model:{...model, variant:job.model, referenceRelease:family?.release ?? null},
       cardUI:{ id:"shared_learning_shell",version:"1.0.0",referenceUi:family?.ui ?? null,
         template:shape.template,templateSHA256:shape.schemaHash },
@@ -6013,6 +6116,82 @@ copy of the Program in return for a fee.
     return { job,parsed,...result };
   }
 
+  function releaseReport(job,rows,prior,dataset,identities,createdAt) {
+    const perNote = Card.MODELS[job.model].types.length;
+    const levels = new Map();
+    function levelRow(level) {
+      const key = level || "공통";
+      if (!levels.has(key)) levels.set(key,{level:key,before:prior ? 0 : null,after:0});
+      return levels.get(key);
+    }
+    for (const item of prior?.baseline.values() ?? []) levelRow(item.level).before += perNote;
+    const fields = columnsFor(job.model).filter(([key]) => key !== "id" && key !== "source");
+    for (const [index,row] of rows.entries()) {
+      levelRow(row.level).after += perNote;
+      if (identities[index].change !== "updated") continue;
+      const old = prior.baseline.get(row.id)?.values;
+      if (old) row._releaseChanges = fields.filter(([key]) => Object.hasOwn(old,key) && old[key] !== String(row[key] ?? ""))
+        .map(([key]) => [labelFor(job.model,key),old[key],String(row[key] ?? "")]);
+    }
+    const order = ["N5","N4","N3","N2","N1","공통"];
+    return { previousVersion:prior?.manifest.job.version ?? null, version:job.version, operatingDate:RULE06.effectiveDate,
+      reportingDate:RELEASE_REPORTING.effectiveDate, revised:new Date(createdAt + 9*3600000).toISOString().slice(0,10),
+      previousNotes:prior?.baseline.size ?? null, previousCards:prior ? prior.baseline.size*perNote : null,
+      notes:dataset.notes,cards:dataset.cards,addedNotes:dataset.added,addedCards:dataset.added*perNote,
+      updatedNotes:dataset.updated,unchangedNotes:dataset.unchanged,removedCards:0,
+      fieldSource:prior && [...prior.baseline.values()].some(item => item.values) ? "NOTES.tsv" : null,
+      levels:[...levels.values()].sort((a,b) => order.indexOf(a.level)-order.indexOf(b.level)) };
+  }
+
+  function releaseParts(job,dataset) {
+    const perNote = Card.MODELS[job.model].types.length;
+    const quiz = dataset.counts.unit === "question";
+    const headers = ["급수·영역","전체 노트","전체 카드","기존 내용 수정 카드¹","신규 카드","삭제 카드",...(quiz ? ["수록 문항"] : [])];
+    const records = dataset.counts.parts.map(part => [part.label,part.notes,part.cards,part.updated*perNote,part.added*perNote,0,
+      ...(quiz ? [part.questions] : [])]);
+    return {headers,records};
+  }
+
+  function releaseTXT(job,dataset,gates) {
+    const r = job.releaseNotes;
+    const {headers,records} = releaseParts(job,dataset);
+    const gatesText = gates.map(gate => gate.id + " " + gate.status).join(" · ");
+    return [job.name + " · 업데이트 노트", (r.previousVersion ? "v" + r.previousVersion : "첫 제작") + " → v" + r.version,
+      "수정 " + r.revised + " / RULE-06 v" + job.rule06Version + " (" + r.operatingDate + ") / 운영 부록 v1.0.0 (" + r.reportingDate + ")",
+      "", "전체 " + r.notes + "노트 · " + r.cards + "장. 이번 신규 " + r.addedNotes + "노트 · " + r.addedCards + "장, 기존 내용 수정 " +
+        r.updatedNotes + "노트, 유지 " + r.unchangedNotes + "노트, 삭제 " + r.removedCards + "장.",
+      "단독 설치 " + r.cards + "장" + (r.previousVersion ? " / 해당 기준판 위에 업데이트한 뒤 " + r.cards + "장." : ".") +
+        " 카드 하단 업데이트 노트 적용 " + r.cards + "장.", "", headers.join("\t"), ...records.map(row => row.join("\t")),
+      "¹ 학습 내용이 바뀐 노트에서 생성된 카드 수. 공통 표시 적용 수는 별도로 집계합니다.",
+      "", "카드 하단의 업데이트 노트에서 전체·급수별 수량을 봅니다. 수정한 노트의 답면과 UPDATE_NOTES.html에서 이전 값과 현재 값을 비교합니다.",
+      "검수 기록 · " + gatesText, "검수 근거와 보류 사유는 QA.json을 참고하세요.",
+      "다음 작업 · " + (gates.filter(g => g.status === "NOT_TESTED" || g.status === "PARTIAL").map(g => g.id).join(", ") || "기록된 QA 결과 확인") +
+        " 항목을 확인합니다. 확인한 환경·범위·결과를 후보의 검수 기록에 남깁니다.", ""].join("\n");
+  }
+
+  function releaseDocument(job,rows,identities,dataset) {
+    const report = job.releaseNotes;
+    const entries = rows.flatMap((row,i) => {
+      if (!report.previousVersion || identities[i].change === "unchanged") return [];
+      const added = identities[i].change === "added";
+      const table = row._releaseChanges?.length ? Card.fieldComparison(row._releaseChanges,report) : "";
+      const label = added ? "신규 노트" : "수정 노트";
+      const subject = Card.plain(row.kanji || row.word || row.prompt).trim();
+      return ['<details><summary>' + Card.escape([row.id,subject,label].filter(Boolean).join(" · ")) +
+        '</summary>' + (table || (added ? '<p>이번 버전에 추가했습니다.</p>' : '<p>이전 필드별 비교값이 없습니다.</p>')) + '</details>'];
+    });
+    const {headers,records} = releaseParts(job,dataset);
+    const parts = '<h2>급수·영역별 수량</h2><div style="overflow-x:auto"><table style="min-width:37rem"><thead><tr>' +
+      headers.map(h => '<th scope="col">' + h + '</th>').join("") + '</tr></thead><tbody>' + records.map(row =>
+        '<tr>' + row.map(v => '<td>' + Card.escape(v) + '</td>').join("") + '</tr>').join("") + '</tbody></table></div>' +
+      '<p>¹ 학습 내용이 바뀐 노트에서 생성된 카드 수입니다.</p>';
+    return '<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+      '<title>' + Card.escape(job.name) + ' · 업데이트 노트</title><style>:root{color-scheme:light dark}body{font:16px/1.6 system-ui,sans-serif;max-width:760px;margin:auto;padding:16px}' +
+      Card.RELEASE_CSS + '</style><main data-release-notes><h1>' + Card.escape(job.name) + ' · 업데이트 노트</h1><p>운영 기준 ' +
+      report.operatingDate + ' · RULE-06 v' + job.rule06Version + ' / 보완 ' + report.reportingDate + ' / 수정 ' + report.revised +
+       '</p>' + Card.releaseSummary(report) + parts + (entries.length ? '<h2>새로 추가하거나 수정한 노트</h2>' + entries.join("") : "") + '</main></html>';
+  }
+
   async function build(args, progress = () => {}) {
     const { input, name, priorBytes, evidence, createdAt = Date.now() } = args;
     if (!Number.isSafeInteger(createdAt) || createdAt < EPOCH || createdAt >= 4102444800000) {
@@ -6036,16 +6215,18 @@ copy of the Program in return for a fee.
     job.rule06Version = RULE06.version;
     job.availableLevels = [...new Set(rows.map(row => row.level).filter(Boolean))].sort().reverse();
     job.availableParts = job.model === "kr-quiz" ? Profiles.parts.filter(part => rows.some(row => row.part === part)) : [];
-    const meta = await modelMeta(job,clock,bank);
-    const { shape } = meta;
-    const previous = previousIdentities(prior,job,shape,rows);
-    const { identities, groups, perGroup } = await makeIdentities(rows,shape,meta.scope,previous,createdAt,job.model);
+    const mapping = await modelMapping(job);
+    const previous = previousIdentities(prior,job,mapping,rows);
+    const { identities, groups, perGroup } = await makeIdentities(rows,mapping,mapping.scope,previous,createdAt,job.model);
     const source = { name, size:bytes(input).byteLength, sha256:await digest(input), form:parsed.form,
       rows:scan.total, selected:rows.length, outOfScope:scan.total - rows.length };
     const id = "RUN-" + (await digest(asJSON({ job, source, prior:prior?.digest, createdAt }))).slice(0,12).toUpperCase();
-    const dataset = { notes:rows.length, cards:rows.length*shape.cards.length,
+    const dataset = { notes:rows.length, cards:rows.length*mapping.cards.length,
       distribution:distribution.map(part => ({ ...part, ...perGroup.get(part.label) })), ...groups };
     dataset.counts = releaseCounts(rows,job,prior?.baseline,dataset.distribution,groups,dataset.cards);
+    job.releaseNotes = releaseReport(job,rows,prior,dataset,identities,createdAt);
+    const meta = await modelMeta(job,clock,bank,mapping);
+    const {shape} = meta;
     const standard = operatingProfile(job,shape,bank);
     progress("render");
     const { archive:apkg,parity } = await apkgFor(rows,job,meta,identities,clock,createdAt,bank);
@@ -6069,7 +6250,7 @@ copy of the Program in return for a fee.
     const verification = { automated:result.automated, gates };
     const run = {
       id, studioVersion:VERSION, createdAt:stamp, job, source, dataset,
-      operatingStandard:standard, verification,
+      operatingStandard:standard, releaseNotes:job.releaseNotes, verification,
       prior:prior ? { version:prior.manifest.job.version, sha256:prior.digest,
         operatingStandard:prior.manifest.operatingStandard?.version ?? null } : null,
       completed:"CANDIDATE_READY",
@@ -6081,6 +6262,8 @@ copy of the Program in return for a fee.
       "MASTER.xlsx":master,
       "NOTES.tsv":plainTSV(rows,job.model),
       "preview.html":preview,
+      "UPDATE_NOTES.html":releaseDocument(job,rows,identities,dataset),
+      "UPDATE_NOTES.txt":releaseTXT(job,dataset,gates),
       "QA.json":asJSON(result),
       "RUN.json":asJSON(run),
       "CHANGELOG.md":`# v${job.version}\n\n- 추가 ${groups.added} · 수정 ${groups.updated} · 유지 ${groups.unchanged}\n- ${dataset.notes}노트 / ${dataset.cards}카드\n`,
@@ -6091,7 +6274,7 @@ copy of the Program in return for a fee.
     };
     const manifest = {
       kind:"anki-ops-release", schema:SCHEMA, studioVersion:VERSION,
-      id, job, shape, clock, source, dataset, prior:run.prior, operatingStandard:standard, verification,
+      id, job, shape, clock, source, dataset, prior:run.prior, operatingStandard:standard, releaseNotes:job.releaseNotes, verification,
       identities:identities.map(({ checksum, ...info }) => info),
     };
     const archive = await archiveFiles(files,manifest,stamp);
@@ -6126,6 +6309,7 @@ copy of the Program in return for a fee.
       run.verification = manifest.verification = { automated:result.automated, gates:result.gates };
       files["RUN.json"] = asJSON(run);
     }
+    if (files["UPDATE_NOTES.txt"] && run.job.releaseNotes) files["UPDATE_NOTES.txt"] = releaseTXT(run.job,run.dataset,result.gates);
     files["QA.json"] = asJSON(result);
     files["RELEASE.md"] = proofMarkdown(run.job,result,run);
     const archive = await archiveFiles(files,manifest,run.createdAt);
@@ -9417,6 +9601,7 @@ globalThis.AnkiOpsSampleFor = function (model, Card = globalThis.AnkiOpsCard, Fa
     const pick = [
       [build.apkgName,"Anki 덱","가져오기용 APKG"],
       ["preview.html","전체 카드 미리보기","브라우저에서 오프라인으로 앞면·뒷면 확인"],
+      ...(build.files["UPDATE_NOTES.html"] ? [["UPDATE_NOTES.html","업데이트 노트","이전·현재 수량과 변경 필드 비교"],["UPDATE_NOTES.txt","업데이트 노트 원문","전체·이번 적용 수량과 검수 기록"]] : []),
       ["MASTER.xlsx","Excel MASTER","선택한 범위의 편집 가능한 자료"],
       ["NOTES.tsv","노트 TSV","정규화한 제작 데이터"],
       ["QA.json","QA 기록","자동 검사 결과와 입력한 검사 근거"],
@@ -11426,7 +11611,7 @@ globalThis.AnkiOpsSampleFor = function (model, Card = globalThis.AnkiOpsCard, Fa
   showLinkedView();
   selectFamily("lab","lab-kanji");
   loadSample();
-  if(location.hash !== "#design") switchView("decks");
+  if(location.hash !== "#design") switchView(new URLSearchParams(location.search).get("view") === "rules" ? "rules" : "decks");
   loadHistory().then(()=>desk.start());
 })();
 

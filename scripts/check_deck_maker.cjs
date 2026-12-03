@@ -384,3 +384,44 @@ test("a saved edition predating learning settings can reopen as an editable proj
   assert.equal(partial.job.learning.opened.ruby, false);
   assert.deepEqual(projects.readProject(partial).job.learning, partial.job.learning);
 });
+
+test("release notes compare actual fields, retain per-grade card counts and keep answers on the back", async () => {
+  const temp = mkdtempSync(join(tmpdir(),"release-notes-"));
+  try {
+    const {factory:builder,sampleFor} = loadBuilder(temp);
+    const model = "lab-kanji";
+    const sample = sampleFor(model);
+    const args = {name:"notes.tsv",job:{...sample.job,level:""},input:sample.tsv,createdAt:Date.UTC(2026,11,3)};
+    const first = await builder.build(args);
+    const afterRows = sample.rows.map((row,i) => i ? row : {...row,level:"N4",answer:"하루 {{Answer}} [개정]"});
+    afterRows.push({...sample.rows[1],id:"another-note",kanji:"森",word:"森林",reading:"しんりん"});
+    const update = await builder.build({...args,job:{...args.job,mode:"update",version:"1.1.0",expected:afterRows.length},
+      input:builder.authorSource(afterRows,model),priorBytes:first.archive,createdAt:args.createdAt + 86400000});
+    const report = update.run.releaseNotes;
+    assert.deepEqual(report,JSON.parse(update.files["manifest.json"]).releaseNotes);
+    assert.equal(await builder.digest(readFileSync(join(__dirname,"../deck-maker/RULE-06-RELEASE-REPORTING.md"))),
+      update.run.operatingStandard.releaseReporting.sha256);
+    for (const [key,value] of Object.entries({previousCards:6,cards:9,previousNotes:2,notes:3,updatedNotes:1,addedCards:3,unchangedNotes:1}))
+      assert.equal(report[key],value,key);
+    assert.deepEqual(report.levels,[{level:"N5",before:6,after:6},{level:"N4",before:0,after:3}]);
+    const row = update.rows[0], job = update.run.job;
+    const cells = row._releaseChanges.find(ch => ch[2] === afterRows[0].answer);
+    assert.equal(cells[1],sample.rows[0].answer);
+    const source = globalThis.AnkiOpsCard;
+    for (const ord of [0,1,2]) {
+      const front = source.previewCard(row,job,ord,false,update.bank);
+      const back = source.previewCard(row,job,ord,true,update.bank);
+      assert.match(front,/<summary>업데이트 노트<\/summary>/);
+      assert.doesNotMatch(front.split("<details data-release-notes>")[1].split("</details>")[0],/data-release-current|하루|data-release-source/);
+      assert.match(back,/template data-release-source/);
+      assert.match(back,/날 일<\/td><td>하루 &#123;&#123;Answer&#125;&#125; &#91;개정]/);
+    }
+    assert.match(update.files["UPDATE_NOTES.html"],/급수·영역별 수량/);
+    assert.match(update.files["UPDATE_NOTES.txt"],/단독 설치 9장/);
+    assert.doesNotMatch(first.files["UPDATE_NOTES.html"],/이 노트에서 바뀐/);
+    const repeated = await builder.build({...args,job:{...args.job,mode:"update",version:"1.2.0",expected:3},
+      input:builder.authorSource(afterRows,model),priorBytes:update.archive,createdAt:args.createdAt + 2*86400000});
+    assert.equal(repeated.run.releaseNotes.updatedNotes,0);
+    assert.ok(repeated.rows.every(item => !item._releaseChanges));
+  } finally { rmSync(temp,{recursive:true,force:true}); }
+});

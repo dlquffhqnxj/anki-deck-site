@@ -1,31 +1,31 @@
 {
-  "producerVersion": "0.12.0",
+  "producerVersion": "0.13.0",
   "models": {
     "lab-kanji": {
-      "apkgSHA256": "b0688be57de494dd639e4444fd96887d4cdce3c54df3bb79183135c7e1ab1e13",
-      "previewSHA256": "18706d75d962bd92d85bbfc0696a3c242aa4d9f08f0ee233561c534fbac337b9",
+      "apkgSHA256": "1e494225ab2798ac8ddc426b9d6942293554a4dcf6e64ad760b7c064a6d283b6",
+      "previewSHA256": "549942fc41f7208beebd1c92008782a5c418ea1a27b332a7893379a7eed12343",
       "gates": {
         "IMPORT": {
           "status": "PASS",
-          "evidence": "Anki 엔진 26.09.4 · 2026-11-27 · 새 시험 컬렉션에 2노트·6카드 가져오기. 답면 앵커, Anki 플래그, 두 덱의 개념 태그, 필터 검색과 답면 일본어 TTS 지시문 확인. Desktop 앱 화면과 음성 출력은 별도."
+          "evidence": "Anki 엔진 26.09.5 · 2026-12-03 · 새 시험 컬렉션에 이 표본을 가져와 2노트·6장과 모든 카드 양면의 업데이트 노트를 확인했다."
         },
         "PREVIEW": {
           "status": "PASS",
-          "evidence": "Chromium 151.0.7922.34 · 2026-11-27 · 오프라인 390×844 다크 및 1440×900 라이트에서 12면, 답면 위치 이동, 연결 개념 검색식, 기간과 복습 프리셋 확인. 페이지 오류와 외부 요청 0건."
+          "evidence": "Chromium 158.0.8127.0 · 2026-12-03 · 390px 다크·768px 라이트·1440px 라이트에서 표본 12면의 업데이트 노트와 표 너비를 확인했다. 페이지 오류·외부 요청 0건."
         }
       }
     },
     "kr-quiz": {
-      "apkgSHA256": "66bbfd271a467fc9a82a315edb1f0ce264b65cb9192711a705b46003523a9e02",
-      "previewSHA256": "767154f0dd9cb03cf9e657c1ed1f276bc288a6713ce5e6980df1df790e13550b",
+      "apkgSHA256": "581948d4d515c2d1278ad8a9c35a36612b5770cf98a04a4ce242eba5e3e9da80",
+      "previewSHA256": "95d8725a548b8631082d7a57f8d1b978997df63c481699339788e9ecd0e7ae4a",
       "gates": {
         "IMPORT": {
           "status": "PASS",
-          "evidence": "Anki 엔진 26.09.4 · 2026-11-27 · 새 시험 컬렉션에 3노트·3카드 가져오기. 답면 앵커, Anki 플래그, 두 덱의 개념 태그, 필터 검색과 답면 일본어 TTS 지시문 확인. Desktop 앱 화면과 음성 출력은 별도."
+          "evidence": "Anki 엔진 26.09.5 · 2026-12-03 · 새 시험 컬렉션에 이 표본을 가져와 3노트·3장과 모든 카드 양면의 업데이트 노트를 확인했다."
         },
         "PREVIEW": {
           "status": "PASS",
-          "evidence": "Chromium 151.0.7922.34 · 2026-11-27 · 오프라인 390×844 다크 및 1440×900 라이트에서 6면, 답면 위치 이동, 연결 개념 검색식, 기간과 복습 프리셋 확인. 페이지 오류와 외부 요청 0건."
+          "evidence": "Chromium 158.0.8127.0 · 2026-12-03 · 390px 다크·768px 라이트·1440px 라이트에서 표본 6면의 업데이트 노트와 표 너비를 확인했다. 페이지 오류·외부 요청 0건."
         }
       }
     }
