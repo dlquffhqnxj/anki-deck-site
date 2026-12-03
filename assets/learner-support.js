@@ -4,6 +4,9 @@
   const repo = 'https://github.com/dlquffhqnxj/anki-deck-project/blob/main/';
   function evidence(d,key) {
     const value=d.qa[key] || 'NOT_TESTED';
+    if (key === 'DEVICE' && d.runtime_reported_at) {
+      return '<p class="scope">출시 당시 상세 검수입니다. <a href="#device-status">최신 실기기·동기화 판정 보기</a></p>';
+    }
     if (d.qa_source) {
       return key === 'STATIC'
         ? `<details class="qa-evidence"><summary>릴리스 검증 범위</summary><p>${esc(d.qa_note)}</p><a class="text-link" href="${esc(d.release_url)}" target="_blank" rel="noopener noreferrer">릴리스 QA 기록 · 권한 필요</a></details>`
@@ -18,7 +21,7 @@
     else if(key==='DEVICE') {done=Object.entries(d.runtime_devices||{}).filter(([,v])=>v==='PASS').map(([k])=>k).join(' · ')+' 기본 실행 사용자 확인.';left='기능별 터치·미디어·왕복 동기화의 상세 증거는 별도입니다.';type='사용자 보고';date=d.qa_reported_at+' 보고 · 실제 시험일 미기록';}
     else if(key==='UPDATE') {
       if(d.product_id==='toeic-lab') {done='기존 버전 위 업데이트 정상·학습 기록 보존 사용자 확인.';left='이전 버전 번호가 특정되지 않아 모든 업데이트 경로로 확대하지 않습니다.';type='사용자 보고';date='2026-09-30 기존 보고 유지';}
-      else if(d.product_id==='jlpt-vocabulary-grammar-lab') {done='RC1 → RC2 기존 노트 식별자와 기존 카드 행 해시 보존 검사.';left='파일 내부 비교의 PARTIAL입니다. 실제 앱 업데이트·동기화의 전체 확인은 남았습니다.';}
+      else if(d.product_id==='jlpt-vocabulary-grammar-lab') {done='RC1 → RC2 기존 노트 식별자와 기존 카드 행 해시 보존 검사.';left='파일 내부 비교의 PARTIAL입니다. 업데이트 전후의 일정과 복습 이력 보존은 별도 검사입니다.';}
       else {done='해당 제품의 업데이트 전후 결과가 특정되지 않았습니다.';left='같은 제품의 이전판 → 현재판 경로와 학습 이력 보존 확인이 필요합니다.';}
     }
     return `<details class="qa-evidence"><summary>검증 근거 보기</summary><dl><dt>확인한 범위</dt><dd>${esc(done)}</dd><dt>남은 확인</dt><dd>${esc(left)}</dd><dt>근거·날짜</dt><dd>${esc(type)} · ${esc(date)}</dd></dl><a class="text-link" href="${esc(d.release_url)}" target="_blank" rel="noopener noreferrer">원문 기록 보기 · GitHub 접근 권한 필요</a></details>`;

@@ -55,7 +55,7 @@
         "UPDATE": "PASS",
         "DEVICE": "NOT_TESTED"
       },
-      "qa_note": "Anki 엔진 25.9.2에서 새 프로필 30,790장, v1.7.1-RC1의 기존 카드 ID 23,290장과 복습 일정·평점 로그 7종 표본, 재가져오기 추가 0장을 확인했습니다. Anki Desktop 앱 화면·iPhone·iPad 실기기·AnkiWeb 동기화는 미검증입니다.",
+      "qa_note": "출시 당시 기록 · Anki 엔진 25.9.2에서 새 프로필 30,790장, v1.7.1-RC1의 기존 카드 ID 23,290장과 복습 일정·평점 로그 7종 표본, 재가져오기 추가 0장을 확인했습니다. Anki Desktop 앱 화면·iPhone·iPad 실기기·AnkiWeb 동기화는 미검증입니다.",
       "sample": {
         "type": "유사 한자",
         "prompt": "‘흙’을 뜻하는 한자는 무엇일까요?",
@@ -202,7 +202,17 @@
           "explanation": "5단 동사 書く의 끝 く를 いて로 바꿉니다. 書いた는 과거형을 만드는 た형입니다."
         }
       ],
-      "shot_kind": "card"
+      "shot_kind": "card",
+      "runtime_devices": {
+        "Desktop": "PASS",
+        "iPad": "PASS",
+        "iPhone": "PASS",
+        "Android": "PASS"
+      },
+      "runtime_sync": "PASS",
+      "runtime_reported_at": "2026-12-03",
+      "runtime_scope": "게시된 APKG의 실제 사용 및 기기 간 동기화",
+      "device_note": "2026-12-03 사용자 실기기 확인. 앱·OS 세부 버전과 시험 시각은 미기록입니다."
     },
     {
       "subject": "japanese",
@@ -254,7 +264,7 @@
         "UPDATE": "PARTIAL",
         "DEVICE": "NOT_TESTED"
       },
-      "qa_note": "Anki 엔진 25.9.2에서 새 프로필 23,290장, 재가져오기 중복 0장, 기존 v1.3.1 학습·v1.7.0 실전·별도 QUIZ 카드와 복습 표본 8장의 일정 및 로그를 확인했습니다. Anki 앱 화면·실기기·AnkiWeb 동기화는 미검증입니다.",
+      "qa_note": "출시 당시 기록 · Anki 엔진 25.9.2에서 새 프로필 23,290장, 재가져오기 중복 0장, 기존 v1.3.1 학습·v1.7.0 실전·별도 QUIZ 카드와 복습 표본 8장의 일정 및 로그를 확인했습니다. Anki 앱 화면·실기기·AnkiWeb 동기화는 미검증입니다.",
       "sample": {
         "type": "유사 한자",
         "prompt": "‘흙’을 뜻하는 한자는 무엇일까요?",
@@ -413,7 +423,17 @@
           "explanation": "5단 동사 書く의 끝 く를 いて로 바꿉니다. 書いた는 과거형을 만드는 た형입니다."
         }
       ],
-      "shot_kind": "card"
+      "shot_kind": "card",
+      "runtime_devices": {
+        "Desktop": "PASS",
+        "iPad": "PASS",
+        "iPhone": "PASS",
+        "Android": "PASS"
+      },
+      "runtime_sync": "PASS",
+      "runtime_reported_at": "2026-12-03",
+      "runtime_scope": "게시된 APKG의 실제 사용 및 기기 간 동기화",
+      "device_note": "2026-12-03 사용자 실기기 확인. 앱·OS 세부 버전과 시험 시각은 미기록입니다."
     },
     {
       "subject": "japanese",
@@ -454,7 +474,7 @@
         "UPDATE": "PARTIAL",
         "DEVICE": "NOT_TESTED"
       },
-      "qa_note": "Anki 공식 엔진 25.09·26.09.4의 새 가져오기, v1.8.2 → v1.9.2 업데이트와 36회 테스트 복습 이력 보존, 검색·필터 덱을 확인했습니다. Desktop 앱 화면·사용자 컬렉션·실기기·AnkiWeb·시스템 클립보드는 미검증입니다.",
+      "qa_note": "출시 당시 기록 · Anki 공식 엔진 25.09·26.09.4의 새 가져오기, v1.8.2 → v1.9.2 업데이트와 36회 테스트 복습 이력 보존, 검색·필터 덱을 확인했습니다. Desktop 앱 화면·사용자 컬렉션·실기기·AnkiWeb·시스템 클립보드는 미검증입니다.",
       "sample": {
         "type": "한자 인식",
         "prompt": "語의 핵심 뜻을 고르세요.",
@@ -553,7 +573,17 @@
           "N2",
           "N1"
         ]
-      }
+      },
+      "runtime_devices": {
+        "Desktop": "PASS",
+        "iPad": "PASS",
+        "iPhone": "PASS",
+        "Android": "PASS"
+      },
+      "runtime_sync": "PASS",
+      "runtime_reported_at": "2026-12-03",
+      "runtime_scope": "게시된 APKG의 실제 사용 및 기기 간 동기화",
+      "device_note": "2026-12-03 사용자 실기기 확인. 앱·OS 세부 버전과 시험 시각은 미기록입니다."
     },
     {
       "learner": {
@@ -615,15 +645,15 @@
         "UPDATE": "PARTIAL",
         "DEVICE": "PARTIAL"
       },
-      "qa_note": "파일·카드 구조 검사 PASS. 새 프로필 가져오기는 사용자 확인 PASS이며 Desktop·iPhone·iPad 기본 실행도 확인했습니다. DEVICE PARTIAL은 세부 기능·동기화 QA가 남았다는 뜻입니다. 업데이트 대상이 특정되지 않아 기존 UPDATE 판정을 유지합니다.",
-      "device_note": "2026-10-02 사용자 보고 · 기기별 기본 실행 확인. 실제 시험일·앱/OS 버전·세부 기능·왕복 동기화 증거는 별도입니다.",
+      "qa_note": "출시 당시 기록 · 파일·카드 구조 검사 PASS. 새 프로필 가져오기는 사용자 확인 PASS이며 Desktop·iPhone·iPad 기본 실행도 확인했습니다. DEVICE PARTIAL은 세부 기능·동기화 QA가 남았다는 뜻입니다. 업데이트 대상이 특정되지 않아 기존 UPDATE 판정을 유지합니다.",
+      "device_note": "2026-12-03 사용자 실기기 확인. 앱·OS 세부 버전과 시험 시각은 미기록입니다.",
       "runtime_devices": {
         "Desktop": "PASS",
-        "iPhone": "PASS",
         "iPad": "PASS",
-        "Android": "NOT_TESTED"
+        "iPhone": "PASS",
+        "Android": "PASS"
       },
-      "runtime_scope": "기본 실행 확인; 세부 기능·동기화 QA 미완료",
+      "runtime_scope": "게시된 APKG의 실제 사용 및 기기 간 동기화",
       "download_note": "",
       "preview": "previews/jlpt-vocabulary-grammar-lab/v2.0.0-rc2/index.html",
       "shots": [
@@ -680,7 +710,9 @@
           "N2",
           "N1"
         ]
-      }
+      },
+      "runtime_sync": "PASS",
+      "runtime_reported_at": "2026-12-03"
     },
     {
       "learner": {
@@ -733,15 +765,15 @@
         "UPDATE": "NOT_TESTED",
         "DEVICE": "PARTIAL"
       },
-      "qa_note": "파일·카드 구조 검사 PASS. 새 프로필 가져오기는 사용자 확인 PASS이며 Desktop·iPhone·iPad 기본 실행도 확인했습니다. DEVICE PARTIAL은 세부 기능·동기화 QA가 남았다는 뜻입니다. 업데이트 대상이 특정되지 않아 기존 UPDATE 판정을 유지합니다.",
-      "device_note": "2026-10-02 사용자 보고 · 기기별 기본 실행 확인. 실제 시험일·앱/OS 버전·세부 기능·왕복 동기화 증거는 별도입니다.",
+      "qa_note": "출시 당시 기록 · 파일·카드 구조 검사 PASS. 새 프로필 가져오기는 사용자 확인 PASS이며 Desktop·iPhone·iPad 기본 실행도 확인했습니다. DEVICE PARTIAL은 세부 기능·동기화 QA가 남았다는 뜻입니다. 업데이트 대상이 특정되지 않아 기존 UPDATE 판정을 유지합니다.",
+      "device_note": "2026-12-03 사용자 실기기 확인. 앱·OS 세부 버전과 시험 시각은 미기록입니다.",
       "runtime_devices": {
         "Desktop": "PASS",
-        "iPhone": "PASS",
         "iPad": "PASS",
-        "Android": "NOT_TESTED"
+        "iPhone": "PASS",
+        "Android": "PASS"
       },
-      "runtime_scope": "기본 실행 확인; 세부 기능·동기화 QA 미완료",
+      "runtime_scope": "게시된 APKG의 실제 사용 및 기기 간 동기화",
       "download_note": "",
       "preview": "previews/business-japanese/v1.1.0-rc2/index.html",
       "shots": [
@@ -786,7 +818,9 @@
       "tracks": {
         "language": [],
         "work": []
-      }
+      },
+      "runtime_sync": "PASS",
+      "runtime_reported_at": "2026-12-03"
     },
     {
       "learner": {
@@ -838,15 +872,15 @@
         "UPDATE": "NOT_TESTED",
         "DEVICE": "PARTIAL"
       },
-      "qa_note": "파일·카드 구조 검사 PASS. 새 프로필 가져오기는 사용자 확인 PASS이며 Desktop·iPhone·iPad 기본 실행도 확인했습니다. DEVICE PARTIAL은 세부 기능·동기화 QA가 남았다는 뜻입니다. 업데이트 대상이 특정되지 않아 기존 UPDATE 판정을 유지합니다.",
-      "device_note": "2026-10-02 사용자 보고 · 기기별 기본 실행 확인. 실제 시험일·앱/OS 버전·세부 기능·왕복 동기화 증거는 별도입니다.",
+      "qa_note": "출시 당시 기록 · 파일·카드 구조 검사 PASS. 새 프로필 가져오기는 사용자 확인 PASS이며 Desktop·iPhone·iPad 기본 실행도 확인했습니다. DEVICE PARTIAL은 세부 기능·동기화 QA가 남았다는 뜻입니다. 업데이트 대상이 특정되지 않아 기존 UPDATE 판정을 유지합니다.",
+      "device_note": "2026-12-03 사용자 실기기 확인. 앱·OS 세부 버전과 시험 시각은 미기록입니다.",
       "runtime_devices": {
         "Desktop": "PASS",
-        "iPhone": "PASS",
         "iPad": "PASS",
-        "Android": "NOT_TESTED"
+        "iPhone": "PASS",
+        "Android": "PASS"
       },
-      "runtime_scope": "기본 실행 확인; 세부 기능·동기화 QA 미완료",
+      "runtime_scope": "게시된 APKG의 실제 사용 및 기기 간 동기화",
       "download_note": "",
       "preview": "previews/jlpt-confusion-context-lab/v1.1.0-rc3/index.html",
       "shots": [
@@ -896,7 +930,9 @@
           "N2",
           "N1"
         ]
-      }
+      },
+      "runtime_sync": "PASS",
+      "runtime_reported_at": "2026-12-03"
     },
     {
       "subject": "japanese",
@@ -935,7 +971,7 @@
         "UPDATE": "NOT_TESTED",
         "DEVICE": "NOT_TESTED"
       },
-      "qa_note": "정적 검사와 모의 동작 17개를 확인했습니다. Anki 가져오기·업데이트·실기기·동기화는 미검증입니다.",
+      "qa_note": "출시 당시 기록 · 정적 검사와 모의 동작 17개를 확인했습니다. Anki 가져오기·업데이트·실기기·동기화는 미검증입니다.",
       "sample": {
         "type": "동사 분류",
         "prompt": "帰る（かえる）는 어느 활용 그룹일까요?",
@@ -971,7 +1007,17 @@
       "tracks": {
         "language": []
       },
-      "shot_kind": "card"
+      "shot_kind": "card",
+      "runtime_devices": {
+        "Desktop": "PASS",
+        "iPad": "PASS",
+        "iPhone": "PASS",
+        "Android": "PASS"
+      },
+      "runtime_sync": "PASS",
+      "runtime_reported_at": "2026-12-03",
+      "runtime_scope": "게시된 APKG의 실제 사용 및 기기 간 동기화",
+      "device_note": "2026-12-03 사용자 실기기 확인. 앱·OS 세부 버전과 시험 시각은 미기록입니다."
     },
     {
       "subject": "japanese",
@@ -1016,7 +1062,7 @@
         "UPDATE": "NOT_TESTED",
         "DEVICE": "NOT_TESTED"
       },
-      "qa_note": "ZIP·SQLite·식별자·재현과 작업 재개를 검사했습니다. Anki 엔진 가져오기·실기기·동기화는 미검증입니다.",
+      "qa_note": "출시 당시 기록 · ZIP·SQLite·식별자·재현과 작업 재개를 검사했습니다. Anki 엔진 가져오기·실기기·동기화는 미검증입니다.",
       "sample": {
         "type": "대표어 읽기",
         "prompt": "毎日은 어떻게 읽을까요?",
@@ -1054,7 +1100,17 @@
           "N5"
         ]
       },
-      "shot_kind": "card"
+      "shot_kind": "card",
+      "runtime_devices": {
+        "Desktop": "PASS",
+        "iPad": "PASS",
+        "iPhone": "PASS",
+        "Android": "PASS"
+      },
+      "runtime_sync": "PASS",
+      "runtime_reported_at": "2026-12-03",
+      "runtime_scope": "게시된 APKG의 실제 사용 및 기기 간 동기화",
+      "device_note": "2026-12-03 사용자 실기기 확인. 앱·OS 세부 버전과 시험 시각은 미기록입니다."
     },
     {
       "learner": {
@@ -1116,15 +1172,15 @@
         "UPDATE": "PASS",
         "DEVICE": "PARTIAL"
       },
-      "qa_note": "사용자 요청에 따라 STATIC은 NOT_TESTED로 유지합니다. 수정 예정 내용이 있으며 현행 버전으로 학습 중입니다. 새 프로필 가져오기는 사용자 확인 PASS이며 Desktop·iPhone·iPad 기본 실행도 확인했습니다. DEVICE PARTIAL은 세부 기능·동기화 QA가 남았다는 뜻입니다. 기존에 확인된 업데이트 PASS를 유지합니다.",
-      "device_note": "2026-10-02 사용자 보고 · 기기별 기본 실행 확인. 실제 시험일·앱/OS 버전·세부 기능·왕복 동기화 증거는 별도입니다.",
+      "qa_note": "출시 당시 기록 · 사용자 요청에 따라 STATIC은 NOT_TESTED로 유지합니다. 수정 예정 내용이 있으며 현행 버전으로 학습 중입니다. 새 프로필 가져오기는 사용자 확인 PASS이며 Desktop·iPhone·iPad 기본 실행도 확인했습니다. DEVICE PARTIAL은 세부 기능·동기화 QA가 남았다는 뜻입니다. 기존에 확인된 업데이트 PASS를 유지합니다.",
+      "device_note": "2026-12-03 사용자 실기기 확인. 앱·OS 세부 버전과 시험 시각은 미기록입니다.",
       "runtime_devices": {
         "Desktop": "PASS",
-        "iPhone": "PASS",
         "iPad": "PASS",
-        "Android": "NOT_TESTED"
+        "iPhone": "PASS",
+        "Android": "PASS"
       },
-      "runtime_scope": "기본 실행 확인; 세부 기능·동기화 QA 미완료",
+      "runtime_scope": "게시된 APKG의 실제 사용 및 기기 간 동기화",
       "download_note": "",
       "preview": "previews/toeic-vocabulary/v1.2.0-rc5/index.html",
       "shots": [
@@ -1171,7 +1227,9 @@
       "tracks": {
         "language": [],
         "practice": []
-      }
+      },
+      "runtime_sync": "PASS",
+      "runtime_reported_at": "2026-12-03"
     },
     {
       "learner": {
@@ -1230,15 +1288,15 @@
         "UPDATE": "NOT_TESTED",
         "DEVICE": "PARTIAL"
       },
-      "qa_note": "파일·카드 구조 검사 PASS. 새 프로필 가져오기는 사용자 확인 PASS이며 Desktop·iPhone·iPad 기본 실행도 확인했습니다. 세부 기능·동기화 QA는 별도입니다.",
-      "device_note": "2026-10-02 사용자 보고 · 기기별 기본 실행 확인. 실제 시험일·앱/OS 버전·세부 기능·왕복 동기화 증거는 별도입니다.",
+      "qa_note": "출시 당시 기록 · 파일·카드 구조 검사 PASS. 새 프로필 가져오기는 사용자 확인 PASS이며 Desktop·iPhone·iPad 기본 실행도 확인했습니다. 세부 기능·동기화 QA는 별도입니다.",
+      "device_note": "2026-12-03 사용자 실기기 확인. 앱·OS 세부 버전과 시험 시각은 미기록입니다.",
       "runtime_devices": {
         "Desktop": "PASS",
-        "iPhone": "PASS",
         "iPad": "PASS",
-        "Android": "NOT_TESTED"
+        "iPhone": "PASS",
+        "Android": "PASS"
       },
-      "runtime_scope": "기본 실행 확인; 세부 기능·동기화 QA 미완료",
+      "runtime_scope": "게시된 APKG의 실제 사용 및 기기 간 동기화",
       "download_note": "",
       "preview": "previews/toeic-rc/vol3-ai-interactive/v2.0.0/index.html",
       "shots": [
@@ -1284,7 +1342,9 @@
       "counts": {},
       "tracks": {
         "practice": []
-      }
+      },
+      "runtime_sync": "PASS",
+      "runtime_reported_at": "2026-12-03"
     },
     {
       "learner": {
@@ -1340,15 +1400,15 @@
         "UPDATE": "NOT_TESTED",
         "DEVICE": "PARTIAL"
       },
-      "qa_note": "파일·카드 구조 검사 PASS. 새 프로필 가져오기는 사용자 확인 PASS이며 Desktop·iPhone·iPad 기본 실행도 확인했습니다. DEVICE PARTIAL은 세부 기능·동기화 QA가 남았다는 뜻입니다. 업데이트 대상이 특정되지 않아 기존 UPDATE 판정을 유지합니다.",
-      "device_note": "2026-10-02 사용자 보고 · 기기별 기본 실행 확인. 실제 시험일·앱/OS 버전·세부 기능·왕복 동기화 증거는 별도입니다.",
+      "qa_note": "출시 당시 기록 · 파일·카드 구조 검사 PASS. 새 프로필 가져오기는 사용자 확인 PASS이며 Desktop·iPhone·iPad 기본 실행도 확인했습니다. DEVICE PARTIAL은 세부 기능·동기화 QA가 남았다는 뜻입니다. 업데이트 대상이 특정되지 않아 기존 UPDATE 판정을 유지합니다.",
+      "device_note": "2026-12-03 사용자 실기기 확인. 앱·OS 세부 버전과 시험 시각은 미기록입니다.",
       "runtime_devices": {
         "Desktop": "PASS",
-        "iPhone": "PASS",
         "iPad": "PASS",
-        "Android": "NOT_TESTED"
+        "iPhone": "PASS",
+        "Android": "PASS"
       },
-      "runtime_scope": "기본 실행 확인; 세부 기능·동기화 QA 미완료",
+      "runtime_scope": "게시된 APKG의 실제 사용 및 기기 간 동기화",
       "download_note": "",
       "preview": "previews/electrical-engineer-summary/v1.0.0/index.html",
       "shots": [
@@ -1432,7 +1492,9 @@
       },
       "tracks": {
         "summary": []
-      }
+      },
+      "runtime_sync": "PASS",
+      "runtime_reported_at": "2026-12-03"
     },
     {
       "learner": {
@@ -1486,15 +1548,15 @@
         "UPDATE": "NOT_TESTED",
         "DEVICE": "PARTIAL"
       },
-      "qa_note": "파일·카드 구조 검사 PASS. 새 프로필 가져오기는 사용자 확인 PASS이며 Desktop·iPhone·iPad 기본 실행도 확인했습니다. DEVICE PARTIAL은 세부 기능·동기화 QA가 남았다는 뜻입니다. 업데이트 대상이 특정되지 않아 기존 UPDATE 판정을 유지합니다.",
-      "device_note": "2026-10-02 사용자 보고 · 기기별 기본 실행 확인. 실제 시험일·앱/OS 버전·세부 기능·왕복 동기화 증거는 별도입니다.",
+      "qa_note": "출시 당시 기록 · 파일·카드 구조 검사 PASS. 새 프로필 가져오기는 사용자 확인 PASS이며 Desktop·iPhone·iPad 기본 실행도 확인했습니다. DEVICE PARTIAL은 세부 기능·동기화 QA가 남았다는 뜻입니다. 업데이트 대상이 특정되지 않아 기존 UPDATE 판정을 유지합니다.",
+      "device_note": "2026-12-03 사용자 실기기 확인. 앱·OS 세부 버전과 시험 시각은 미기록입니다.",
       "runtime_devices": {
         "Desktop": "PASS",
-        "iPhone": "PASS",
         "iPad": "PASS",
-        "Android": "NOT_TESTED"
+        "iPhone": "PASS",
+        "Android": "PASS"
       },
-      "runtime_scope": "기본 실행 확인; 세부 기능·동기화 QA 미완료",
+      "runtime_scope": "게시된 APKG의 실제 사용 및 기기 간 동기화",
       "download_note": "",
       "preview": "previews/electrical-engineer-cbt/v1.0.0/index.html",
       "shots": [
@@ -1538,7 +1600,9 @@
       },
       "tracks": {
         "practice": []
-      }
+      },
+      "runtime_sync": "PASS",
+      "runtime_reported_at": "2026-12-03"
     },
     {
       "learner": {
@@ -1600,15 +1664,15 @@
         "UPDATE": "NOT_TESTED",
         "DEVICE": "PARTIAL"
       },
-      "qa_note": "단독 APKG가 Release에 등록됐으며 크기·SHA-256이 기존 CRC·SQLite 검증본과 일치합니다. STATIC은 구조 확인 범위의 PARTIAL이며 미디어·필드 참조 전수 검사는 남아 있습니다. 새 프로필 가져오기와 Android 기본 실행은 사용자 확인 PASS입니다.",
-      "device_note": "2026-10-02 사용자 보고 · 기기별 기본 실행 확인. 실제 시험일·앱/OS 버전·세부 기능·왕복 동기화 증거는 별도입니다.",
+      "qa_note": "출시 당시 기록 · 단독 APKG가 Release에 등록됐으며 크기·SHA-256이 기존 CRC·SQLite 검증본과 일치합니다. STATIC은 구조 확인 범위의 PARTIAL이며 미디어·필드 참조 전수 검사는 남아 있습니다. 새 프로필 가져오기와 Android 기본 실행은 사용자 확인 PASS입니다.",
+      "device_note": "2026-12-03 사용자 실기기 확인. 앱·OS 세부 버전과 시험 시각은 미기록입니다.",
       "runtime_devices": {
-        "Desktop": "NOT_TESTED",
-        "iPhone": "NOT_TESTED",
-        "iPad": "NOT_TESTED",
+        "Desktop": "PASS",
+        "iPad": "PASS",
+        "iPhone": "PASS",
         "Android": "PASS"
       },
-      "runtime_scope": "기본 실행 확인; 세부 기능·동기화 QA 미완료",
+      "runtime_scope": "게시된 APKG의 실제 사용 및 기기 간 동기화",
       "download_note": "설치에는 EPD_Anki_MASTER_v0.9.0.apkg를 사용하세요. 예전 MASTER PACKAGE ZIP은 손상 기록으로 다운로드가 차단되어 있습니다.",
       "preview": "previews/epd-auditor/v0.9.0/index.html",
       "shots": [
@@ -1663,7 +1727,9 @@
       "tracks": {
         "summary": [],
         "work": []
-      }
+      },
+      "runtime_sync": "PASS",
+      "runtime_reported_at": "2026-12-03"
     },
     {
       "subject": "tools",
@@ -1905,7 +1971,7 @@
           "v1.7.0 실전 전용판"
         ]
       ],
-      "qa_note": "이 릴리스는 보관용입니다. 검사 기록은 해당 배포 ZIP의 QA 문서에서 확인할 수 있습니다.",
+      "qa_note": "출시 당시 기록 · 이 릴리스는 보관용입니다. 검사 기록은 해당 배포 ZIP의 QA 문서에서 확인할 수 있습니다.",
       "sample": {
         "type": "어휘·문맥",
         "prompt": "痛みが治まる（いたみがおさまる）의 뜻은 무엇일까요?",
@@ -2006,7 +2072,17 @@
       "qa_source": "릴리스 QA",
       "preview_asset": "Kanji_Revolution_PREVIEW_v1.6.0.html",
       "preview_scope": "사이트에서 풀어볼 수 있도록 구성한 공개 예시입니다.",
-      "shot_kind": "card"
+      "shot_kind": "card",
+      "runtime_devices": {
+        "Desktop": "PASS",
+        "iPad": "PASS",
+        "iPhone": "PASS",
+        "Android": "PASS"
+      },
+      "runtime_sync": "PASS",
+      "runtime_reported_at": "2026-12-03",
+      "runtime_scope": "게시된 APKG의 실제 사용 및 기기 간 동기화",
+      "device_note": "2026-12-03 사용자 실기기 확인. 앱·OS 세부 버전과 시험 시각은 미기록입니다."
     },
     {
       "subject": "japanese",
@@ -2055,7 +2131,7 @@
         "UPDATE": "NOT_TESTED",
         "DEVICE": "NOT_TESTED"
       },
-      "qa_note": "식별자·카드 행·미디어 보존을 파일로 확인했습니다. 이 버전의 실제 Anki 가져오기·업데이트·실기기·동기화는 당시 검증하지 않았습니다.",
+      "qa_note": "출시 당시 기록 · 식별자·카드 행·미디어 보존을 파일로 확인했습니다. 이 버전의 실제 Anki 가져오기·업데이트·실기기·동기화는 당시 검증하지 않았습니다.",
       "sample": {
         "type": "한자 읽기",
         "prompt": "何의 음독과 훈독을 떠올려 보세요.",
@@ -2110,7 +2186,17 @@
       "qa_source": "릴리스 QA",
       "preview_asset": "Kanji_Revolution_PREVIEW_v1.3.1-RC1.html",
       "preview_scope": "사이트에서 풀어볼 수 있도록 구성한 공개 예시입니다.",
-      "shot_kind": "adapted"
+      "shot_kind": "adapted",
+      "runtime_devices": {
+        "Desktop": "PASS",
+        "iPad": "PASS",
+        "iPhone": "PASS",
+        "Android": "PASS"
+      },
+      "runtime_sync": "PASS",
+      "runtime_reported_at": "2026-12-03",
+      "runtime_scope": "게시된 APKG의 실제 사용 및 기기 간 동기화",
+      "device_note": "2026-12-03 사용자 실기기 확인. 앱·OS 세부 버전과 시험 시각은 미기록입니다."
     },
     {
       "subject": "japanese",
@@ -2159,7 +2245,7 @@
         "UPDATE": "PARTIAL",
         "DEVICE": "NOT_TESTED"
       },
-      "qa_note": "Anki 엔진 25.9.2의 새 가져오기와 중복 없는 재가져오기, v1.6 → v1.7 업데이트의 일정 표본 5장과 Chromium 화면 표본을 확인했습니다. AnkiMobile 실기기와 AnkiWeb 동기화는 미검증입니다.",
+      "qa_note": "출시 당시 기록 · Anki 엔진 25.9.2의 새 가져오기와 중복 없는 재가져오기, v1.6 → v1.7 업데이트의 일정 표본 5장과 Chromium 화면 표본을 확인했습니다. AnkiMobile 실기기와 AnkiWeb 동기화는 미검증입니다.",
       "sample": {
         "type": "동사 활용",
         "prompt": "書く（かく）의 て형을 고르세요.",
@@ -2220,7 +2306,17 @@
       "qa_source": "릴리스 QA",
       "preview_asset": "Kanji_Revolution_PREVIEW_v1.7.0.html",
       "preview_scope": "사이트에서 풀어볼 수 있도록 구성한 공개 예시입니다.",
-      "shot_kind": "card"
+      "shot_kind": "card",
+      "runtime_devices": {
+        "Desktop": "PASS",
+        "iPad": "PASS",
+        "iPhone": "PASS",
+        "Android": "PASS"
+      },
+      "runtime_sync": "PASS",
+      "runtime_reported_at": "2026-12-03",
+      "runtime_scope": "게시된 APKG의 실제 사용 및 기기 간 동기화",
+      "device_note": "2026-12-03 사용자 실기기 확인. 앱·OS 세부 버전과 시험 시각은 미기록입니다."
     },
     {
       "subject": "japanese",
@@ -2270,7 +2366,7 @@
         "UPDATE": "NOT_TESTED",
         "DEVICE": "NOT_TESTED"
       },
-      "qa_note": "정적 검사와 HTTPS 대표 24장의 브라우저 동작을 확인했습니다. Anki 가져오기·업데이트·실기기·동기화는 미검증입니다.",
+      "qa_note": "출시 당시 기록 · 정적 검사와 HTTPS 대표 24장의 브라우저 동작을 확인했습니다. Anki 가져오기·업데이트·실기기·동기화는 미검증입니다.",
       "sample": {
         "type": "단어 읽기",
         "prompt": "理解는 어떻게 읽을까요?",
@@ -2333,7 +2429,17 @@
       "qa_source": "릴리스 QA",
       "preview_asset": "Kanji_Revolution_PREVIEW_v1.3.0-RC1.html",
       "preview_scope": "사이트에서 풀어볼 수 있도록 구성한 공개 예시입니다.",
-      "shot_kind": "adapted"
+      "shot_kind": "adapted",
+      "runtime_devices": {
+        "Desktop": "PASS",
+        "iPad": "PASS",
+        "iPhone": "PASS",
+        "Android": "PASS"
+      },
+      "runtime_sync": "PASS",
+      "runtime_reported_at": "2026-12-03",
+      "runtime_scope": "게시된 APKG의 실제 사용 및 기기 간 동기화",
+      "device_note": "2026-12-03 사용자 실기기 확인. 앱·OS 세부 버전과 시험 시각은 미기록입니다."
     },
     {
       "subject": "japanese",
@@ -2374,7 +2480,7 @@
         "UPDATE": "NOT_TESTED",
         "DEVICE": "NOT_TESTED"
       },
-      "qa_note": "파일 구조와 N5~N1 15종의 브라우저 표본을 확인했습니다. 실제 Anki 가져오기·업데이트·실기기·동기화는 미검증입니다.",
+      "qa_note": "출시 당시 기록 · 파일 구조와 N5~N1 15종의 브라우저 표본을 확인했습니다. 실제 Anki 가져오기·업데이트·실기기·동기화는 미검증입니다.",
       "sample": {
         "type": "한자 인식",
         "prompt": "笑의 핵심 뜻을 떠올려 보세요.",
@@ -2436,7 +2542,17 @@
       "prerelease": true,
       "qa_source": "릴리스 QA",
       "preview_asset": "JLPT_Kanji_LAB_2136_PREVIEW_v1.8.2-RC1.html",
-      "preview_scope": "사이트에서 풀어볼 수 있도록 구성한 공개 예시입니다."
+      "preview_scope": "사이트에서 풀어볼 수 있도록 구성한 공개 예시입니다.",
+      "runtime_devices": {
+        "Desktop": "PASS",
+        "iPad": "PASS",
+        "iPhone": "PASS",
+        "Android": "PASS"
+      },
+      "runtime_sync": "PASS",
+      "runtime_reported_at": "2026-12-03",
+      "runtime_scope": "게시된 APKG의 실제 사용 및 기기 간 동기화",
+      "device_note": "2026-12-03 사용자 실기기 확인. 앱·OS 세부 버전과 시험 시각은 미기록입니다."
     },
     {
       "subject": "japanese",
@@ -2477,7 +2593,7 @@
         "UPDATE": "NOT_TESTED",
         "DEVICE": "NOT_TESTED"
       },
-      "qa_note": "파일 구조와 독해 후리가나·JavaScript를 검사했습니다. 실제 Anki 가져오기·업데이트·실기기·동기화 및 음악 동시 재생은 미검증입니다.",
+      "qa_note": "출시 당시 기록 · 파일 구조와 독해 후리가나·JavaScript를 검사했습니다. 실제 Anki 가져오기·업데이트·실기기·동기화 및 음악 동시 재생은 미검증입니다.",
       "sample": {
         "type": "N5 독해",
         "prompt": "図書館は金曜日だけ午後六時に閉まります。金曜日は何時に閉まりますか。",
@@ -2544,7 +2660,17 @@
       "prerelease": true,
       "qa_source": "릴리스 QA",
       "preview_asset": "JLPT_Kanji_LAB_2136_PREVIEW_v1.8.1-RC1.html",
-      "preview_scope": "사이트에서 풀어볼 수 있도록 구성한 공개 예시입니다."
+      "preview_scope": "사이트에서 풀어볼 수 있도록 구성한 공개 예시입니다.",
+      "runtime_devices": {
+        "Desktop": "PASS",
+        "iPad": "PASS",
+        "iPhone": "PASS",
+        "Android": "PASS"
+      },
+      "runtime_sync": "PASS",
+      "runtime_reported_at": "2026-12-03",
+      "runtime_scope": "게시된 APKG의 실제 사용 및 기기 간 동기화",
+      "device_note": "2026-12-03 사용자 실기기 확인. 앱·OS 세부 버전과 시험 시각은 미기록입니다."
     },
     {
       "learner": {
@@ -2606,15 +2732,15 @@
         "UPDATE": "NOT_TESTED",
         "DEVICE": "PARTIAL"
       },
-      "qa_note": "사용자 요청에 따라 STATIC은 NOT_TESTED로 유지합니다. 수정 예정 내용이 있으며 현행 버전으로 학습 중입니다. 새 프로필 가져오기는 사용자 확인 PASS이며 Desktop·iPhone·iPad 기본 실행도 확인했습니다. DEVICE PARTIAL은 세부 기능·동기화 QA가 남았다는 뜻입니다. 업데이트 대상이 특정되지 않아 기존 UPDATE 판정을 유지합니다.",
-      "device_note": "2026-10-02 사용자 보고 · 기기별 기본 실행 확인. 실제 시험일·앱/OS 버전·세부 기능·왕복 동기화 증거는 별도입니다.",
+      "qa_note": "출시 당시 기록 · 사용자 요청에 따라 STATIC은 NOT_TESTED로 유지합니다. 수정 예정 내용이 있으며 현행 버전으로 학습 중입니다. 새 프로필 가져오기는 사용자 확인 PASS이며 Desktop·iPhone·iPad 기본 실행도 확인했습니다. DEVICE PARTIAL은 세부 기능·동기화 QA가 남았다는 뜻입니다. 업데이트 대상이 특정되지 않아 기존 UPDATE 판정을 유지합니다.",
+      "device_note": "2026-12-03 사용자 실기기 확인. 앱·OS 세부 버전과 시험 시각은 미기록입니다.",
       "runtime_devices": {
         "Desktop": "PASS",
-        "iPhone": "PASS",
         "iPad": "PASS",
-        "Android": "NOT_TESTED"
+        "iPhone": "PASS",
+        "Android": "PASS"
       },
-      "runtime_scope": "기본 실행 확인; 세부 기능·동기화 QA 미완료",
+      "runtime_scope": "게시된 APKG의 실제 사용 및 기기 간 동기화",
       "download_note": "",
       "preview": "previews/kanji-revolution/v1.2.0-rc1/index.html",
       "shots": [
@@ -2681,7 +2807,9 @@
         }
       ],
       "blocked": false,
-      "counts": {}
+      "counts": {},
+      "runtime_sync": "PASS",
+      "runtime_reported_at": "2026-12-03"
     },
     {
       "learner": null,
@@ -2711,10 +2839,15 @@
         "UPDATE": "NOT_TESTED",
         "DEVICE": "PARTIAL"
       },
-      "qa_note": "해당 버전의 Release 기록을 기준으로 표시합니다. 현재판 검증을 이전판으로 승계하지 않습니다.",
-      "device_note": "사용자 실행 보고(2026.09.30): Desktop·iPhone PASS, Anki 25.09. iPad·Android는 NOT_TESTED로 기록되어 있습니다.",
-      "runtime_devices": {},
-      "runtime_scope": "",
+      "qa_note": "출시 당시 기록 · 해당 버전의 Release 기록을 기준으로 표시합니다. 현재판 검증을 이전판으로 승계하지 않습니다.",
+      "device_note": "2026-12-03 사용자 실기기 확인. 앱·OS 세부 버전과 시험 시각은 미기록입니다.",
+      "runtime_devices": {
+        "Desktop": "PASS",
+        "iPad": "PASS",
+        "iPhone": "PASS",
+        "Android": "PASS"
+      },
+      "runtime_scope": "게시된 APKG의 실제 사용 및 기기 간 동기화",
       "download_note": "",
       "preview": null,
       "shots": [
@@ -2807,7 +2940,9 @@
       "blocked": false,
       "counts": {},
       "preview_scope": "릴리스에 연결된 실제 화면 2컷입니다.",
-      "preview_asset": "Kanji_Revolution_UI_PREVIEW_v1.1.0.html"
+      "preview_asset": "Kanji_Revolution_UI_PREVIEW_v1.1.0.html",
+      "runtime_sync": "PASS",
+      "runtime_reported_at": "2026-12-03"
     },
     {
       "learner": null,
@@ -2837,10 +2972,15 @@
         "UPDATE": "NOT_TESTED",
         "DEVICE": "NOT_TESTED"
       },
-      "qa_note": "해당 버전의 Release 기록을 기준으로 표시합니다. 현재판 검증을 이전판으로 승계하지 않습니다.",
-      "device_note": "",
-      "runtime_devices": {},
-      "runtime_scope": "",
+      "qa_note": "출시 당시 기록 · 해당 버전의 Release 기록을 기준으로 표시합니다. 현재판 검증을 이전판으로 승계하지 않습니다.",
+      "device_note": "2026-12-03 사용자 실기기 확인. 앱·OS 세부 버전과 시험 시각은 미기록입니다.",
+      "runtime_devices": {
+        "Desktop": "PASS",
+        "iPad": "PASS",
+        "iPhone": "PASS",
+        "Android": "PASS"
+      },
+      "runtime_scope": "게시된 APKG의 실제 사용 및 기기 간 동기화",
       "download_note": "",
       "preview": "previews/toeic-vocabulary/v1.1.0/index.html",
       "shots": [
@@ -2883,7 +3023,9 @@
         }
       ],
       "blocked": false,
-      "counts": {}
+      "counts": {},
+      "runtime_sync": "PASS",
+      "runtime_reported_at": "2026-12-03"
     },
     {
       "learner": {
@@ -2937,15 +3079,15 @@
         "UPDATE": "NOT_TESTED",
         "DEVICE": "PARTIAL"
       },
-      "qa_note": "파일·카드 구조 검사 PASS. 새 프로필 가져오기는 사용자 확인 PASS이며 Desktop·iPhone·iPad 기본 실행도 확인했습니다. DEVICE PARTIAL은 세부 기능·동기화 QA가 남았다는 뜻입니다. 업데이트 대상이 특정되지 않아 기존 UPDATE 판정을 유지합니다.",
-      "device_note": "2026-10-02 사용자 보고 · 기기별 기본 실행 확인. 실제 시험일·앱/OS 버전·세부 기능·왕복 동기화 증거는 별도입니다.",
+      "qa_note": "출시 당시 기록 · 파일·카드 구조 검사 PASS. 새 프로필 가져오기는 사용자 확인 PASS이며 Desktop·iPhone·iPad 기본 실행도 확인했습니다. DEVICE PARTIAL은 세부 기능·동기화 QA가 남았다는 뜻입니다. 업데이트 대상이 특정되지 않아 기존 UPDATE 판정을 유지합니다.",
+      "device_note": "2026-12-03 사용자 실기기 확인. 앱·OS 세부 버전과 시험 시각은 미기록입니다.",
       "runtime_devices": {
         "Desktop": "PASS",
-        "iPhone": "PASS",
         "iPad": "PASS",
-        "Android": "NOT_TESTED"
+        "iPhone": "PASS",
+        "Android": "PASS"
       },
-      "runtime_scope": "기본 실행 확인; 세부 기능·동기화 QA 미완료",
+      "runtime_scope": "게시된 APKG의 실제 사용 및 기기 간 동기화",
       "download_note": "",
       "preview": "previews/jlpt-kanji-lab/v1.2.0/index.html",
       "shots": [
@@ -2986,7 +3128,9 @@
         "media": 0,
         "needs_review": 0,
         "excluded": 0
-      }
+      },
+      "runtime_sync": "PASS",
+      "runtime_reported_at": "2026-12-03"
     },
     {
       "learner": null,
@@ -3016,10 +3160,15 @@
         "UPDATE": "NOT_TESTED",
         "DEVICE": "NOT_TESTED"
       },
-      "qa_note": "해당 버전의 Release 기록을 기준으로 표시합니다. 현재판 검증을 이전판으로 승계하지 않습니다.",
-      "device_note": "",
-      "runtime_devices": {},
-      "runtime_scope": "",
+      "qa_note": "출시 당시 기록 · 해당 버전의 Release 기록을 기준으로 표시합니다. 현재판 검증을 이전판으로 승계하지 않습니다.",
+      "device_note": "2026-12-03 사용자 실기기 확인. 앱·OS 세부 버전과 시험 시각은 미기록입니다.",
+      "runtime_devices": {
+        "Desktop": "PASS",
+        "iPad": "PASS",
+        "iPhone": "PASS",
+        "Android": "PASS"
+      },
+      "runtime_scope": "게시된 APKG의 실제 사용 및 기기 간 동기화",
       "download_note": "",
       "preview": "previews/kanji-revolution/v1.0.4/index.html",
       "shots": [
@@ -3054,7 +3203,167 @@
         }
       ],
       "blocked": false,
-      "counts": {}
+      "counts": {},
+      "runtime_sync": "PASS",
+      "runtime_reported_at": "2026-12-03"
     }
-  ]
+  ],
+  "device_report": {
+    "reported_at": "2026-12-03",
+    "evidence_type": "USER_REPORT",
+    "scope": "사용자가 지금까지 게시된 Anki 덱을 네 기기에서 사용하고 기기 간 동기화가 정상이라고 확인했습니다.",
+    "checks": {
+      "Desktop": "PASS",
+      "iPad": "PASS",
+      "iPhone": "PASS",
+      "Android": "PASS",
+      "SYNC": "PASS"
+    },
+    "releases": [
+      {
+        "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/tag/JLPT_Kanji_Revolution_V1.10.0-RC1",
+        "label": "한자혁명 · Kanji Revolution v1.10.0-RC1"
+      },
+      {
+        "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/tag/JLPT_Kanji_Revolution_V1.7.1-RC1",
+        "label": "한자혁명 · Kanji Revolution v1.7.1-RC1"
+      },
+      {
+        "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/tag/JLPT_Kanji_2136_v1.9.2-RC1",
+        "label": "JLPT Kanji LAB 2136 v1.9.2-RC1"
+      },
+      {
+        "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/tag/JLPT_Vocabulary_Grammar_V2.0.0_RC2",
+        "label": "JLPT Vocabulary & Grammar LAB v2.0.0-RC2"
+      },
+      {
+        "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/tag/Business_Japanese_LAB_BUNDLE",
+        "label": "Business Japanese LAB v1.1.0-RC2"
+      },
+      {
+        "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/tag/JLPT_Confusion_Context_LAB",
+        "label": "JLPT Confusion & Context LAB v1.1.0-RC3"
+      },
+      {
+        "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/tag/Japanese_Verb_LAB_v1.0.0-preview.1",
+        "label": "일본어 동사 활용 LAB v1.0.0-preview.1"
+      },
+      {
+        "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/tag/JLPT_Kanji_N5_v1.3.0-preview.1",
+        "label": "JLPT 한자 N5 제작 표본 v1.3.0-preview.1"
+      },
+      {
+        "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/tag/TOEIC_LAB_v1.2.0-RC5_Vocabulary",
+        "label": "TOEIC LAB v1.2.0-RC5"
+      },
+      {
+        "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/tag/TOEIC_RC_Vol3_AI_Interactive",
+        "label": "TOEIC RC Vol.3 v2.0.0"
+      },
+      {
+        "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/tag/Electrical_Engineer",
+        "label": "전기기사 요점정리 LAB v1.0.0"
+      },
+      {
+        "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/tag/Electrical_Engineer_CBT_FULL_2016-2026",
+        "label": "전기기사 CBT v1.0.0"
+      },
+      {
+        "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/tag/EPD_Anki_MASTER_PACKAGE",
+        "label": "EPD Auditor Anki v0.9.0"
+      },
+      {
+        "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/tag/JLPT_Kanji_Revolution_V1.6.0",
+        "label": "한자혁명 · 실전 제작 이력 v1.6.0"
+      },
+      {
+        "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/tag/JLPT_Kanji_Revolution_V1.3.1-RC1",
+        "label": "한자혁명 · TEXT 급수 보완 v1.3.1-RC1"
+      },
+      {
+        "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/tag/JLPT_Kanji_Revolution_V1.7.0",
+        "label": "한자혁명 · 5파트 실전 v1.7.0"
+      },
+      {
+        "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/tag/JLPT_Kanji_Revolution_V1.3.0-RC1",
+        "label": "한자혁명 · TEXT + 어휘 QUIZ v1.3.0-RC1"
+      },
+      {
+        "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/tag/JLPT_Kanji_2136_v1.8.2-RC1",
+        "label": "JLPT Kanji LAB 2136 v1.8.2-RC1"
+      },
+      {
+        "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/tag/JLPT_Kanji_2136_v1.8.1-RC1",
+        "label": "JLPT Kanji LAB 2136 v1.8.1-RC1"
+      },
+      {
+        "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/tag/JLPT_Kanji_Revolution_V1.2.0",
+        "label": "Kanji Revolution v1.2.0-RC1"
+      },
+      {
+        "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/tag/JLPT_Anki_KANJI_REVOLUTION",
+        "label": "Kanji Revolution v1.1.0"
+      },
+      {
+        "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/tag/TOEIC_Vocabulary",
+        "label": "TOEIC LAB v1.1.0"
+      },
+      {
+        "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/tag/JLPT_Kanji_2136",
+        "label": "JLPT Kanji LAB 2136 v1.2.0-RC1"
+      },
+      {
+        "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/tag/JLPT_Anki",
+        "label": "Kanji Revolution v1.0.4"
+      },
+      {
+        "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/tag/web-deck-maker-v0.12.0",
+        "label": "Anki 덱 제작기 v0.12.0 · 실행본과 공식 표본 · 혼동 표현 표본 APKG"
+      },
+      {
+        "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/tag/daily-jlpt-20261202-v1.3.0-r2",
+        "label": "JLPT 데일리 2026-12-02 · 학습실 v1.3.0 R2 · 동봉 APKG"
+      },
+      {
+        "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/tag/daily-jlpt-20261202-v1.2.2-r1",
+        "label": "JLPT 2026-12-02 · v1.2.2 R1 · 동봉 APKG"
+      },
+      {
+        "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/tag/daily-jlpt-20261201-v1.2.0-r3",
+        "label": "JLPT 2026-12-01 · v1.2.0 R3 · 동봉 APKG"
+      },
+      {
+        "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/tag/daily-electrical-day001-v1.5.0-rc1",
+        "label": "전기기사 DAY 001 · v1.5.0-RC1 · 동봉 APKG"
+      },
+      {
+        "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/tag/daily-electrical-day001-v1.3.0-rc1",
+        "label": "전기기사 DAY 001 · v1.3.0-RC1 · 동봉 APKG"
+      },
+      {
+        "url": "https://github.com/dlquffhqnxj/anki-deck-site/releases/tag/deck-maker-v0.12.0",
+        "label": "덱 제작기 v0.12.0 · 문법 혼동 표현 표본 APKG"
+      },
+      {
+        "url": "https://github.com/dlquffhqnxj/anki-deck-site/releases/tag/deck-maker-v0.11.0",
+        "label": "덱 제작기 v0.11.0 · 문법 혼동 표현 표본 APKG"
+      },
+      {
+        "url": "https://github.com/dlquffhqnxj/anki-deck-site/releases/tag/deck-maker-v0.9.0",
+        "label": "덱 제작기 v0.9.0 · 문법 혼동 표현 표본 APKG"
+      },
+      {
+        "url": "https://github.com/dlquffhqnxj/anki-deck-site/releases/tag/deck-maker-v0.8.0",
+        "label": "덱 제작기 v0.8.0 · 문법 혼동 표현 표본 APKG"
+      },
+      {
+        "url": "https://github.com/dlquffhqnxj/anki-deck-site/releases/tag/deck-maker-v0.10.1",
+        "label": "덱 제작기 v0.10.1 · 문법 혼동 표현 표본 APKG"
+      },
+      {
+        "url": "https://github.com/dlquffhqnxj/anki-deck-site/releases/tag/deck-maker-v0.10.0",
+        "label": "덱 제작기 v0.10.0 · 문법 혼동 표현 표본 APKG"
+      }
+    ]
+  }
 }

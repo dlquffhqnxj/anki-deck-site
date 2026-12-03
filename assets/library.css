@@ -596,3 +596,15 @@ dialog::backdrop { background: rgb(35 27 20 / .72); }
 @media (prefers-reduced-motion: reduce) {
   .button, .guide-button { transition: none; }
 }
+
+.device-report { scroll-margin-top: 1.5rem; }
+.device-report > p { margin: .45rem 0 .8rem; }
+.device-report table.device-verdicts { width: 100%; max-width: 48rem; min-width: 0; table-layout: fixed; border-collapse: collapse; }
+.device-verdicts :is(th,td) { min-width: 0; padding: .5rem .4rem; text-align: center; border-bottom: 1px solid var(--line, #c8ccc4); }
+.device-verdicts :is(th,td):first-child { width: 34%; text-align: left; }
+.device-verdicts .empty-verdict { color: var(--muted, #586056); }
+.device-coverage { margin: .75rem 0; }
+.device-coverage summary { cursor: pointer; font-weight: 650; }
+.device-coverage ul { padding-left: 1.5rem; margin-top: .5rem; }
+.device-coverage li { margin-block: .25rem; overflow-wrap: anywhere; }
+.device-coverage a { text-decoration: underline; }

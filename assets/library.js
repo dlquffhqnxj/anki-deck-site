@@ -145,7 +145,7 @@
       <section class="study-home" aria-labelledby="today-study-title">
         <header class="study-home-heading">
           <h1 id="today-study-title">오늘의 학습</h1>
-          <p>이 브라우저에 저장된 풀이를 이어서 볼 수 있어요.</p>
+          <p>이 브라우저에 저장된 풀이를 이어서 볼 수 있어요. <a class="text-link" href="qa.html#device-status">기기별 검수표</a></p>
         </header>
         <div class="home-shortcuts">
           <nav aria-labelledby="daily-title">
@@ -246,13 +246,37 @@
     </article>`;
   }
   const statusClass = v => v === 'PASS' || v === 'STATIC_PASS' ? 'pass' : v === 'FAIL' ? 'fail' : 'pending';
-  const qaLabels = {STATIC:'파일·카드 구성 검사', IMPORT:'새 프로필 가져오기', UPDATE:'기존 덱 업데이트', DEVICE:'기기별 실행·동작'};
-  const statusLabels = {PASS:'확인한 범위 통과', PARTIAL:'일부 확인', NOT_TESTED:'확인 기록 없음', NOT_APPLICABLE:'해당 없음', FAIL:'문제 발견'};
-  const statusPill = value => `<strong class="status-pill ${statusClass(value)}">${esc(value || 'NOT_TESTED')}</strong>`;
+  const qaLabels = {STATIC:'파일·카드 구성 검사', IMPORT:'새 프로필 가져오기', UPDATE:'기존 덱 업데이트', DEVICE:'출시 당시 상세 기기 검사'};
+  const statusLabels = {PASS:'확인한 범위 통과', PARTIAL:'일부 확인', NOT_TESTED:'미확인', NOT_APPLICABLE:'해당 없음', FAIL:'문제 발견'};
+  const statusPill = value => `<strong class="status-pill ${statusClass(value)}">${esc(!value || value === 'NOT_TESTED' ? '미확인' : value)}</strong>`;
   function qaBoxes(d) {
     return `<div class="qa-grid">${Object.entries(qaLabels).map(([key, label]) => `<div class="qa-box"><h3 class="qa-label">${label}</h3>${statusPill(d.qa[key])}<p>${esc(statusLabels[d.qa[key]] || '확인 기록 없음')}</p>${d.qa_source ? '' : support.evidence(d,key)}</div>`).join('')}</div>`;
   }
+  const deviceChecks = [['Desktop', '데스크톱'], ['iPad', 'iPad'], ['iPhone', 'iPhone'], ['Android', 'Android'], ['SYNC', '기기 간 동기화']];
+  const deviceVerdicts = [['PASS', 'PASS'], ['FAIL', 'FAIL'], ['NOT_TESTED', '미확인']];
+
+  function deviceReport(deck) {
+    const report = data.device_report;
+    if (!report || (deck && !report.releases.some(item => item.url === deck.release_url))) return '';
+    const rows = deviceChecks.map(([key, label]) => {
+      const result = report.checks[key] || 'NOT_TESTED';
+      const cells = deviceVerdicts.map(([value, name]) => value === result
+        ? `<td><strong class="status-pill ${statusClass(value)}">${name}</strong></td>`
+        : '<td class="empty-verdict">—</td>');
+      return `<tr><th scope="row">${label}</th>${cells.join('')}</tr>`;
+    }).join('');
+    const coverage = deck ? '' : `<details class="device-coverage"><summary>적용한 릴리스 ${report.releases.length}건 보기</summary><ul>${report.releases.map(item => `<li><a href="${esc(item.url)}">${esc(item.label)}</a></li>`).join('')}</ul></details>`;
+    return `<section class="section device-report" id="device-status" aria-labelledby="device-status-title">
+      <h2 id="device-status-title">기기별 실행·동기화 검수표</h2>
+      <p><time datetime="${esc(report.reported_at)}">${esc(report.reported_at)}</time> · 사용자 실기기 확인</p>
+      <table class="device-verdicts"><thead><tr><th scope="col">확인 항목</th>${deviceVerdicts.map(([, label]) => `<th scope="col">${label}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>
+      <p class="scope">PASS는 정상 동작 확인, FAIL은 문제 확인, 미확인은 해당 항목의 확인 기록이 없다는 뜻입니다.</p>${coverage}
+    </section>`;
+  }
+
   function runtimeDevices(d) {
+    const confirmed = deviceReport(d);
+    if (confirmed) return confirmed;
     const devices = Object.entries(d.runtime_devices || {});
     if (!devices.length) return '';
     return `<div class="panel body-copy"><h3>기기별 기본 실행 확인</h3><p>${devices.map(([device, status]) => `${esc(device)} <strong class="${statusClass(status)}">${esc(status === 'PASS' ? 'PASS · 사용자 확인' : 'NOT_TESTED · 미확인')}</strong>`).join(' / ')}</p><p class="scope">${esc(d.runtime_scope)}. 기기별 실행 PASS와 전체 DEVICE QA는 확인 범위가 다릅니다.</p></div>`;
@@ -352,7 +376,7 @@
         </div>
       </header>
       ${relatedVersions(d)}
-      <nav class="section-jumps" aria-label="덱 상세 항목">${guide ? '<a href="#learning">학습 방법</a>' : ''}<a href="#screens">대표 화면</a><a href="#downloads">다운로드</a><a href="#verification">검증 상태</a>${guide ? '' : '<a href="#learning">학습 방법</a>'}${d.classification === 'platform' ? '<a href="#development">제작 계획</a>' : ''}</nav>
+      <nav class="section-jumps" aria-label="덱 상세 항목">${guide ? '<a href="#learning">학습 방법</a>' : ''}<a href="#screens">대표 화면</a><a href="#downloads">다운로드</a>${d.runtime_reported_at ? '<a href="#device-status">기기별 검수표</a>' : ''}<a href="#verification">출시 당시 검수</a>${guide ? '' : '<a href="#learning">학습 방법</a>'}${d.classification === 'platform' ? '<a href="#development">제작 계획</a>' : ''}</nav>
       ${guide ? `<section class="section" id="learning">${learning}</section>` : ''}
       <section class="section" id="screens">
         <div class="section-heading"><h2>${d.shots.length && d.shot_kind !== 'example' ? '대표 카드 화면' : '앞·뒷면 학습 예시'}</h2>${d.shots.length ? '<span class="section-note">이미지를 눌러 확대</span>' : ''}</div>
@@ -369,7 +393,7 @@
       </section>
       <section class="section" id="verification">
         <div class="section-heading"><h2>기록된 검증 상태</h2><a class="text-link" href="qa.html">검사 기준 보기</a></div>
-        ${qaBoxes(d)}${runtimeDevices(d)}${d.qa_note ? `<p class="device-note">${esc(d.qa_note)}</p>` : ''}${d.device_note ? `<p class="device-note">${esc(d.device_note)}</p>` : ''}
+        ${runtimeDevices(d)}${qaBoxes(d)}${d.qa_note ? `<p class="device-note">${esc(d.qa_note)}</p>` : ''}${d.device_note ? `<p class="device-note">${esc(d.device_note)}</p>` : ''}
         <p class="scope">GitHub에 기록된 Anki 검증 결과입니다.</p>
       </section>
       ${support.deck(d)}
@@ -414,13 +438,14 @@
   function qa() {
     const current = data.decks.filter(d=>d.current);
     main.innerHTML = `${title('검증·호환성', '덱마다 파일, 가져오기, 업데이트, 실제 기기에서 확인한 범위를 볼 수 있습니다.')}
+      ${deviceReport()}
       <dl class="qa-legend">${Object.entries(statusLabels).map(([code, label]) => `<div><dt>${statusPill(code)}</dt><dd>${esc(label)}</dd></div>`).join('')}</dl>
       <section class="section" aria-labelledby="qa-table-title">
-        <div class="section-heading"><h2 id="qa-table-title">덱별 검증 기록</h2><p class="section-note">${current.length}개 항목</p></div>
+        <div class="section-heading"><h2 id="qa-table-title">릴리스 당시 덱별 검수 기록</h2><p class="section-note">${current.length}개 항목</p></div>
         <p class="section-note table-scroll-note">표를 좌우로 밀면 다른 검사 항목을 볼 수 있습니다.</p>
         <div class="table-wrap qa-table-wrap" role="region" aria-labelledby="qa-table-title" tabindex="0"><table class="qa-table">
           <thead><tr><th scope="col">현재 항목</th>${Object.entries(qaLabels).map(([key, label]) => `<th scope="col">${esc(label)}<span class="table-code">${key}</span></th>`).join('')}</tr></thead>
-          <tbody>${current.map(d => `<tr><th scope="row"><a class="text-link" href="${detailUrl(d)}">${esc(d.title)}</a><span class="version">${esc(d.version)}</span></th>${Object.keys(qaLabels).map(key => `<td>${statusPill(d.qa[key])}${key === 'DEVICE' ? deviceSummary(d) : ''}${support.evidence(d, key)}</td>`).join('')}</tr>`).join('')}</tbody>
+          <tbody>${current.map(d => `<tr><th scope="row"><a class="text-link" href="${detailUrl(d)}">${esc(d.title)}</a><span class="version">${esc(d.version)}</span></th>${Object.keys(qaLabels).map(key => `<td>${statusPill(d.qa[key])}${key === 'DEVICE' && !d.runtime_reported_at ? deviceSummary(d) : ''}${support.evidence(d, key)}</td>`).join('')}</tr>`).join('')}</tbody>
         </table></div>
       </section>
       <section class="section guide-grid">
@@ -429,12 +454,12 @@
             <dt>파일·카드 구성 검사 (STATIC)</dt><dd>파일이 열리고 카드 틀이 사용하는 필드와 이미지가 연결되는지 확인합니다.</dd>
             <dt>새 프로필 가져오기 (IMPORT)</dt><dd>덱이 없는 새 Anki 프로필에 처음 가져옵니다.</dd>
             <dt>기존 덱 업데이트 (UPDATE)</dt><dd>이전판에 새 버전을 적용하고 학습 기록이 유지되는지 확인합니다.</dd>
-            <dt>기기별 실행·동작 (DEVICE)</dt><dd>실제 앱에서 화면, 버튼, 터치, 미디어와 필요한 동기화를 확인합니다.</dd>
+            <dt>출시 당시 상세 기기 검사 (DEVICE)</dt><dd>실제 앱에서 화면, 버튼, 터치, 미디어와 필요한 동기화를 확인합니다.</dd>
           </dl>
         </article>
-        <article class="panel body-copy"><h2>검증 결과를 읽는 법</h2><p>미리보기는 카드 모양과 동작을 보여주는 표본입니다. 배포 후보는 사용자 승인과 필요한 검증을 거쳐 최종 기준본(GM)이 됩니다.</p><p>기기별 기본 실행 PASS는 사용자가 실행을 확인한 범위입니다. 세부 기능·미디어·왕복 동기화가 남으면 전체 DEVICE는 PARTIAL로 표시합니다. 확인 기기는 덱 상세에서 볼 수 있습니다.</p></article>
+        <article class="panel body-copy"><h2>검증 결과를 읽는 법</h2><p>미리보기는 카드 모양과 동작을 보여주는 표본입니다. 배포 후보는 사용자 승인과 필요한 검증을 거쳐 최종 기준본(GM)이 됩니다.</p><p>실제 사용과 동기화의 최신 보고는 위 검수표에 표시합니다. 세부 기능과 미디어, 버전 교체 후 일정 보존은 릴리스별 기록을 따릅니다.</p></article>
       </section>
-      <section class="section panel body-copy"><h2>자료 기준</h2><p>GitHub에 등록된 릴리스 ${data.decks.length}건의 ${esc(data.updated_at)} 기록을 기준으로 구성했습니다.</p><p class="scope">기준 커밋 <code>${esc(data.source_commit)}</code></p></section>`;
+      <section class="section panel body-copy"><h2>자료 기준</h2><p>학습 덱 카탈로그 ${data.decks.length}건의 ${esc(data.updated_at)} 기록을 기준으로 구성했습니다.</p><p class="scope">기준 커밋 <code>${esc(data.source_commit)}</code></p></section>`;
   }
   function preview(d) {
     if (!hasInteractivePreview(d)) { detail(d); return; }
@@ -531,8 +556,9 @@
     if (d && route === 'deck') bindInstall(d);
     support.bind();
     const date = document.querySelector('#snapshot-date');
-    date.dateTime = data.updated_at;
-    date.textContent = data.updated_at.replaceAll('-','.');
+    const snapshotDate = route === 'qa' && data.device_report ? data.device_report.reported_at : data.updated_at;
+    date.dateTime = snapshotDate;
+    date.textContent = snapshotDate.replaceAll('-','.');
     images();
   } catch(e) {
     console.error(e); main.innerHTML = '<section class="missing"><h1>덱 정보를 불러오지 못했습니다</h1><p>잠시 후 다시 열어주세요. 배포 파일은 GitHub 릴리스에서 확인할 수 있습니다.</p><a class="button" href="https://github.com/dlquffhqnxj/anki-deck-project/releases">GitHub 릴리스</a></section>';

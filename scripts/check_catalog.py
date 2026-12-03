@@ -23,9 +23,17 @@ def check():
             errors.append(f'Missing home shortcut or app entry for {path}/')
     if (ROOT / 'assets/library-data.js').read_text(encoding='utf-8') != expected_js:
         errors.append('assets/library-data.js differs from data/library.json')
-    for filename in ('index.html', 'deck.html', 'preview.html', 'releases.html', 'trial.html', 'guide.html', 'assets/library-guide.js', 'assets/library-guide.css'):
+    for filename in ('index.html', 'deck.html', 'preview.html', 'releases.html', 'trial.html', 'guide.html', 'qa.html', 'assets/library-guide.js', 'assets/library-guide.css'):
         if not (ROOT / filename).is_file():
             errors.append(f'Missing entry point {filename}')
+
+    report = index.get('device_report', {})
+    checks = report.get('checks', {})
+    if set(checks) != {'Desktop', 'iPad', 'iPhone', 'Android', 'SYNC'} or set(checks.values()) - {'PASS', 'FAIL', 'NOT_TESTED'}:
+        errors.append('Invalid APKG device and sync verdicts')
+    reported = [r['url'] for r in report.get('releases', [])]
+    if not reported or len(set(reported)) != len(reported):
+        errors.append('Missing or duplicate APKG evidence scope')
 
     releases = set()
     ids = set()
@@ -33,6 +41,12 @@ def check():
         name = deck['id']
         prefix = f'{name}: '
         url = deck['release_url']
+        if url in reported:
+            devices = {k: v for k, v in checks.items() if k != 'SYNC'}
+            if deck.get('runtime_devices') != devices or deck.get('runtime_sync') != checks.get('SYNC') or deck.get('runtime_reported_at') != report['reported_at']:
+                errors.append(name + ': device results differ from the user report')
+        elif deck.get('runtime_reported_at') == report.get('reported_at'):
+            errors.append(name + ': receipt applied outside its release scope')
         tag = unquote(url.rsplit('/', 1)[-1])
         if not IDENTIFIER.fullmatch(name) or name in ids:
             errors.append(prefix + 'invalid or duplicate catalog ID')
