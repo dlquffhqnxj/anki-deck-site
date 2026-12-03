@@ -20,7 +20,7 @@ class Page(HTMLParser):
             url = values.get('href') or values.get('src') or ''
             if url.lower().startswith('data:') or '/releases/download/' in url:
                 raise ValueError('Packaged asset link in public room')
-            if url and not url.startswith(('#', 'https://')) and not (self.directory / url.split('#')[0]).exists():
+            if url and not url.startswith(('#', 'https://')) and not (self.directory / url.split('#')[0].split('?')[0]).exists():
                 raise ValueError('Missing public page resource: ' + url)
 
 
@@ -67,6 +67,26 @@ def validate():
                 raise ValueError('Invalid archive name ' + f.name)
             allowed.add(f.relative_to(DAILY).as_posix())
         print(room, 'published editions', len(keys))
+    grammar = DAILY / 'jlpt' / 'assets' / 'daily-grammar'
+    dates = json.loads((grammar / 'dates.json').read_text())
+    assert dates and dates == sorted(set(dates))
+    allowed.add('jlpt/assets/daily-grammar/dates.json')
+    levels = ['N5', 'N4', 'N3', 'N2', 'N1']
+    for date in dates:
+        assert re.fullmatch(r'\d{4}-\d{2}-\d{2}', date)
+        file = grammar / (date + '.json')
+        pack = json.loads(file.read_text())
+        assert pack['date'] == date and [unit['level'] for unit in pack['levels']] == levels
+        assert all(len(unit['quiz']) == 30 for unit in pack['levels'])
+        allowed.add(file.relative_to(DAILY).as_posix())
+    lessons = []
+    for level in levels:
+        file = DAILY / 'jlpt' / 'grammar' / (level + '-v1.8.0.json')
+        group = json.loads(file.read_text())
+        assert group and all(lesson['level'] == level and len(lesson['quiz']) == 20 for lesson in group)
+        lessons.extend(group)
+        allowed.add(file.relative_to(DAILY).as_posix())
+    assert len(lessons) == len({lesson['key'] for lesson in lessons}) == 188
     for f in DAILY.rglob('*'):
         if f.is_file() and (f.relative_to(DAILY).as_posix() not in allowed or EMBEDDED.search(f.read_bytes())):
             raise ValueError('Unexpected public file or embedded download: ' + str(f))

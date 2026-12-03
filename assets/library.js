@@ -154,6 +154,13 @@
               <a class="button" href="daily/electrical/">전기기사 데일리</a>
               <a class="button" href="daily/jlpt/">JLPT 데일리</a>
             </div>
+            <a class="daily-edition-preview" href="previews/daily-2026-12-03/">
+              <span class="daily-edition-shots" aria-hidden="true">
+                <img src="previews/daily-2026-12-03/screens/classroom.jpg" alt="" width="59" height="38">
+                <img src="previews/daily-2026-12-03/screens/grammar.jpg" alt="" width="34" height="38">
+              </span>
+              <span><strong>12월 3일 JLPT 데일리 v1.8.0</strong><small>오늘의 300문항 · 데일리 문법 · 단계별 문법</small></span>
+            </a>
             <a class="daily-edition-preview" href="previews/daily-2026-12-02/">
               <span class="daily-edition-shots" aria-hidden="true">
                 <img src="previews/daily-2026-12-02/screens/rc-1000.jpg" alt="" width="59" height="38">

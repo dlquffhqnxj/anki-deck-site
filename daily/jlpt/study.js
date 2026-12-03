@@ -121,8 +121,9 @@ const MAX_EDITION_BYTES = 46 * 1024 * 1024;
 const MAX_BACKUP_BYTES = 160 * 1024 * 1024;
 const EXAM_PROFILE = JSON.parse(document.getElementById('exam-profile').textContent);
 const DAILY_FORMAT = [
+  '12월 3일부터 실전 300문항과 별도로 데일리 문법 150문항을 새로 작성한다. N5·N4·N3·N2·N1 각 30문형, 문형 선택 18·문장 배열 6·글의 문법 6문항이다. 날짜별 HTML과 웹 학습실에 같은 원고를 싣고 한국어 해석과 보기별 해설을 확인한다.',
   'N1·N2·N3 각 100문항을 제작한다. 급수별로 문법 25, 독해 25, 문자·어휘 50문항을 구성한다.',
-  '문법은 문형 선택 15, 문장 배열 5, 글의 문법 5문항이다. 문자·어휘는 N1 읽기 12·문맥 14·유의 12·용법 12, N3 읽기·표기·문맥·유의·용법 각 10문항이다. N2는 ' + Object.entries(EXAM_PROFILE.n2Vocabulary).map(([name, count]) => name + ' ' + count).join('·') + '문항으로 구성한다.',
+  '문법은 문형 선택 15, 문장 배열 5, 글의 문법 5문항이다. 문자·어휘는 N1 읽기 12·문맥 14·유의 12·용법 12, 12월 3일부터 N3 읽기 10·표기 9·문맥 11·유의 10·용법 10문항이다. N2는 ' + Object.entries(EXAM_PROFILE.n2Vocabulary).map(([name, count]) => name + ' ' + count).join('·') + '문항으로 구성한다.',
   '유형별 일본어 독해 지문 길이를 확인한다. N1은 짧은 글 약 200자, 중간 글 500자, 긴 글과 주장 이해 1,000자, A·B 합계 600자, 정보 검색 700자다. N2는 약 200자, 500자, 주장 이해 900자, A·B 합계 600자, 정보 검색 700자다. N3는 짧은 글 150~200자, 중간 글 약 350자, 긴 글 550자, 정보 검색 600자다.',
   'N1은 필자가 양보하거나 반박한 뒤 남기는 주장, N2는 두 글의 공통점과 차이·조건·예외, N3는 일상 상황의 원인과 행동 순서를 묻는다. 정보 검색에는 공지·요금표·신청 조건 등 실제로 대조할 자료를 넣는다.',
   '급수마다 주요 단어 100개와 주요 문법 40개를 준비한다. 뜻, 읽기나 접속, 예문과 한국어 해석을 넣는다.',
@@ -132,6 +133,8 @@ const DAILY_FORMAT = [
   '문제 지시는 일본어로 작성한다. 통합 이해는 A·B 두 글의 근거를 각각 풀이하고, 오답마다 범위·시점·주체·조건 중 무엇이 달라지는지 짚는다.',
   'Anki의 300개 문제 카드는 앞면에서 보기를 누르는 즉시 정오와 정답·문제 풀이·보기별 해설을 표시한다. 잘못 고른 보기는 빨간색, 정답은 초록색으로 강조한다.',
   '기존 제작기와 동일한 문항 ID·회차 형식으로 HTML·문제 PDF·해설 PDF·APKG·TSV·XLSX가 연결되도록 빌드한다. HTML에는 PDF를 내장하고 ZIP에는 HTML·APKG·TSV·XLSX를 넣는다.',
+  '12월 3일부터 모의시험은 공식 문제집 제2집의 필기 유형별 배분을 적용한다. 급수 순서 N1 70문항 110분, N2 75문항 105분, N3 어휘 35문항 30분 후 문법·독해 39문항 70분. 독립 창작이며 청해는 추후 음원 확보 후 별도로 제작한다.',
+  '상급은 가장 헷갈리는 오답과 결정적인 표현을 짝지어 검수한다. 근거를 한국어로 설명하고, 보기가 길어 정답이 드러나는 곳과 부자연스러운 오답을 고친다. 매일 날짜·원문·유형·편집 판단을 보존해 월별 교재 후보를 추린다.',
   '정답이 하나인지 검토한다. 보기 섞기 뒤의 번호와 오답 해설을 대조한다. 같은 날짜 수정본은 R번호와 수정 내용을 파일명 및 HTML 제목 줄에 표시한다.',
 ];
 const unRuby = text => text.replace(/《[ぁ-ゖァ-ヺー]+》/g, '');
@@ -244,7 +247,12 @@ function editionQuestions(source, section, passages, terms) {
     }
     if (q.category === '표기(한자 쓰기)') check(options.every(option => !option.includes('《')), id + ' 한자 표기 보기에는 후리가나를 붙이지 않습니다.');
     check(Array.isArray(q.words) && q.words.length <= 20 && q.words.every(id => Object.hasOwn(terms, id)), id + ' 체크 단어가 복습 목록에 없습니다.');
-    return { id, level: q.level, number: q.number, section, ...prompt, options, correct: q.correct,
+    let editorial;
+    if (object(q.editorial)) {
+      check(Number.isInteger(q.editorial.closest) && q.editorial.closest >= 0 && q.editorial.closest < 4 && q.editorial.closest !== q.correct, id + ' 가장 가까운 오답 번호가 잘못되었습니다.');
+      editorial = {...fields(q.editorial, ['skill','difference'], id + ' 출제 검토 메모 누락', 3000), closest:q.editorial.closest};
+    }
+    return { ...(editorial ? {editorial} : {}), id, level: q.level, number: q.number, section, ...prompt, options, correct: q.correct,
       answer: options[q.correct], passage: passage?.id ?? null, words: q.words.slice(), wrong_reasons: wrongReasons, problem };
   });
 }
@@ -299,22 +307,48 @@ function validateStudy(raw) {
     const vocabQuiz = quizzes.vquiz.filter(q => q.level === level);
     checkTypeCounts(vocabQuiz, level === 'N1' ? { '한자 읽기': 12, '문맥 규정': 14, '유의 표현': 12, '용법': 12 } :
       level === 'N2' && examStyle ? EXAM_PROFILE.n2Vocabulary :
+      level === 'N3' && raw.writtenProfile === EXAM_PROFILE.mock.id ? EXAM_PROFILE.mock.dailyN3Vocabulary :
       { '한자 읽기': 10, '표기(한자 쓰기)': 10, '문맥 규정': 10, '유의 표현': 10, '용법': 10 }, level);
   }
-  return { date: raw.date, dateKey: raw.dateKey, levels: LEVELS.slice(), version, releaseSuffix,
+  if (raw.writtenProfile !== undefined) {
+    check(raw.writtenProfile === EXAM_PROFILE.mock.id, '지원하지 않는 필기 모의시험 양식입니다.');
+    for (const level of LEVELS) {
+      const questions = [...quizzes.vquiz, ...quizzes.core].filter(q => q.level === level);
+      check(questions.every(q => q.editorial && /[가-힣]/u.test(q.explanation)), level + ' 원고 검토 메모 또는 한국어 정답 근거가 빠졌습니다.');
+      for (const [category, needed] of Object.entries(EXAM_PROFILE.mock.items[level])) {
+        const rows = questions.filter(q => q.category === category);
+        check(rows.length >= needed, level + ' 모의시험 ‘' + category + '’ 문항이 부족합니다.');
+        if (category === '내용 이해 · 짧은 글') check(new Set(rows.map(q => q.passage)).size >= needed, level + ' 단문은 문항마다 별도 지문을 준비하세요.');
+      }
+    }
+  }
+  return { ...(raw.writtenProfile ? {writtenProfile: raw.writtenProfile} : {}), date: raw.date, dateKey: raw.dateKey, levels: LEVELS.slice(), version, releaseSuffix,
     labels: STAT_LABELS, passages, vocab, grammar, terms, quizzes, ...(raw.ankiSelectable ? { ankiSelectable: true } : {}), ...(examStyle ? { examProfile: EXAM_PROFILE.id } : {}) };
 }
 function cleanRecords(raw, study) {
-  const result = { answers: Object.create(null), marks: Object.create(null) };
+  const result = emptyRecords();
   if (!object(raw)) return result;
   for (const q of [...study.quizzes.core, ...study.quizzes.vquiz]) {
     const entry = raw.answers?.[q.id];
     if (Number.isFinite(entry?.time) && entry.time >= 0 && Number.isInteger(entry.choice) &&
         entry.choice >= 0 && entry.choice < 4 && typeof entry.graded === 'boolean') {
-      result.answers[q.id] = { choice: entry.choice, graded: entry.graded, time: entry.time };
+      const first = validPick(entry.firstChoice) ? entry.firstChoice : entry.graded ? entry.choice : null;
+      result.answers[q.id] = { choice: entry.choice, graded: entry.graded, time: entry.time,
+        ...(first === null ? {} : {firstChoice: first, firstTime: Number.isFinite(entry.firstTime) ? entry.firstTime : entry.time}) };
     }
   }
-  for (const id of [...Object.keys(study.terms), ...study.grammar.map(g => g.id)]) {
+  const questions = [...study.quizzes.core, ...study.quizzes.vquiz];
+  for (const q of questions) {
+    const retry = raw.retries?.[q.id];
+    if (validPick(retry?.choice) && Number.isSafeInteger(retry.count) && retry.count >= 1 && Number.isFinite(retry.time)) {
+      result.retries[q.id] = {choice: retry.choice, count: retry.count, time: retry.time};
+    }
+  }
+  for (const level of LEVELS) {
+    const exam = cleanMockSession(raw.exams?.[level], level);
+    if (exam) result.exams[level] = exam;
+  }
+  for (const id of [...Object.keys(study.terms), ...study.grammar.map(g => g.id), ...questions.map(q => q.id)]) {
     const entry = raw.marks?.[id];
     if (Number.isFinite(entry?.time) && entry.time >= 0 && typeof entry.checked === 'boolean') {
       result.marks[id] = { checked: entry.checked, time: entry.time };
@@ -340,7 +374,9 @@ function openStore() {
     dbPromise = new Promise((resolve, reject) => {
       const request = indexedDB.open(SESSION_DB, 1);
       request.onupgradeneeded = () => {
-        for (const name of ['editions', 'dates']) request.result.createObjectStore(name, { keyPath: 'date' });
+        for (const name of ['editions', 'dates']) {
+          if (!request.result.objectStoreNames.contains(name)) request.result.createObjectStore(name, { keyPath: 'date' });
+        }
       };
       request.onsuccess = () => {
         const db = request.result;
@@ -376,11 +412,27 @@ async function loadEdition(date) {
   const db = await openStore();
   return db ? (await requestResult(db.transaction('editions').objectStore('editions').get(date))) ?? null : null;
 }
-async function putEditions(entries) {
-  if (!entries.length) return;
+const grammarStorageKey = day => 'grammar:' + day;
+const grammarCache = new Map();
+async function storedGrammarDates() {
+  const db = await openStore();
+  const ids = db ? await requestResult(db.transaction('editions').objectStore('editions')
+    .getAllKeys(IDBKeyRange.bound('grammar:', 'grammar:~'))) : [];
+  return [...new Set([...ids.map(key => key.slice(8)), ...grammarCache.keys()])];
+}
+async function loadGrammarPack(day) {
+  if (grammarCache.has(day)) return grammarCache.get(day);
+  const db = await openStore();
+  if (!db) return null;
+  const row = await requestResult(db.transaction('editions').objectStore('editions').get(grammarStorageKey(day)));
+  return row?.pack ?? null;
+}
+async function putEditions(entries, packs = []) {
+  if (!entries.length && !packs.length) return;
   const db = await openStore();
   if (!db) {
     for (const edition of entries) cache.set(edition.date, edition);
+    for (const pack of packs) grammarCache.set(pack.date, pack);
     return;
   }
   const tx = db.transaction(['editions', 'dates'], 'readwrite');
@@ -395,7 +447,40 @@ async function putEditions(entries) {
     editions.put(edition);
     dates.put(dateSummary(edition));
   }
+  for (const pack of packs) editions.put({date:grammarStorageKey(pack.date), pack});
   await completion;
+  for (const pack of packs) grammarCache.set(pack.date, pack);
+}
+
+let historyDB;
+async function openHistoryStore() {
+  if (!historyDB) historyDB = new Promise(resolve => {
+    try {
+      const req = indexedDB.open('jlpt-daily-records-v1', 1);
+      req.onupgradeneeded = () => req.result.createObjectStore('records', {keyPath:'date'});
+      req.onsuccess = () => { req.result.onversionchange = () => {req.result.close(); historyDB=null;}; resolve(req.result); };
+      req.onerror = req.onblocked = () => resolve(null);
+    } catch { resolve(null); }
+  });
+  return historyDB;
+}
+async function hydrateHistory() {
+  const db = await openHistoryStore();
+  if (!db) return;
+  const saved = await requestResult(db.transaction('records').objectStore('records').getAll());
+  for (const {date,snapshot} of saved) recordMemory.set(date, mergeRecords(snapshot, recordMemory.get(date)));
+}
+async function storeSnapshot(date, snapshot) {
+  const db = await openHistoryStore();
+  if (!db) return false;
+  return new Promise((resolve,reject) => {
+    const tx = db.transaction('records','readwrite');
+    const store = tx.objectStore('records');
+    const req = store.get(date);
+    req.onsuccess = () => store.put({date, snapshot:mergeRecords(req.result?.snapshot, snapshot)});
+    tx.oncomplete=()=>resolve(true);
+    tx.onabort=tx.onerror=()=>reject(tx.error);
+  });
 }
 
 const byId = id => document.getElementById(id);
@@ -405,6 +490,12 @@ const rows = await DailyCatalog.open();
 const offered = new Map(rows.map(row => [row.date, row]));
 const latest = rows.at(-1);
 const seed = {date:latest.date, study:validateStudy(await DailyCatalog.read(latest)), files:{}, publishedHash:latest.sha256};
+
+async function readStudyFile(path) {
+  const response = await fetch(path, {cache:'no-cache'});
+  if (!response.ok) throw new Error('학습 자료를 읽지 못했습니다. ' + path);
+  return response.json();
+}
 let active = seed;
 let study = seed.study;
 let allQuestions = [...study.quizzes.core, ...study.quizzes.vquiz];
@@ -415,7 +506,7 @@ const storageKey = date => 'jlpt-study:' + date + ':records:1';
 let data = emptyRecords();
 
 function emptyRecords() {
-  return { answers: Object.create(null), marks: Object.create(null) };
+  return { answers: Object.create(null), marks: Object.create(null), retries: Object.create(null), exams: Object.create(null) };
 }
 function parseRecords(text) {
   try { return JSON.parse(text || '{}') || {}; } catch { return {}; }
@@ -423,9 +514,17 @@ function parseRecords(text) {
 function mergeRecords(...snapshots) {
   const result = emptyRecords();
   for (const snapshot of snapshots) {
-    for (const field of ['answers', 'marks']) {
+    for (const field of Object.keys(result)) {
       for (const [id, entry] of Object.entries(snapshot?.[field] || {})) {
-        if (entry && Number.isFinite(entry.time) && entry.time >= (result[field][id]?.time ?? 0)) result[field][id] = entry;
+        if (!entry || !Number.isFinite(entry.time)) continue;
+        const old = result[field][id];
+        let latest = !old || entry.time >= old.time ? entry : old;
+        if (field === 'answers' && old) {
+          const first = [old, entry].filter(e => validPick(e.firstChoice) || e.graded && validPick(e.choice))
+            .sort((a,b) => (a.firstTime ?? a.time) - (b.firstTime ?? b.time))[0];
+          if (first) latest = {...latest, firstChoice: first.firstChoice ?? first.choice, firstTime: first.firstTime ?? first.time};
+        }
+        result[field][id] = latest;
       }
     }
   }
@@ -443,6 +542,9 @@ function saveDateRecords(date, snapshot) {
     localStorage.setItem(storageKey(date), JSON.stringify(snapshot));
     recordStorageAvailable = true;
   } catch { recordStorageAvailable = false; }
+  storeSnapshot(date, snapshot).then(saved => {
+    if (saved && !recordStorageAvailable) { recordStorageAvailable = true; showStorageStatus(); }
+  }).catch(() => { if (!recordStorageAvailable) showStorageStatus(); });
 }
 function showStorageStatus() {
   const block = byId('save-warning');
@@ -453,7 +555,10 @@ function commit(field, entries) {
   data = cleanRecords(mergeRecords(data, getDateRecords(study.date)), study);
   const time = Date.now();
   for (const [id, value] of entries) {
-    data[field][id] = { ...value, time: Math.max(time, (data[field][id]?.time ?? 0) + 1) };
+    const previous = data[field][id];
+    const at = Math.max(time, (previous?.time ?? 0) + 1);
+    const first = field === 'answers' ? (previous?.firstChoice ?? (value.graded ? value.choice : null)) : null;
+    data[field][id] = { ...value, ...(first == null ? {} : {firstChoice: first, firstTime: previous?.firstTime ?? at}), time: at };
   }
   saveDateRecords(study.date, data);
   showStorageStatus();
@@ -493,7 +598,7 @@ function download(name, blob) {
 function exportStudyResults(section) {
   data = cleanRecords(mergeRecords(data, getDateRecords(study.date)), study);
   const columns = ['회차', '문항ID', '번호', '급수', '유형', '세부 유형', '출제 포인트', '지문ID',
-    '내 답', '정답', '결과', '헷갈림', '단어 체크', '모르는 단어'];
+    '내 답', '정답', '결과', '헷갈림', '단어 체크', '모르는 단어', '첫 채점 답', '최근 재도전 답', '재도전 횟수'];
   const rows = study.quizzes[section].map(question => {
     const choice = data.answers[question.id]?.choice;
     const answered = Number.isInteger(choice) && choice >= 0 && choice < question.options.length;
@@ -502,7 +607,9 @@ function exportStudyResults(section) {
     const words = question.words.filter(markOn).map(id => study.terms[id].term);
     return [study.dateKey, `JLPT-${study.dateKey}-${question.id}`, question.number, question.level,
       type, question.category, '', question.passage, answered ? choice + 1 : '',
-      question.correct + 1, outcome, '', words.length ? 'Y' : '', words.join(' · ')];
+      question.correct + 1, outcome, markOn(question.id) ? 'Y' : '', words.length ? 'Y' : '', words.join(' · '),
+      validPick(data.answers[question.id]?.firstChoice) ? data.answers[question.id].firstChoice + 1 : '',
+      data.retries[question.id] ? data.retries[question.id].choice + 1 : '', data.retries[question.id]?.count || 0];
   });
   const csv = [columns, ...rows].map(row => row.map(value => {
     const text = String(value ?? '');
@@ -536,11 +643,13 @@ function markBox(id, label, kind) {
 function questionBlock(q) {
   const choices = q.options.map((option, index) => `<label class="choice">
     <input type="radio" name="${esc(q.id)}" value="${index}">
-    <span class="choice-number">${index + 1}</span>${jp(option)}<span class="choice-verdict" hidden></span>
+    <span class="choice-number">${index + 1}</span>${jp(option)}
   </label>`).join('');
   return `<article class="question" data-question="${esc(q.id)}">
     <fieldset><legend><span class="q-number">${number(q.number)}</span><span lang="ja">${stem(q.stem)}</span></legend>
-    <div class="options">${choices}</div></fieldset><div class="feedback" hidden></div>
+    <div class="options">${choices}</div></fieldset>
+    <div class="question-tools">${q.passage ? '<button type="button" data-passage-for="' + esc(q.id) + '">지문 다시 보기</button>' : ''}
+    ${markBox(q.id, '헷갈림', 'filter-check')}</div><div class="feedback" hidden></div>
     ${q.words.length ? '<details class="vocab-checks"><summary>모르는 단어 체크</summary><div class="check-list"></div></details>' : ''}
   </article>`;
 }
@@ -569,26 +678,38 @@ function quizView() {
     const heading = group ? ` <span>· ${jp(group.title)}</span>` : '';
     return `<section class="quiz-group" id="group-${i}">
       <header class="group-head"><h3>${esc(q.category)}${heading}</h3><p>${esc(q.direction)}</p></header>
-      ${passage}${items.map(questionBlock).join('')}</section>`;
+      ${group ? '<div class="passage-pair">' + passage + '<div class="passage-items">' + items.map(questionBlock).join('') + '</div></div>' : items.map(questionBlock).join('')}</section>`;
   }).join('');
   view.innerHTML = `<h2 class="view-title">${screen.level} ${study.labels[screen.mode]} ${questions.length}문항</h2>
     <p class="view-note">${ranges}</p>
     <div class="study-controls"><button class="primary" type="button" data-grade>채점</button>
       <label class="filter-check"><input type="checkbox" data-wrong-only${checked(screen.wrongOnly)}>오답만</label>
-      <span class="result" id="quiz-summary" role="status"></span></div>
+      <button type="button" data-retry-open>답 가리고 다시 풀기</button><span class="result" id="quiz-summary" role="status"></span></div>
     <nav class="jumps" aria-label="문항 유형으로 이동">${[...jumps].map(([label, i]) => `<a href="#group-${i}">${esc(label)}</a>`).join('')}</nav>
     <p id="no-wrong" class="hint" hidden>채점한 오답이 없습니다.</p>${blocks}
     <button type="button" class="primary" data-grade>이 세트 채점</button>`;
   refreshQuiz();
 }
 
-function explanationMarkup(q, state) {
+function explanationMarkup(q, state, picked = null, passage = study.passages[q.passage]) {
   const wrong = q.wrong_reasons.flatMap((reason, index) =>
     reason ? [`<li><strong>${index + 1}번</strong> <span>${rich(reason)}</span></li>`] : []
   );
   const problem = q.problem;
   const reading = Boolean(problem?.evidence);
-  const translation = study.passages[q.passage]?.translation;
+  const translation = passage?.translation;
+  if (reading) {
+    const selectedReason = validPick(picked) && picked !== q.correct ? (picked===q.editorial?.closest ? q.editorial.difference : q.wrong_reasons[picked]) : '';
+    const rationale = q.editorial ? q.explanation : problem.analysis;
+    const closeDetail = q.editorial && picked !== q.editorial.closest ? '<p><strong>헷갈리기 쉬운 '+(q.editorial.closest+1)+'번</strong> '+rich(q.editorial.difference)+'</p>' : '';
+    return `<b>${state === 'correct' ? '맞았습니다 · ' : state === 'incorrect' ? '틀렸습니다 · ' : ''}정답 ${q.correct+1}번 ${jp(q.answer)}</b>
+      <div class="problem-study"><p><strong>결정적 표현</strong> ${jp(problem.evidence)}</p>
+      <p><strong>정답인 이유</strong> ${rich(rationale)}</p>
+      ${selectedReason ? '<p><strong>내가 고른 ' + (picked+1) + '번</strong> ' + rich(selectedReason) + '</p>' : ''}
+      ${state && questionsById.has(q.id) ? '<button type="button" data-evidence-for="' + esc(q.id) + '">원문에서 근거 보기</button>' : ''}
+      <details><summary>질문·지문 전체 해석</summary><p>${esc(problem.translation)}</p>${(translation||[]).map(t=>'<p>'+esc(t)+'</p>').join('')}</details>
+      <details class="wrong-reasons"><summary>보기별 오답 해설</summary>${closeDetail}<ul>${wrong.join('')}</ul></details></div>`;
+  }
   const problemMarkup = problem ? `
     <div class="problem-study">
       <strong>문제 풀이</strong>
@@ -616,21 +737,16 @@ function refreshQuiz() {
     node.hidden = screen.wrongOnly && state !== 'incorrect';
     if (!node.hidden) visibleCount++;
     [...node.querySelectorAll('.choice')].forEach((label, index) => {
-      const isCorrect = graded && index === q.correct;
-      const isIncorrect = state === 'incorrect' && index === choice;
-      label.classList.toggle('correct', isCorrect);
-      label.classList.toggle('incorrect', isIncorrect);
+      label.classList.toggle('correct', graded && index === q.correct);
+      label.classList.toggle('incorrect', state === 'incorrect' && index === choice);
       label.firstElementChild.checked = index === choice;
-      const verdict = label.querySelector('.choice-verdict');
-      verdict.hidden = !isCorrect && !isIncorrect;
-      verdict.textContent = isCorrect ? '정답' : isIncorrect ? '내 답 · 오답' : '';
     });
     const feedback = node.querySelector('.feedback');
     feedback.hidden = !graded;
     feedback.classList.toggle('incorrect', state === 'incorrect');
-    if (graded && feedback.dataset.result !== state) {
-      feedback.innerHTML = explanationMarkup(q, state);
-      feedback.dataset.result = state;
+    if (graded && feedback.dataset.result !== state + choice) {
+      feedback.innerHTML = explanationMarkup(q, state, choice);
+      feedback.dataset.result = state + choice;
     }
     const words = node.querySelector('.check-list');
     if (words) {
@@ -743,7 +859,7 @@ view.addEventListener('change', event => {
   const input = event.target;
   if (input.closest('.jlpt-choices')) return;
   if (input.type === 'radio') {
-    commit('answers', [[input.name, { choice: Number(input.value), graded: Boolean(study.ankiSelectable) }]]);
+    commit('answers', [[input.name, { choice: Number(input.value), graded: study.date >= "2026-12-03" }]]);
     refreshQuiz();
   } else if (input.hasAttribute('data-wrong-only')) {
     screen.wrongOnly = input.checked;
@@ -856,7 +972,1022 @@ window.addEventListener('storage', event => {
   if (screen.mode === 'words' || screen.mode === 'grammar') reviewRows();
   else if (screen.mode !== 'anki') refreshQuiz();
   if (records.open) renderRecords();
+  if (form && byId('exam-dialog').open && form.date===study.date) drawMock();
 });
+
+const validPick = value => Number.isInteger(value) && value >= 0 && value < 4;
+let retryRound = null;
+
+function evidenceText(text, quote) {
+  const plain = unRuby(text);
+  const start = quote ? plain.indexOf(quote) : -1;
+  if (start < 0) return rich(text);
+  const end = start + quote.length;
+  let offset = 0;
+  return Array.from(text.matchAll(/[一-龯々〆〇]+《[ぁ-ゖァ-ヺー]+》|[^《]/gu), match => {
+    const unit = match[0];
+    const length = unRuby(unit).length;
+    const before = offset;
+    offset += length;
+    return {html: rich(unit), hit: before < end && offset > start};
+  }).reduce((runs, token) => {
+    const last = runs.at(-1);
+    if (last?.hit === token.hit) last.html += token.html;
+    else runs.push(token);
+    return runs;
+  }, []).map(run => run.hit ? '<mark>' + run.html + '</mark>' : run.html).join('');
+}
+function showPassage(q, withEvidence) {
+  const p = study.passages[q?.passage];
+  if (!p) return;
+  const evidence = withEvidence ? unRuby(q.problem.evidence || '') : '';
+  const pair = /^A「(.+?)」\s*[/／]\s*B「(.+)」$/u.exec(evidence);
+  let side = '';
+  byId('passage-title').textContent = (withEvidence ? '지문 근거 · ' : '지문 다시 보기 · ') + p.title;
+  byId('passage-body').innerHTML = p.body.map(line => {
+    const match = /^\s*([ABＡＢ])(?:[\s.．:：、）)]|$)/u.exec(line);
+    if (match) side = match[1].normalize('NFKC');
+    const quote = pair ? (side === 'A' ? pair[1] : side === 'B' ? pair[2] : '') : evidence;
+    return '<p>' + evidenceText(line, quote) + '</p>';
+  }).join('');
+  const dlg = byId('passage-dialog');
+  if (!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0;
+  if (withEvidence) byId('passage-body').querySelector('mark')?.scrollIntoView({block:'center'});
+}
+function drawRetry() {
+  const container = byId('retry-body');
+  const {items, index, choice, graded} = retryRound;
+  const q = items[index];
+  if (!q) {
+    container.innerHTML = '<p>이 급수와 영역에서 채점한 오답 또는 ‘헷갈림’을 표시한 문제가 여기에 모입니다.</p>';
+    return;
+  }
+  const p = study.passages[q.passage];
+  const first = data.answers[q.id]?.firstChoice;
+  container.innerHTML = `<p class="hint">${q.level} · ${esc(q.category)} · ${index+1} / ${items.length}</p>
+    ${p ? '<details class="retry-passage"><summary>지문 다시 보기</summary><div lang="ja" class="passage">'+p.body.map(t=>'<p>'+rich(t)+'</p>').join('')+'</div></details>' : ''}
+    <fieldset class="mock-item"><legend lang="ja">${stem(q.stem)}</legend>
+    ${q.options.map((option,i)=>`<label class="choice ${graded && i===q.correct ? 'correct' : graded && i===choice ? 'incorrect' : ''}"><input type="radio" name="retry-answer" value="${i}"${checked(choice===i)}${graded?' disabled':''}><b>${i+1}</b>${jp(option)}</label>`).join('')}</fieldset>
+    ${graded ? '<div class="feedback">'+explanationMarkup(q, choice === q.correct ? 'correct' : 'incorrect', choice)+'</div><p class="hint">첫 채점 답 '+(validPick(first)?(first+1)+'번':'없음')+' · 이번 재도전 '+(choice+1)+'번 · 총 '+data.retries[q.id].count+'회</p>' : ''}
+    <div class="record-actions">${graded ? '<button class="primary" type="button" data-retry-next>'+ (index+1===items.length?'복습 마치기':'다음 문제') +'</button>' : '<button class="primary" type="button" data-retry-grade'+(validPick(choice)?'':' disabled')+'>재도전 채점</button>'}</div>`;
+}
+function bindReviewTools() {
+  document.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    if (button.dataset.passageFor || button.dataset.evidenceFor) showPassage(questionsById.get(button.dataset.passageFor || button.dataset.evidenceFor), Boolean(button.dataset.evidenceFor));
+    if (button.hasAttribute('data-retry-open')) {
+      retryRound = {items:currentQuestions().filter(q => result(q) === 'incorrect' || markOn(q.id)), index:0, choice:null, graded:false};
+      drawRetry();
+      byId('retry-dialog').showModal();
+    }
+    if (button.hasAttribute('data-retry-grade') && retryRound && !retryRound.graded && validPick(retryRound.choice)) {
+      const q = retryRound.items[retryRound.index];
+      commit('retries', [[q.id, {choice:retryRound.choice, count:(data.retries[q.id]?.count||0)+1}]]);
+      retryRound.graded = true;
+      drawRetry();
+    }
+    if (button.hasAttribute('data-retry-next') && retryRound) {
+      retryRound.index++;
+      if (retryRound.index >= retryRound.items.length) byId('retry-dialog').close();
+      else {retryRound.choice=null; retryRound.graded=false; drawRetry(); byId('retry-dialog').scrollTop=0;}
+    }
+  });
+  byId('retry-dialog').addEventListener('change', event => {
+    if (event.target.name !== 'retry-answer' || !retryRound || retryRound.graded) return;
+    retryRound.choice = Number(event.target.value);
+    byId('retry-body').querySelector('[data-retry-grade]').disabled = false;
+  });
+  byId('retry-dialog').addEventListener('close', () => { retryRound = null; });
+}
+
+const MOCK = EXAM_PROFILE.mock;
+const shortReading = '내용 이해 · 짧은 글';
+const sampleSupplements = JSON.parse(byId('mock-supplement').textContent).map(item => {
+  const passage = item.body ? {title:item.title, body:item.body, translation:item.translation} : null;
+  return {...item, section:passage?'core':'vquiz', passage:passage ? item.id : null, sourcePassage:passage,
+    direction:passage?'次の文章を読んで、問いに答えてください。':'（　）に入れるのに最もよいものを一つ選んでください。',
+    problem:{japanese:item.stem, translation:item.questionKo, analysis:item.why, evidence:item.evidence || ''},
+    explanation:item.why, wrong_reasons:item.reasons, answer:item.options[item.correct], words:[]};
+});
+let form = null;
+let mockTick = 0;
+let confirmingMock = false;
+function cleanMockSession(entry, level) {
+  if (!entry || entry.profile !== EXAM_PROFILE.mock.id || !['running','break','done'].includes(entry.phase) ||
+      !Number.isFinite(entry.time) || !Number.isFinite(entry.deadline) || !Number.isInteger(entry.part) ||
+      entry.part < 0 || entry.part >= EXAM_PROFILE.mock.minutes[level].length || !Number.isInteger(entry.position) ||
+      entry.position < 0 || entry.position >= 100 || !object(entry.answers) || !Number.isSafeInteger(entry.started)) return null;
+  const answers = Object.create(null);
+  const pattern = new RegExp('^' + level + '-(vquiz|gquiz|reading|extra)-[0-9]{2}$');
+  for (const [id, value] of Object.entries(entry.answers)) if (pattern.test(id) && Number.isInteger(value) && value>=0 && value<4) answers[id]=value;
+  return {profile:entry.profile, phase:entry.phase, part:entry.part, position:entry.position,
+    deadline:entry.deadline, started:entry.started, time:entry.time, answers};
+}
+function makeMockForm(level) {
+  const pool = [...study.quizzes.vquiz, ...study.quizzes.core].filter(q=>q.level===level);
+  if (study.date === '2026-12-02' && study.examProfile) pool.push(...sampleSupplements.filter(q=>q.level===level));
+  const parts = MOCK.minutes[level].map(()=>[]);
+  const missing = [];
+  let groupNumber = 0;
+  let previousPart = 0;
+  for (const [category, needed] of Object.entries(MOCK.items[level])) {
+    let candidates = pool.filter(q=>q.category===category);
+    if (category === shortReading) {
+      const seen = new Set();
+      candidates = candidates.filter(q => {
+        if (!q.passage || seen.has(q.passage)) return false;
+        seen.add(q.passage); return true;
+      });
+    }
+    const part = level==='N3' && candidates[0]?.section==='core' ? 1 : 0;
+    if (part !== previousPart) groupNumber=0;
+    previousPart=part;
+    groupNumber++;
+    if (candidates.length < needed) missing.push(category+' '+(needed-candidates.length)+'문항');
+    for (const q of candidates.slice(0, needed)) parts[part].push({q, group:groupNumber, p:q.sourcePassage || study.passages[q.passage] || null});
+  }
+  return {level, date:study.date, parts, missing};
+}
+function mockSession() { return data.exams[form.level]; }
+function persistMock(entry, answeredId) {
+  const saved = getDateRecords(study.date).exams[form.level];
+  if (saved && saved.started === entry.started) {
+    const alreadyAdvanced = saved.phase === 'done' && entry.phase !== 'done' || saved.part > entry.part;
+    if (alreadyAdvanced) {
+      data = cleanRecords(mergeRecords(data, getDateRecords(study.date)), study);
+      return false;
+    }
+    entry = {...entry, answers: answeredId ? {...saved.answers, [answeredId]:entry.answers[answeredId]} : {...entry.answers, ...saved.answers}};
+  }
+  commit('exams', [[form.level, entry]]);
+  return true;
+}
+function showMock(level) {
+  form = makeMockForm(level);
+  confirmingMock=false;
+  const dlg=byId('exam-dialog');
+  if (!dlg.open) dlg.showModal();
+  drawMock();
+}
+function persistAndDraw(entry) {
+  persistMock(entry);
+  drawMock();
+  byId('exam-dialog').scrollTop=0;
+}
+function finishMockPart(entry) {
+  const next = entry.part + 1;
+  confirmingMock=false;
+  persistAndDraw({...entry, phase:next<form.parts.length?'break':'done', part:Math.min(next,form.parts.length-1), position:0});
+}
+function mockClock() {
+  if (!form || !byId('exam-dialog').open) return;
+  const entry=mockSession();
+  if (entry?.phase !== 'running') return;
+  const remain=Math.ceil((entry.deadline-Date.now())/1000);
+  if (remain <= 0) {finishMockPart(entry);return;}
+  const clock=byId('mock-clock');
+  if (clock) clock.textContent=String(Math.floor(remain/60)).padStart(2,'0')+':'+String(remain%60).padStart(2,'0');
+}
+function resumeMockIfRunning() {
+  const activeLevel=LEVELS.find(level=>['running','break'].includes(data.exams[level]?.phase));
+  if (activeLevel) showMock(activeLevel);
+}
+function drawMock() {
+  const dlg=byId('exam-dialog');
+  const body=byId('exam-body');
+  const entry=mockSession();
+  const live=['running','break'].includes(entry?.phase);
+  byId('exam-close').hidden=live;
+  byId('exam-title').textContent=form.level+' 필기 모의시험';
+  clearInterval(mockTick);
+  if (!study.examProfile || form.missing.length) {
+    body.innerHTML = '<p>선택한 회차에는 이 급수의 필기 모의시험 원고가 모두 들어 있지 않습니다.</p><p class="hint">'+
+      (!study.examProfile ? '실전형 12월 2일 회차 또는 이후 회차를 선택하세요. 같은 날짜에 구형 자료를 사용하고 있다면 자료 페이지에서 해당 날짜 실전형 ZIP을 받을 수 있습니다.' : '추가로 필요한 유형 · '+esc(form.missing.join(', ')))+'</p>';
+    return;
+  }
+  if (!entry) {
+    const desc=form.parts.map((part,i)=> (form.level==='N3' ? (i===0?'문자·어휘':'문법·독해'):'언어지식·독해')+' '+part.length+'문항 · '+MOCK.minutes[form.level][i]+'분').join('<br>');
+    body.innerHTML='<p class="exam-spec">'+desc+'</p><p>공식 문제집 제2집의 필기 구성을 따른 창작 모의시험입니다. 제한시간이 끝나면 그 교시 답안을 자동 제출합니다. 제출 전에는 정답과 해설을 볼 수 없습니다.</p>'+
+      '<p class="hint">'+(form.parts.length>1?'1교시를 제출하면 답안이 잠깁니다. 쉬었다가 2교시를 시작할 수 있습니다. ':'')+'청해는 제외하며 결과는 정답 수와 정답률로 표시합니다.</p><button type="button" class="primary" data-mock-start>시험 시작</button>';
+    return;
+  }
+  if (entry.phase==='break') {
+    body.innerHTML='<p class="exam-spec">1교시 답안을 제출했습니다.</p><p>2교시 문법·독해는 39문항, 70분입니다. 시작 버튼을 누르면 시간이 흐릅니다.</p><button class="primary" type="button" data-mock-start>2교시 시작</button>';
+    return;
+  }
+  if (entry.phase==='done') {
+    const rows=form.parts.flat();
+    const sections=[['언어지식',rows.filter(r=>!r.q.id.includes('-reading-') && !(r.q.sourcePassage && r.q.evidence))],['독해',rows.filter(r=>r.q.id.includes('-reading-') || (r.q.sourcePassage && r.q.evidence))],['전체',rows]];
+    body.innerHTML='<p class="exam-spec">시험 결과</p><table class="mock-scores"><thead><tr><th>영역</th><th>정답 / 전체</th><th>정답률</th><th>미응답</th></tr></thead><tbody>'+
+      sections.map(([label, subset])=>{const correct=subset.filter(({q})=>entry.answers[q.id]===q.correct).length;
+        return '<tr><th>'+label+'</th><td>'+correct+' / '+subset.length+'</td><td>'+Math.round(100*correct/subset.length)+'%</td><td>'+subset.filter(({q})=>!validPick(entry.answers[q.id])).length+'</td></tr>';}).join('')+
+      '</tbody></table><p class="hint">연습용 원점수입니다. 공식 척도점수와 합격 판정은 제공하지 않습니다.</p><h3>문항별 답과 해설</h3>'+
+      form.parts.map((part,pi)=>part.map(({q,p},i)=>{
+        const pick=entry.answers[q.id];
+        return '<details class="mock-solution"><summary>'+(form.parts.length>1?(pi+1)+'교시 · ':'')+(i+1)+'번 · '+esc(q.category)+' · '+(validPick(pick)?(pick===q.correct?'정답':'오답'):'미응답')+'</summary>'+
+          (p?'<div lang="ja" class="passage">'+p.body.map(t=>'<p>'+rich(t)+'</p>').join('')+'</div>':'')+
+          '<p lang="ja">'+stem(q.stem)+'</p><ol>'+q.options.map(op=>'<li>'+jp(op)+'</li>').join('')+'</ol><p>내 답 '+(validPick(pick)?(pick+1)+'번':'미응답')+'</p>'+
+          explanationMarkup(q,null,pick,p)+'</details>';
+      }).join('')).join('');
+    return;
+  }
+  const part=form.parts[entry.part];
+  const pos=Math.min(part.length-1,entry.position);
+  const {q,group,p}=part[pos];
+  const answered=part.filter(r=>validPick(entry.answers[r.q.id])).length;
+  const heading=form.parts.length>1?(entry.part+1)+'교시 · '+(entry.part===0?'문자·어휘':'문법·독해'):'언어지식·독해';
+  body.innerHTML='<div class="mock-bar"><div><b>'+heading+'</b> · '+answered+'/'+part.length+' 응답</div><strong>남은 시간 <span id="mock-clock"></span></strong></div>'+
+    (confirmingMock ? '<div class="mock-confirm" role="alert"><b>이번 교시 답안을 제출할까요?</b><p>미응답 '+(part.length-answered)+'문항 · 제출하면 이 교시의 답이 확정됩니다.</p><button type="button" class="primary" data-mock-confirm>제출 확정</button> <button type="button" data-mock-cancel>계속 풀기</button></div>' :
+    '<div class="mock-nav"><label>문항 이동 <select id="mock-select">'+part.map(({q},i)=>'<option value="'+i+'"'+(i===pos?' selected':'')+'>'+(i+1)+'번'+(validPick(entry.answers[q.id])?' · 응답':'')+'</option>').join('')+'</select></label><button type="button" data-mock-submit>교시 제출</button></div>'+
+    '<p lang="ja" class="mock-instruction"><b>問題 '+group+'</b>　'+esc(q.direction)+'</p><div class="'+(p?'mock-pair':'mock-only')+'">'+
+    (p?'<div class="passage" lang="ja"><b>'+esc(p.title)+'</b>'+p.body.map(t=>'<p>'+rich(t)+'</p>').join('')+'</div>':'')+
+    '<fieldset class="mock-item"><legend><b>'+ (pos+1)+'</b>　<span lang="ja">'+stem(q.stem)+'</span></legend>'+
+    q.options.map((o,i)=>'<label class="choice"><input type="radio" name="mock-answer" value="'+i+'"'+checked(entry.answers[q.id]===i)+'><b>'+(i+1)+'</b>'+jp(o)+'</label>').join('')+'</fieldset></div>'+
+    '<div class="mock-nav"><button type="button" data-mock-move="-1"'+(pos===0?' disabled':'')+'>이전 문제</button>'+
+    (pos+1<part.length?'<button type="button" class="primary" data-mock-move="1">다음 문제</button>':'<button type="button" class="primary" data-mock-submit>교시 제출</button>')+'</div>');
+  if (entry.deadline<=Date.now()) {finishMockPart(entry);return;}
+  mockClock();
+  mockTick=setInterval(mockClock,1000);
+}
+function bindMock() {
+  const dlg=byId('exam-dialog');
+  byId('exam-open').addEventListener('click',()=>showMock(screen.level));
+  byId('exam-close').addEventListener('click',()=>dlg.close());
+  dlg.addEventListener('cancel',event=>{if (form && ['running','break'].includes(mockSession()?.phase)) event.preventDefault();});
+  dlg.addEventListener('close',()=>{clearInterval(mockTick);form=null;});
+  document.addEventListener('visibilitychange',()=>{if (!document.hidden) mockClock();});
+  dlg.addEventListener('click',event=>{
+    const btn=event.target.closest('button');
+    if (!btn || !form) return;
+    const entry=mockSession();
+    if (entry?.phase==='running' && entry.deadline<=Date.now()) {finishMockPart(entry);return;}
+    if (btn.hasAttribute('data-mock-start') && (!entry || entry.phase==='break')) {
+      const part=entry?.part||0;
+      persistAndDraw({profile:MOCK.id, started:entry?.started || Date.now(), phase:'running', part, position:0,
+        deadline:Date.now()+MOCK.minutes[form.level][part]*60_000, answers:entry?.answers||{}});
+    } else if (entry?.phase==='running') {
+      if (btn.dataset.mockMove) persistAndDraw({...entry, position:Math.max(0,Math.min(form.parts[entry.part].length-1,entry.position+Number(btn.dataset.mockMove)))});
+      else if (btn.hasAttribute('data-mock-submit')) {confirmingMock=true;drawMock();dlg.scrollTop=0;}
+      else if (btn.hasAttribute('data-mock-cancel')) {confirmingMock=false;drawMock();}
+      else if (btn.hasAttribute('data-mock-confirm') && confirmingMock) finishMockPart(entry);
+    }
+  });
+  dlg.addEventListener('change',event=>{
+    if (!form) return;
+    const entry=mockSession();
+    if (entry?.phase!=='running' || entry.deadline<=Date.now()) {mockClock();return;}
+    if (event.target.name==='mock-answer') {
+      const q=form.parts[entry.part][entry.position].q;
+      const value=Number(event.target.value);
+      if (!validPick(value)) return;
+      if (!persistMock({...entry, answers:{...entry.answers,[q.id]:value}}, q.id)) {drawMock();return;}
+      const qty=form.parts[entry.part].filter(r=>validPick(mockSession().answers[r.q.id])).length;
+      const bar=byId('exam-body').querySelector('.mock-bar div');
+      bar.lastChild.textContent=' · '+qty+'/'+form.parts[entry.part].length+' 응답';
+      byId('mock-select').selectedOptions[0].textContent=(entry.position+1)+'번 · 응답';
+    } else if (event.target.id==='mock-select') persistAndDraw({...entry,position:Number(event.target.value)});
+  });
+}
+
+const outline = JSON.parse(byId('course-outline').textContent);
+const lessonGroups = await Promise.all(outline.units.map(unit => readStudyFile('grammar/' + unit.level + '-v1.8.0.json')));
+const course = {...outline, lessons:lessonGroups.flat()};
+const courseSize = course.lessons.length;
+const courseCounts = course.lessons.map(lesson => lesson.quiz.length);
+const previousLessons = course.lessons.filter(lesson => lesson.legacyNumber)
+  .sort((a, b) => a.legacyNumber - b.legacyNumber);
+
+const priorCourseLessons = course.lessons.filter(lesson => lesson.priorNumber)
+  .sort((a, b) => a.priorNumber - b.priorNumber);
+const olderCourses = new Map([[2, previousLessons], [3, priorCourseLessons]]);
+const lastCourseSnapshots = new Map();
+const legacyCourseCounts = Array.from({ length: 30 }, (_, i) => i === 29 ? 8 : (i + 1) % 7 === 0 ? 6 : 4);
+const courseKey = version => 'jlpt-grammar-course:' + version;
+const emptyCourseProgress = version => ({ version, last: { day: 1, time: 0 }, days: {} });
+const courseProgress = emptyCourseProgress(course.version);
+const legacyCourseProgress = emptyCourseProgress(1);
+let courseDay = 1;
+let courseView = 'learn';
+let courseStorageAvailable = true;
+
+const validCourseDay = (day, length = courseSize) => Number.isInteger(day) && day > 0 && day <= length;
+const validCourseTime = time => Number.isSafeInteger(time) && time >= 0;
+const hasCourseProgress = snapshot => snapshot.last.time > 0 || Object.keys(snapshot.days).length > 0;
+const completedCourseCount = snapshot => Object.values(snapshot.days).filter(day => day.best >= 0).length;
+const activeLesson = () => dailyMode ? dailyLesson() : course.lessons[courseDay - 1];
+
+function cleanCourseProgress(saved, version, counts) {
+  const snapshot = emptyCourseProgress(version);
+  if (saved?.version !== version) return snapshot;
+  if (validCourseDay(saved.last?.day, counts.length) && validCourseTime(saved.last?.time)) {
+    snapshot.last = { day: saved.last.day, time: saved.last.time };
+  }
+  counts.forEach((count, index) => {
+    const day = index + 1;
+    const entry = saved.days?.[day];
+    if (!validCourseTime(entry?.time) || !Array.isArray(entry.choices)) return;
+    const choices = Array.from({ length: count }, (_, i) => validPick(entry.choices[i]) ? entry.choices[i] : null);
+    const graded = entry.graded === true && choices.every(validPick);
+    const score = graded ? choices.filter(pick => pick === 0).length : -1;
+    const best = Number.isInteger(entry.best) && entry.best >= 0 && entry.best <= count ? entry.best : -1;
+    snapshot.days[day] = { choices, graded, best: Math.max(score, best), time: entry.time };
+  });
+  return snapshot;
+}
+
+function mergeCourseProgress(current, incoming) {
+  if (incoming.last.time > current.last.time) current.last = incoming.last;
+  for (const [day, entry] of Object.entries(incoming.days)) {
+    const previous = current.days[day];
+    const latest = !previous || entry.time > previous.time ? entry : previous;
+    current.days[day] = { ...latest, best: Math.max(previous?.best ?? -1, entry.best) };
+  }
+}
+
+function readStoredCourse(snapshot, counts) {
+  try {
+    const stored = parseRecords(localStorage.getItem(courseKey(snapshot.version)));
+    mergeCourseProgress(snapshot, cleanCourseProgress(stored, snapshot.version, counts));
+  } catch {
+    courseStorageAvailable = false;
+  }
+  return snapshot;
+}
+
+function migratePreviousCourse(saved) {
+  const lessons = olderCourses.get(saved?.version);
+  const updated = emptyCourseProgress(course.version);
+  if (!lessons) return updated;
+  const old = cleanCourseProgress(saved, saved.version, lessons.map(lesson => lesson.quiz.length));
+  updated.last = { ...old.last, day: lessons[old.last.day - 1].number };
+  for (const [day, entry] of Object.entries(old.days)) {
+    updated.days[lessons[Number(day) - 1].number] = entry;
+  }
+  return updated;
+}
+
+function readCourseProgress() {
+  readStoredCourse(courseProgress, courseCounts);
+  try {
+    for (const version of olderCourses.keys()) {
+      const raw = localStorage.getItem(courseKey(version));
+      if (!raw || lastCourseSnapshots.get(version) === raw) continue;
+      const migrated = migratePreviousCourse(parseRecords(raw));
+      if (hasCourseProgress(migrated)) {
+        mergeCourseProgress(courseProgress, migrated);
+        storeCourseProgress(courseProgress);
+      }
+      if (courseStorageAvailable) lastCourseSnapshots.set(version, raw);
+    }
+  } catch {
+    courseStorageAvailable = false;
+  }
+  return courseProgress;
+}
+const readLegacyCourseProgress = () => readStoredCourse(legacyCourseProgress, legacyCourseCounts);
+const courseCompleted = () => completedCourseCount(readCourseProgress());
+
+function storeCourseProgress(snapshot) {
+  try {
+    localStorage.setItem(courseKey(snapshot.version), JSON.stringify(snapshot));
+    courseStorageAvailable = true;
+  } catch {
+    courseStorageAvailable = false;
+  }
+  byId('course-storage-warning').hidden = courseStorageAvailable;
+}
+
+function courseBackupData() {
+  const current = readCourseProgress();
+  const previous = readLegacyCourseProgress();
+  return {
+    ...(hasCourseProgress(current) ? { grammarCourse: current } : {}),
+    ...(hasCourseProgress(previous) ? { previousGrammarCourse: previous } : {}),
+  };
+}
+
+function restoreCourseProgress(saved, previous) {
+  let restored = false;
+  const active = olderCourses.has(saved?.version) ? migratePreviousCourse(saved) : cleanCourseProgress(saved, course.version, courseCounts);
+  if (hasCourseProgress(active)) {
+    mergeCourseProgress(readCourseProgress(), active);
+    storeCourseProgress(courseProgress);
+    restored = true;
+  }
+  const earlier = readLegacyCourseProgress();
+  for (const prior of [saved, previous]) {
+    const legacy = cleanCourseProgress(prior, 1, legacyCourseCounts);
+    if (!hasCourseProgress(legacy)) continue;
+    mergeCourseProgress(earlier, legacy);
+    storeCourseProgress(earlier);
+    restored = true;
+  }
+  if (restored && !byId('course-panel').hidden) renderCourse();
+  return restored;
+}
+
+function lessonAnswer(lesson) {
+  if (lesson.date) return dailyAnswer(lesson);
+  return courseProgress.days[lesson.number] ||
+    { choices: lesson.quiz.map(() => null), graded: false, best: -1, time: 0 };
+}
+
+function saveLesson(lesson, choices, graded) {
+  if (lesson.date) { saveDailyAnswer(lesson, choices, graded); return; }
+  const previous = lessonAnswer(lesson);
+  const score = graded ? choices.filter(pick => pick === 0).length : -1;
+  const time = Math.max(Date.now(), previous.time + 1);
+  courseProgress.days[lesson.number] = { choices, graded, best: Math.max(score, previous.best), time };
+  storeCourseProgress(courseProgress);
+}
+
+function courseChoiceOrder(day, index) {
+  const order = [0, 1, 2, 3];
+  let seed = Math.imul(day, 73856093) ^ Math.imul(index + 1, 19349663);
+  for (let i = order.length - 1; i > 0; i--) {
+    seed = (Math.imul(seed, 1664525) + 1013904223) | 0;
+    const j = (seed >>> 16) % (i + 1);
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return order;
+}
+
+function courseQuestionFeedback(question, order, picked) {
+  let sentence = '';
+  if (question.task === 'sense') {
+    sentence = '<p class="course-solution-ja">' + jp(question.prompt) + '</p><p class="hint">' + esc(question.translation) + '</p>';
+  } else if (question.kind === 'form') {
+    sentence = '<p class="course-solution-ja">' + jp(question.prompt.replace('（　）', question.options[0])) + '</p>';
+    if (question.translation) sentence += '<p class="hint">' + esc(question.translation) + '</p>';
+  } else if (question.kind === 'order') {
+    sentence = '<p class="course-solution-ja">' + jp(question.solution) +
+      '</p><p class="hint">' + esc(question.translation) + '</p>';
+  }
+  const wrongOptions = order.flatMap((choice, position) => {
+    if (choice === 0) return [];
+    const detail = question.kind === 'order'
+      ? '완성 문장에서 ' + (question.sequence.indexOf(question.options[choice]) + 1) + '번째에 놓여요. ★는 ' +
+        (question.star + 1) + '번째 조각이에요.'
+      : question.wrong[choice - 1];
+    return '<li><strong>' + (position + 1) + '번</strong><span>' + rich(detail) + '</span></li>';
+  }).join('');
+  return '<div class="feedback' + (picked === 0 ? '' : ' incorrect') + '">' +
+    '<b>' + (picked === 0 ? '정답' : '오답') + ' · 정답 ' + (order.indexOf(0) + 1) + '번 ' +
+    (question.task === 'sense' ? esc(question.options[0]) : jp(question.options[0])) + '</b>' + (question.focus ? '<p><strong>' + rich(question.focus) + '</strong> · ' + esc(question.gloss) + '</p>' : '') +
+    sentence + '<p>' + rich(question.explanation) + '</p>' +
+    '<details class="course-option-notes"><summary>나머지 보기 해설</summary><ul>' + wrongOptions + '</ul></details></div>';
+}
+
+function renderCourseQuestion(lesson, index, entry) {
+  const question = lesson.quiz[index];
+  const shuffleId = lesson.date ? lesson.number : (lesson.legacyNumber || previousLessons.length + (lesson.priorNumber || priorCourseLessons.length + lesson.number));
+  const order = courseChoiceOrder(shuffleId, index);
+  const picked = entry.choices[index];
+  const heading = lesson.date ? ({form:'（　）に入る最もよいものを一つ選んでください。',order:'★に入る最もよいものを一つ選んでください。',text:'文章の（' + (index + 1) + '）に入る最もよいものを一つ選んでください。'})[question.kind]
+    : question.task === 'sense' ? '밑줄 친 표현이 이 문장에서 나타내는 뜻을 고르세요.'
+    : question.kind === 'order' ? '문장을 배열한 후 ★에 들어갈 조각을 고르세요.'
+    : question.kind === 'text' ? '글 속 ' + (index + 1) + '번 빈칸을 채우세요.' : '문맥에 맞는 문형을 고르세요.';
+  const hint = question.hint || (!lesson.date && question.kind === 'order' && ['N5', 'N4'].includes(lesson.level) ? question.translation : '');
+  const revealed = entry.graded || ((lesson.extension || lesson.date >= '2026-12-03') && validPick(picked));
+  const locked = entry.graded || (lesson.extension && validPick(picked));
+  const stem = question.task === 'sense'
+    ? '<span lang="ja">' + rich(question.marked[0]) + '<u>' + rich(question.marked[1]) + '</u>' + rich(question.marked[2]) + '</span>'
+    : jp(question.prompt || '');
+  const feedback = revealed ? courseQuestionFeedback(question, order, picked) : '';
+  return '<fieldset class="course-question" data-course-row="' + index + '"><legend><span class="course-question-number">' +
+    number(index + 1) + '.</span> ' + heading + '</legend>' +
+    (hint ? '<p class="course-question-hint">' + esc(hint) + '</p>' : '') +
+    (question.prompt ? '<p class="course-prompt">' + stem + '</p>' : '') +
+    '<div class="options">' + order.map((choice, position) => {
+      const result = revealed ? choice === 0 ? ' correct' : choice === picked ? ' incorrect' : '' : '';
+      const suffix = result === ' correct' ? '<span class="course-choice-result">정답</span>'
+        : result === ' incorrect' ? '<span class="course-choice-result">내 답</span>' : '';
+      return '<label class="choice' + result + '"><input type="radio" name="course-q' + index +
+        '" data-course-question="' + index + '" value="' + choice + '"' + checked(choice === picked) +
+        (locked ? ' disabled' : '') + '><span class="choice-number">' + (position + 1) +
+        '</span><span>' + (question.task === 'sense' ? esc(question.options[choice]) : jp(question.options[choice])) + '</span>' + suffix + '</label>';
+    }).join('') + '</div>' + feedback + '</fieldset>';
+}
+
+function renderCoursePassage(lesson, passage, entry) {
+  const rows = passage.indices;
+  const filled = (showAnswers) => passage.prompt.replace(/〔([12])〕/g, (_, position) => {
+    const local = rows[Number(position) - 1];
+    return showAnswers ? lesson.quiz[local].options[0] : '（' + (local + 1) + '）';
+  });
+  return '<div class="course-reading"><div class="course-passage"><p>' + jp(filled(false)) + '</p></div>' +
+    rows.map(i => renderCourseQuestion(lesson, i, entry)).join('') +
+    ((entry.graded || ((lesson.extension || lesson.date >= '2026-12-03') && rows.every(i => validPick(entry.choices[i])))) ? '<details class="course-translation"><summary>완성 지문과 한국어 해석</summary><p>' +
+      jp(filled(true)) + '</p><p>' + esc(passage.translation) + '</p></details>' : '') + '</div>';
+}
+
+function renderCoursePlan() {
+  const active = activeLesson().level;
+  const totals = new Map(course.units.map(unit => {
+    const entries = course.lessons.slice(unit.start - 1, unit.end);
+    return [unit.level, entries.filter(lesson => courseProgress.days[lesson.number]?.best >= 0).length];
+  }));
+  byId('course-levels').innerHTML = course.units.map(unit =>
+    '<button type="button" data-course-level="' + unit.level + '" aria-pressed="' + (unit.level === active) +
+    '"><strong>' + unit.level + '</strong><small>' + totals.get(unit.level) + ' / ' + (unit.end - unit.start + 1) +
+    ' 완료</small></button>').join('');
+  const unit = course.units.find(unit => unit.level === active);
+  const chapterCount = unit.end - unit.start + 1;
+  byId('course-plan-title').textContent = active + ' 단원 목차 · ' + chapterCount + '단원';
+  byId('course-level-scope').textContent = active + ' 전체 ' + chapterCount + '단원 · 문형 해설 ' + unit.pointCount + '항목';
+  const firstExtra = course.lessons[unit.extensionStart - 1];
+  byId('course-extension').textContent = active + ' 확장 단원 열기 · ' + firstExtra.chapter + '–' + chapterCount + '단원';
+  byId('course-units').innerHTML = course.lessons.slice(unit.start - 1, unit.end).map(lesson => {
+    const record = courseProgress.days[lesson.number];
+    return '<button type="button" data-course-day="' + lesson.number + '"' +
+      (lesson.number === courseDay ? ' aria-current="step"' : '') + '><span class="course-day-number">' +
+      number(lesson.chapter) + '</span><span>' + esc(lesson.title) + '</span>' +
+      (record?.best >= 0 ? '<small>' + record.best + '/' + lesson.quiz.length + '</small>' : '') + '</button>';
+  }).join('');
+  filterCourseOutline();
+}
+
+function filterCourseOutline() {
+  const query = byId('course-find').value.trim().normalize('NFKC').toLocaleLowerCase();
+  const plan = byId('course-units');
+  let count = 0;
+  for (const button of plan.querySelectorAll('[data-course-day]')) {
+    const lesson = course.lessons[Number(button.dataset.courseDay) - 1];
+    const words = [lesson.title, ...lesson.points.flatMap(point => [point.form.replace(/《[^》]*》/g, ''), point.gloss || ''])];
+    const hit = /^\d+$/.test(query) ? lesson.chapter === Number(query)
+      : words.some(word => word.normalize('NFKC').toLocaleLowerCase().includes(query));
+    button.hidden = !hit;
+    if (hit) count++;
+  }
+  byId('course-no-match').hidden = count > 0;
+}
+
+function renderCourseNotes(lesson) {
+  return '<section class="course-block"><h4>핵심 문형</h4><div class="course-patterns">' +
+    lesson.points.map(point => '<article class="course-pattern"><h5>' + rich(point.form) +
+      (point.gloss ? ' <span class="course-gloss">' + esc(point.gloss) + '</span>' : '') + '</h5><p class="course-rule"><strong>접속</strong> ' + esc(point.rule) +
+      '</p><p>' + rich(point.usage) + '</p><div class="course-example"><p lang="ja">' + rich(point.example) +
+      '</p><p>' + esc(point.translation) + '</p></div></article>').join('') +
+    '</div><p class="course-tip"><strong>헷갈리는 문형 구별</strong>' + rich(lesson.contrast) + '</p>' +
+    '<div class="course-grade-row"><button type="button" class="primary" data-course-view="practice">' +
+    '연습문제 풀기</button></div></section>';
+}
+
+function renderCourseQuiz(lesson, entry) {
+  const right = entry.choices.filter(value => value === 0).length;
+  const groups = lesson.date ? dgSections : course.sections;
+  const stats = groups.map(({ kind, label, count }) => {
+    const subtotal = lesson.quiz.filter((question, index) => question.kind === kind && entry.choices[index] === 0).length;
+    return label + ' ' + subtotal + '/' + count;
+  }).join(' · ');
+  const summary = entry.graded ? '<div class="course-score" id="course-result" tabindex="-1"><p class="course-result">' +
+    '정답 <strong>' + right + ' / ' + lesson.quiz.length + '</strong> · 최고 ' + entry.best + '문항</p><small>' +
+    stats + '</small><label class="course-wrong-toggle"><input type="checkbox" data-course-wrong-only' +
+    (right === lesson.quiz.length ? ' disabled' : '') + '> 오답만 보기</label></div>' : '';
+  const sections = groups.map(({ kind, label, count }) => {
+    const questions = kind === 'text'
+      ? lesson.passages.map(passage => renderCoursePassage(lesson, passage, entry)).join('')
+      : lesson.quiz.map((question, index) => question.kind === kind ? renderCourseQuestion(lesson, index, entry) : '').join('');
+    return '<section class="course-section" id="course-group-' + kind + '"><h5>' + esc(label) +
+      ' <span>' + count + '문항</span></h5>' + questions + '</section>';
+  }).join('');
+  const jumps = groups.map(({ kind, label }) =>
+    '<a href="#course-group-' + kind + '">' + esc(label) + '</a>').join(' ') +
+    ' <a href="#course-grade-row">' + (entry.graded ? '다시 풀기' : '채점') + '</a>';
+  const action = entry.graded ? '<button type="button" data-course-again>다시 풀기</button>'
+    : '<p id="course-answer-count" class="hint" aria-live="polite"></p><button id="course-grade" class="primary" type="submit">채점하기</button>';
+  return '<form id="course-quiz" class="course-block" aria-labelledby="course-quiz-title"><h4 id="course-quiz-title" tabindex="-1">' +
+    '연습문제 <span>' + lesson.quiz.length + '문항</span></h4>' + (lesson.extension ? '<p class="hint">보기를 고르면 첫 답이 저장되고 정답과 해설이 표시됩니다. 20문항에 모두 답한 뒤 채점하면 단원 점수가 기록됩니다.</p>' : '') +
+    '<nav class="course-jumps" aria-label="문제 유형 이동">' +
+    jumps + '</nav>' + summary + sections + '<div id="course-grade-row" class="course-grade-row">' + action + '</div></form>';
+}
+
+function renderCourseLesson() {
+  if (dailyMode) { renderDailyLesson(); return; }
+  const lesson = activeLesson();
+  const entry = lessonAnswer(lesson);
+  byId('course-lesson').innerHTML =
+    '<header class="course-lesson-head"><p>' + lesson.level + ' · ' + lesson.chapter +
+    '단원' + (lesson.extension ? ' · 확장' : '') + '</p><h3 id="course-lesson-title" tabindex="-1">' + esc(lesson.title) + '</h3><p>' + esc(lesson.goal) + '</p>' +
+    '<div class="course-view-switch" role="group" aria-label="단원 보기">' +
+    '<button type="button" data-course-view="learn" aria-pressed="' + (courseView === 'learn') + '">문형 해설</button>' +
+    '<button type="button" data-course-view="practice" aria-pressed="' + (courseView === 'practice') +
+    '">연습문제 ' + lesson.quiz.length + '문항</button></div></header>' +
+    (courseView === 'learn' ? renderCourseNotes(lesson) : renderCourseQuiz(lesson, entry)) +
+    '<nav class="course-paging" aria-label="단원 이동">' +
+    (courseDay > 1 ? '<button type="button" data-course-day="' + (courseDay - 1) + '">이전 단원</button>' : '') +
+    (courseDay < courseSize ? '<button type="button" data-course-day="' + (courseDay + 1) + '">다음 단원</button>' :
+      '<button type="button" data-course-to-daily>N1 일일 문법·독해</button>') + '</nav>';
+  updateCourseQuiz(lesson, entry);
+}
+
+function updateCourseQuiz(lesson, entry) {
+  if (lesson.date) renderDailyCounts();
+  const button = byId('course-grade');
+  if (!button) return;
+  const answered = entry.choices.filter(validPick).length;
+  byId('course-answer-count').textContent = answered + ' / ' + lesson.quiz.length + ' 응답 · 모두 풀고 채점하세요.';
+  button.disabled = answered < lesson.quiz.length;
+}
+
+function renderCourse() {
+  if (dailyMode) { renderDailyFrame(); return; }
+  const completed = courseCompleted();
+  byId('course-total').textContent = completed + ' / ' + courseSize + '단원';
+  byId('course-progress').max = courseSize;
+  byId('course-progress').value = completed;
+  byId('course-storage-warning').hidden = courseStorageAvailable;
+  renderCoursePlan();
+  renderCourseLesson();
+}
+
+function showGrammarCourse(show, focus = true, daily = false) {
+  dailyMode = show && daily;
+  if (!dailyMode) dgTicket++;
+  updateGrammarMode();
+  const panel = byId('course-panel');
+  panel.hidden = !show;
+  byId('daily-classroom').hidden = show;
+  byId('course-open').hidden = show;
+  byId('course-exit').hidden = !show;
+  document.querySelectorAll('[data-daily-action]').forEach(action => { action.hidden = show; });
+  byId('study-skip').href = show ? '#course-title' : '#study-main';
+  if (show && !dailyMode) {
+    byId('course-find').value = '';
+    courseDay = readCourseProgress().last.day;
+    courseView = lessonAnswer(activeLesson()).choices.some(validPick) ? 'practice' : 'learn';
+    renderCourse();
+  }
+  if (dailyMode) renderDailyFrame();
+  if (focus) {
+    scrollTop();
+    byId(show ? 'course-title' : 'course-open').focus({ preventScroll: true });
+  }
+}
+
+function selectCourseLesson(day) {
+  if (!validCourseDay(day)) return;
+  readCourseProgress();
+  courseDay = day;
+  courseView = 'learn';
+  courseProgress.last = { day, time: Math.max(Date.now(), courseProgress.last.time + 1) };
+  storeCourseProgress(courseProgress);
+  renderCourse();
+  const plan = byId('course-plan');
+  if (matchMedia('(max-width: 880px)').matches) plan.open = false;
+  byId('course-lesson-title').focus();
+}
+
+function selectCourseLevel(level) {
+  const unit = course.units.find(item => item.level === level);
+  if (!unit) return;
+  byId('course-find').value = '';
+  readCourseProgress();
+  const chapters = course.lessons.slice(unit.start - 1, unit.end);
+  const next = chapters.find(lesson => !(courseProgress.days[lesson.number]?.best >= 0));
+  selectCourseLesson(activeLesson().level === level ? courseDay : (next?.number ?? unit.start));
+}
+
+function setCourseWrongFilter(panel, entry, onlyWrong) {
+  panel.querySelectorAll('[data-course-row]').forEach(row => {
+    row.hidden = onlyWrong && entry.choices[Number(row.dataset.courseRow)] === 0;
+  });
+  panel.querySelectorAll('.course-reading').forEach(group => {
+    group.hidden = onlyWrong && !group.querySelector('[data-course-row]:not([hidden])');
+  });
+  panel.querySelectorAll('.course-section').forEach(group => {
+    group.hidden = onlyWrong && !group.querySelector('[data-course-row]:not([hidden])');
+  });
+}
+
+function bindGrammarCourse() {
+  const panel = byId('course-panel');
+  if (matchMedia('(max-width: 880px)').matches) byId('course-plan').open = false;
+  byId('course-find').addEventListener('input', filterCourseOutline);
+  byId('course-open').addEventListener('click', () => showGrammarCourse(true));
+  byId('course-exit').addEventListener('click', () => {
+    if (location.hash === '#course-panel') history.replaceState(null, '', location.href.split('#')[0]);
+    showGrammarCourse(false);
+  });
+  byId('records-course').addEventListener('click', () => {
+    records.close();
+    showGrammarCourse(true);
+  });
+  panel.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    if (button.hasAttribute('data-course-extension')) {
+      const unit = course.units.find(item => item.level === activeLesson().level);
+      const extension = course.lessons.slice(unit.extensionStart - 1, unit.end);
+      const next = extension.find(item => !(courseProgress.days[item.number]?.best >= 0)) || extension[0];
+      byId('course-find').value = '';
+      selectCourseLesson(next.number);
+    } else if (button.dataset.courseLevel) {
+      selectCourseLevel(button.dataset.courseLevel);
+    } else if (button.dataset.courseDay) {
+      if (!button.closest('#course-units')) byId('course-find').value = '';
+      selectCourseLesson(Number(button.dataset.courseDay));
+    } else if (button.dataset.courseView) {
+      courseView = button.dataset.courseView;
+      readCourseProgress();
+      renderCourseLesson();
+      byId(courseView === 'practice' ? 'course-quiz-title' : 'course-lesson-title').focus();
+    } else if (button.hasAttribute('data-course-again')) {
+      readCourseProgress();
+      const lesson = activeLesson();
+      saveLesson(lesson, lesson.quiz.map(() => null), false);
+      renderCourseLesson();
+      byId('course-quiz-title').focus();
+    } else if (button.hasAttribute('data-course-to-daily')) {
+      showGrammarCourse(false, false);
+      byId('levels').querySelector('[data-level="N1"]').click();
+      document.querySelector('[data-view="core"]').click();
+      byId('study-main').focus({ preventScroll: true });
+    }
+  });
+  panel.addEventListener('change', event => {
+    const input = event.target;
+    const lesson = activeLesson();
+    if (input.matches('[data-course-wrong-only]')) {
+      setCourseWrongFilter(panel, lessonAnswer(lesson), input.checked);
+      return;
+    }
+    if (!input.matches('[data-course-question]')) return;
+    readCourseProgress();
+    const entry = lessonAnswer(lesson);
+    if (entry.graded || (lesson.extension && validPick(entry.choices[Number(input.dataset.courseQuestion)]))) {
+      renderCourse();
+      return;
+    }
+    const choices = [...entry.choices];
+    choices[Number(input.dataset.courseQuestion)] = Number(input.value);
+    saveLesson(lesson, choices, false);
+    const updated = lessonAnswer(lesson);
+    if (lesson.extension || lesson.date >= '2026-12-03') {
+      const index = Number(input.dataset.courseQuestion);
+      const passage = lesson.passages.find(p => p.indices.includes(index));
+      if (passage) input.closest('.course-reading').outerHTML = renderCoursePassage(lesson, passage, updated);
+      else input.closest('[data-course-row]').outerHTML = renderCourseQuestion(lesson, index, updated);
+      const row = panel.querySelector('[data-course-row="'+index+'"]');
+      if (lesson.extension && row) {
+        row.tabIndex = -1;
+        row.focus({preventScroll:true});
+      } else {
+        row?.querySelector(':checked')?.focus({preventScroll:true});
+      }
+    }
+    panel.querySelectorAll('input[data-course-question]').forEach(radio => {
+      radio.checked = updated.choices[Number(radio.dataset.courseQuestion)] === Number(radio.value);
+    });
+    updateCourseQuiz(lesson, updated);
+  });
+  panel.addEventListener('submit', event => {
+    event.preventDefault();
+    readCourseProgress();
+    const lesson = activeLesson();
+    const entry = lessonAnswer(lesson);
+    if (!entry.choices.every(validPick)) return;
+    saveLesson(lesson, entry.choices, true);
+    renderCourse();
+    byId('course-result').focus();
+  });
+}
+
+// Each dated supplement is stored alongside imported editions, with a separate key and progress per day.
+const dgLevels = ['N5','N4','N3','N2','N1'];
+const dgSections = [{kind:'form',label:'문형 선택',count:18},{kind:'order',label:'문장 배열',count:6},{kind:'text',label:'글의 문법',count:6}];
+const grammarDates = await readStudyFile('assets/daily-grammar/dates.json');
+check(Array.isArray(grammarDates) && grammarDates.length && grammarDates.every(validDate), '데일리 문법 날짜를 확인해 주세요.');
+const latestGrammarDate = [...grammarDates].sort().at(-1);
+const dgFeed = {online:true, dates:grammarDates, latest:await readStudyFile('assets/daily-grammar/' + latestGrammarDate + '.json')};
+const dgDates = new Set(dgFeed.dates);
+const dgWebDates = new Set(dgFeed.online ? dgFeed.dates : []);
+const dgHistory = new Map();
+const dgCounts = dgLevels.map(() => 30);
+let dgPack = validateDailyPack(dgFeed.latest, dgFeed.latest.date);
+let dgDay = dgPack.date;
+let dgLevel = 'N5';
+let dgView = 'practice';
+let dgTicket = 0;
+let dailyMode = false;
+const dgProgressKey = day => 'jlpt-daily-grammar-progress:' + day;
+
+function validateDailyPack(pack, day) {
+  const label = '데일리 문법 원고의 날짜·문형·선지를 확인하세요.';
+  check(validDate(day) && pack?.date === day && pack.format === 'jlpt-daily-grammar-1' &&
+    Array.isArray(pack.levels) && pack.levels.length === 5, label);
+  pack.levels.forEach((unit, idx) => {
+    check(unit?.level === dgLevels[idx] && Array.isArray(unit.quiz) && unit.quiz.length === 30 &&
+      Array.isArray(unit.passages) && unit.passages.length === 3, label);
+    const focuses = new Set();
+    unit.quiz.forEach((q, i) => {
+      const kind = i < 18 ? 'form' : i < 24 ? 'order' : 'text';
+      check(q?.kind === kind && Array.isArray(q.options) && q.options.length === 4, label);
+      for (const field of ['focus','gloss','explanation']) stringField(q[field], label, 2500);
+      q.options.forEach(option => stringField(option, label, 550));
+      check(new Set(q.options.map(unRuby)).size === 4 && !focuses.has(q.focus), label);
+      focuses.add(q.focus);
+      if (kind !== 'text') {
+        stringField(q.prompt,label,3500);
+        stringField(q.translation,label,3500);
+      }
+      if (kind === 'order') {
+        check(Number.isInteger(q.star) && q.star >= 0 && q.star < 4 && Array.isArray(q.sequence) &&
+          q.sequence.length === 4 && q.sequence[q.star] === q.options[0] && new Set(q.sequence).size === 4 &&
+          q.options.every(x => q.sequence.includes(x)), label);
+        stringField(q.solution,label,3500);
+        const gap = [0,1,2,3].map(pos => pos === q.star ? '★' : '＿＿').join(' ');
+        check(q.prompt.includes(gap) && q.prompt.replace(gap, q.sequence.join('')) === q.solution, label);
+      } else {
+        check(Array.isArray(q.wrong) && q.wrong.length === 3, label);
+        q.wrong.forEach(reason => stringField(reason,label,2500));
+        if (kind === 'form') check(q.prompt.split('（　）').length === 2, label);
+      }
+    });
+    unit.passages.forEach((p, i) => {
+      check(Array.isArray(p?.indices) && p.indices.length === 2 && p.indices[0] === 24 + i*2 && p.indices[1] === 25 + i*2, label);
+      stringField(p.prompt,label,6000);
+      stringField(p.translation,label,6000);
+      check((p.prompt.match(/〔[12]〕/g) || []).join('') === '〔1〕〔2〕',label);
+    });
+  });
+  return pack;
+}
+
+const cleanDailyProgress = snapshot => cleanCourseProgress(snapshot, 1, dgCounts);
+function dailyProgress(day) {
+  let state = dgHistory.get(day);
+  if (!state) { state = emptyCourseProgress(1); dgHistory.set(day, state); }
+  try { mergeCourseProgress(state, cleanDailyProgress(parseRecords(localStorage.getItem(dgProgressKey(day))))); }
+  catch { courseStorageAvailable = false; }
+  return state;
+}
+function persistDaily(day, state) {
+  dgHistory.set(day,state);
+  try { localStorage.setItem(dgProgressKey(day),JSON.stringify(state)); }
+  catch { courseStorageAvailable = false; }
+  byId('course-storage-warning').hidden = courseStorageAvailable && editionStorageAvailable;
+}
+function restoreDailyProgress(day, incoming) {
+  const state = dailyProgress(day);
+  mergeCourseProgress(state,incoming);
+  persistDaily(day,state);
+}
+function dailyLesson() {
+  const index = dgLevels.indexOf(dgLevel);
+  return {...dgPack.levels[index], date:dgPack.date, slot:index+1, number:Number(dgPack.date.replaceAll('-',''))*5+index};
+}
+function dailyAnswer(lesson) {
+  return dailyProgress(lesson.date).days[lesson.slot] ||
+    {choices:Array(30).fill(null),graded:false,best:-1,time:0};
+}
+function saveDailyAnswer(lesson, choices, graded) {
+  const state = dailyProgress(lesson.date);
+  const old = dailyAnswer(lesson);
+  state.days[lesson.slot] = {choices,graded,best:Math.max(old.best,graded ? choices.filter(x => x===0).length : -1),
+    time:Math.max(Date.now(),old.time+1)};
+  persistDaily(lesson.date,state);
+}
+function dailyIdentity(pack) {
+  return JSON.stringify(pack.levels.map(l => [l.passages.map(p => p.prompt),l.quiz.map(q =>
+    [q.kind,q.focus,q.prompt||'',q.options,q.sequence||[]])]));
+}
+async function checkDailyReplacement(pack) {
+  if (!hasCourseProgress(dailyProgress(pack.date))) return;
+  const old = await loadGrammarPack(pack.date) || (pack.date === dgFeed.latest.date ? dgFeed.latest : null);
+  check(!old || dailyIdentity(old) === dailyIdentity(pack),
+    pack.date + ' 데일리 문법에 풀이 기록이 있어 문제나 보기 순서가 다른 원고를 등록할 수 없습니다.');
+}
+
+function updateGrammarMode() {
+  byId('course-title').textContent = dailyMode ? '데일리 문법 150' : 'JLPT 단계별 문법';
+  byId('course-description').textContent = dailyMode
+    ? '날짜와 급수를 골라 문법 30개를 연습하세요. 채점하면 정답 근거와 보기별 해설을 확인할 수 있습니다.'
+    : '단원별 문법은 날짜와 관계없이 이어서 공부하는 고정 과정입니다. 급수를 고른 뒤, 31단원부터 추가된 문형을 학습할 수 있습니다.';
+  byId('course-total-label').textContent = dailyMode ? '응답' : '학습 완료';
+  byId('course-progress').setAttribute('aria-label',dailyMode ? '이 날짜의 데일리 문법 응답 수' : '완료한 문법 단원 수');
+  byId('course-plan').hidden = dailyMode;
+  byId('course-guide').hidden = dailyMode;
+  byId('course-panel').querySelector('.course-columns').classList.toggle('daily-mode',dailyMode);
+  byId('dg-date-wrap').hidden = !dailyMode;
+  byId('dg-mode-daily').setAttribute('aria-pressed',String(dailyMode));
+  byId('dg-mode-units').setAttribute('aria-pressed',String(!dailyMode));
+  if (!dailyMode) dailyStatus('');
+}
+function dailyStatus(msg) {
+  const box = byId('dg-status');
+  box.hidden = !msg;
+  box.textContent = msg;
+}
+function renderDailyCounts() {
+  const state = dailyProgress(dgDay);
+  let count = 0;
+  byId('course-levels').innerHTML = dgLevels.map((level,index) => {
+    const record = state.days[index+1];
+    const answered = record?.choices.filter(validPick).length || 0;
+    count += answered;
+    return '<button type="button" data-dg-level="'+level+'" aria-pressed="'+(level===dgLevel)+'"><strong>'+level+
+      '</strong><small>'+ (record?.graded ? '정답 '+record.choices.filter(x=>x===0).length : '응답 '+answered)+'/30</small></button>';
+  }).join('');
+  byId('course-total').textContent = count + ' / 150문항';
+  byId('course-progress').max = 150;
+  byId('course-progress').value = count;
+}
+function renderDailyNotes(lesson) {
+  const items = lesson.quiz.map((q,index) => {
+    let example, translation = q.translation;
+    if(q.kind === 'order') example=q.solution;
+    else if(q.kind === 'form') example=q.prompt.replace('（　）',q.options[0]);
+    else {
+      const passage=lesson.passages.find(p=>p.indices.includes(index));
+      example=passage.prompt.replace(/〔([12])〕/g,(_,n)=>lesson.quiz[passage.indices[Number(n)-1]].options[0]);
+      translation=passage.translation;
+    }
+    return '<li><strong>'+rich(q.focus)+'</strong> · '+esc(q.gloss)+'<p>'+jp(example)+'</p><p class="hint">'+
+      esc(translation)+'</p><p>'+rich(q.explanation)+'</p></li>';
+  }).join('');
+  return '<section class="course-block"><h4>오늘의 문형 정리</h4><ol class="dg-notes">'+items+'</ol></section>';
+}
+function renderDailyLesson() {
+  const l=dailyLesson(), e=dailyAnswer(l);
+  byId('course-lesson').innerHTML='<header class="course-lesson-head"><p>'+esc(displayDate(dgDay))+'</p>'+
+    '<h3 id="course-lesson-title" tabindex="-1">'+dgLevel+' 데일리 문법</h3><div class="course-view-switch" role="group" aria-label="데일리 문법 보기">'+
+    '<button type="button" data-dg-view="practice" aria-pressed="'+(dgView==='practice')+'">문제 풀기 30문항</button>'+
+    '<button type="button" data-dg-view="notes" aria-pressed="'+(dgView==='notes')+'">문형 정리 30개</button></div></header>'+
+    (dgView==='practice' ? renderCourseQuiz(l,e) : renderDailyNotes(l));
+  updateCourseQuiz(l,e);
+}
+function renderDailyFrame() {
+  const ordered=[...dgDates].sort().reverse();
+  byId('dg-date').innerHTML=ordered.map(d=>'<option value="'+d+'"'+(d===dgDay?' selected':'')+'>'+esc(displayDate(d))+'</option>').join('');
+  byId('course-storage-warning').hidden=courseStorageAvailable && editionStorageAvailable;
+  renderDailyLesson();
+}
+async function openDaily(requestedDay = null, refresh = false) {
+  const wasOpen = dailyMode;
+  showGrammarCourse(true,!wasOpen,true);
+  const ticket=++dgTicket;
+  dailyStatus('문법 회차를 확인하고 있습니다.');
+  let warning='';
+  try {
+    for(const day of await storedGrammarDates()) if(validDate(day)) dgDates.add(day);
+    if (dgFeed.online && refresh) {
+      try {
+        const response=await fetch('./assets/daily-grammar/dates.json',{cache:'no-cache'});
+        if(!response.ok) throw new Error();
+        const dates=await response.json();
+        if(!Array.isArray(dates)||!dates.every(validDate)) throw new Error();
+        for(const day of dates) { dgDates.add(day); dgWebDates.add(day); }
+      } catch { warning='새 회차 목록을 확인할 수 없어 저장된 날짜를 표시합니다.'; }
+    }
+    if(ticket!==dgTicket) return;
+    const day=requestedDay || [...dgDates].sort().at(-1);
+    check(validDate(day) && dgDates.has(day),'등록된 날짜를 선택하세요.');
+    const stored = await loadGrammarPack(day);
+    let pack = stored || (day === dgFeed.latest.date ? dgFeed.latest : dgFeed.archive?.[day]);
+    if (dgWebDates.has(day)) {
+      try {
+        const response = await fetch('./assets/daily-grammar/'+day+'.json',{cache:'no-cache'});
+        check(response.ok,day+' 문법 원고를 가져올 수 없습니다.');
+        const published = validateDailyPack(await response.json(),day);
+        await checkDailyReplacement(published);
+        pack = published;
+      } catch (error) {
+        if (!pack) throw error;
+        warning = '저장된 회차를 열었습니다. ' + (error.message || '새 원고를 확인할 수 없습니다.');
+      }
+    }
+    check(pack,'해당 날짜의 데일리 ZIP을 회차 추가에서 등록하세요.');
+    if (!stored || JSON.stringify(stored) !== JSON.stringify(pack)) await putEditions([], [pack]);
+    if(ticket!==dgTicket) return;
+    dgPack=pack; dgDay=day; dgView='practice';
+    renderDailyFrame(); dailyStatus(warning);
+  } catch(error) {
+    if(ticket!==dgTicket) return;
+    renderDailyFrame(); dailyStatus(error.message || '회차를 읽을 수 없습니다. 잠시 후 다시 선택하세요.');
+  }
+}
+function bindDailyGrammar() {
+  try { const saved=localStorage.getItem('jlpt-daily-grammar-level'); if(dgLevels.includes(saved)) dgLevel=saved; } catch {}
+  byId('dg-open').addEventListener('click',()=>openDaily(null,true));
+  byId('dg-mode-daily').addEventListener('click',()=>openDaily(null,true));
+  byId('dg-mode-units').addEventListener('click',()=>showGrammarCourse(true));
+  byId('records-dg').addEventListener('click',()=>{records.close();openDaily(null,true);});
+  byId('dg-date').addEventListener('change',event=>openDaily(event.target.value));
+  byId('course-panel').addEventListener('click',event=>{
+    const button=event.target.closest('button');
+    if(!dailyMode || !button) return;
+    if(dgLevels.includes(button.dataset.dgLevel)) {
+      dgLevel=button.dataset.dgLevel; dgView='practice';
+      try { localStorage.setItem('jlpt-daily-grammar-level',dgLevel); } catch {}
+    } else if(['notes','practice'].includes(button.dataset.dgView)) dgView=button.dataset.dgView;
+    else return;
+    renderDailyLesson();
+    byId('course-lesson-title').focus({preventScroll:true});
+  });
+}
 
 const BACKUP_INDEX = 'JLPT_Daily_Backup.json';
 
@@ -921,7 +2052,8 @@ function editionFromHtml(html, file, bundled) {
   }
   if (bundled) files.zip = file;
   const oldRecord = parseRecords(payloadFromHtml(html, 'embedded-records'));
-  return { date: editionStudy.date, study: editionStudy, files, sourceName: file.name, importedRecord: cleanRecords(oldRecord, editionStudy) };
+  const dailyPack = raw.dailyGrammar == null ? null : validateDailyPack(raw.dailyGrammar, editionStudy.date);
+  return { date: editionStudy.date, study: editionStudy, files, sourceName: file.name, importedRecord: cleanRecords(oldRecord, editionStudy), dailyPack };
 }
 async function entriesFromBackup(zip) {
   const header = parseJson(await zipEntryText(zip.file(BACKUP_INDEX), 1_000_000), '학습 백업 목록을 읽을 수 없습니다.');
@@ -935,47 +2067,60 @@ async function entriesFromBackup(zip) {
     check(date === study.date, '백업 회차의 날짜가 서로 다릅니다.');
     entries.push({ date, study, files: {}, sourceName: '', importedRecord: cleanRecords(saved.records, study) });
   }
-  return entries;
+  const grammarDays = header.dailyGrammarDates ?? [];
+  check(Array.isArray(grammarDays) && grammarDays.length <= 4000 && grammarDays.every(validDate) &&
+    new Set(grammarDays).size === grammarDays.length, '데일리 문법 백업 날짜가 올바르지 않습니다.');
+  const dailyItems = [];
+  for (const day of grammarDays) {
+    const item = parseJson(await zipEntryText(zip.file('daily-grammar/' + day + '.json'), 2 * 1024 * 1024), '데일리 문법 백업을 읽을 수 없습니다.');
+    dailyItems.push({pack:validateDailyPack(item.pack, day), progress:cleanDailyProgress(item.progress)});
+  }
+  return { entries, dailyItems, grammarCourse: header.grammarCourse, previousGrammarCourse: header.previousGrammarCourse };
 }
 async function readFile(file) {
   if (/\.html?$/i.test(file.name)) {
     check(file.size <= MAX_EDITION_BYTES, 'HTML 파일이 너무 큽니다.');
-    return [editionFromHtml(await file.text(), file, false)];
+    return { entries: [editionFromHtml(await file.text(), file, false)] };
   }
   check(/\.zip$/i.test(file.name), 'ZIP 또는 HTML 파일을 선택해 주세요.');
   check(file.size <= MAX_BACKUP_BYTES, 'ZIP 파일이 너무 큽니다.');
   const zip = await JSZip.loadAsync(await file.arrayBuffer());
   if (zip.file(BACKUP_INDEX)) return entriesFromBackup(zip);
   check(file.size <= MAX_EDITION_BYTES, '회차 ZIP이 너무 큽니다.');
-  return [editionFromHtml(await zipEntryText(packedHtml(zip)), file, true)];
+  return { entries: [editionFromHtml(await zipEntryText(packedHtml(zip)), file, true)] };
 }
-async function receiveEntries(entries) {
+async function receiveEntries(entries, dailyItems = []) {
   const updated = [];
   const imported = [];
   for (const entry of entries) {
-    const { importedRecord, ...edition } = entry;
+    const { importedRecord, dailyPack, ...edition } = entry;
+    if (dailyPack) dailyItems.push({pack:dailyPack});
     const previous = await getEdition(edition.date);
     const history = getDateRecords(edition.date);
     if (previous) {
       const answers = Object.keys(history.answers);
       const marks = Object.keys(history.marks);
-      check(!(answers.length || marks.length) || compatibleStudy(previous.study, edition.study),
+      check(!(answers.length || marks.length || Object.keys(history.retries).length || Object.keys(history.exams).length) || compatibleStudy(previous.study, edition.study),
         edition.date + ' 회차의 문제나 보기 순서가 기존 기록과 다릅니다. 다른 날짜로 만든 회차를 선택해 주세요.');
       const same = JSON.stringify(previous.study) === JSON.stringify(edition.study);
       if (same) {
         edition.files = { ...previous.files, ...edition.files };
-        edition.resources = previous.resources;
-        edition.sourceName ||= previous.sourceName;
         edition.publishedHash = previous.publishedHash;
+        edition.sourceName ||= previous.sourceName;
       }
     }
     updated.push(edition);
     imported.push({ date: edition.date, study: edition.study, record: importedRecord });
   }
-  await putEditions(updated);
+  for (const item of dailyItems) await checkDailyReplacement(item.pack);
+  await putEditions(updated, dailyItems.map(item => item.pack));
+  for (const item of dailyItems) {
+    dgDates.add(item.pack.date);
+    if (item.progress) restoreDailyProgress(item.pack.date, item.progress);
+  }
   for (const entry of imported) {
     const merged = cleanRecords(mergeRecords(getDateRecords(entry.date), entry.record), entry.study);
-    if (Object.keys(merged.answers).length || Object.keys(merged.marks).length) saveDateRecords(entry.date, merged);
+    if (Object.values(merged).some(field => Object.keys(field).length)) saveDateRecords(entry.date, merged);
   }
   for (const entry of updated) catalog.set(entry.date, dateSummary(entry));
   return updated.map(entry => entry.date);
@@ -995,17 +2140,23 @@ async function addFiles(files) {
     row.textContent = file.name + ' 확인 중…';
     list.append(row);
     try {
-      const entries = await readFile(file);
-      const perform = () => receiveEntries(entries);
-      const dates = navigator.locks ? await navigator.locks.request('jlpt-daily-import', perform) : await perform();
+      const { entries, dailyItems = [], grammarCourse, previousGrammarCourse } = await readFile(file);
+      const perform = async () => {
+        const dates = await receiveEntries(entries, dailyItems);
+        return { dates, restoredCourse: restoreCourseProgress(grammarCourse, previousGrammarCourse) };
+      };
+      const { dates, restoredCourse } = navigator.locks
+        ? await navigator.locks.request('jlpt-daily-import', perform) : await perform();
       recent = dates.sort().at(-1);
-      row.textContent = file.name + ' · ' + dates.length + '개 회차 등록';
+      row.textContent = file.name + ' · ' + dates.length + '개 회차 등록' + (restoredCourse ? ' · 문법 진도 복원' : '') +
+        (dailyItems.length ? ' · 데일리 문법 ' + dailyItems.length + '회차' : '');
     } catch (error) {
       row.className = 'error';
       row.textContent = file.name + ' · ' + (error.message || '파일을 읽지 못했습니다.');
     }
   }
   if (recent) await selectEdition(recent);
+  if (recent && dailyMode && !byId('course-panel').hidden) await openDaily(dgDates.has(recent) ? recent : dgDay);
   showStorageStatus();
   byId('edition-files').disabled = false;
   adding = false;
@@ -1018,7 +2169,14 @@ async function exportBackup() {
   try {
     const dates = Array.from(catalog.keys()).sort();
     const zip = new JSZip();
-    zip.file(BACKUP_INDEX, JSON.stringify({ format: 'jlpt-daily-study', version: GUARD_VERSION, dates }));
+    const grammarRecords = courseBackupData();
+    const grammarDays = [...new Set([dgFeed.latest.date, ...await storedGrammarDates()])].sort();
+    for (const day of grammarDays) {
+      const pack = await loadGrammarPack(day) || (day === dgFeed.latest.date ? dgFeed.latest : null);
+      check(pack, day + ' 데일리 문법 자료를 읽을 수 없습니다.');
+      zip.file('daily-grammar/' + day + '.json', JSON.stringify({pack, progress:dailyProgress(day)}));
+    }
+    zip.file(BACKUP_INDEX, JSON.stringify({ format: 'jlpt-daily-study', version: GUARD_VERSION, dates, dailyGrammarDates:grammarDays, ...grammarRecords }));
     for (const date of dates) {
       const edition = await getEdition(date);
       check(edition, date + ' 회차를 다시 열어 확인해 주세요.');
@@ -1026,12 +2184,13 @@ async function exportBackup() {
     }
     const blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE' });
     download('JLPT_Daily_Backup_' + todayISO() + '.zip', blob);
-    status.textContent = dates.length + '개 회차와 기록을 백업했습니다.';
+    status.textContent = dates.length + '개 회차와 데일리 문법 ' + grammarDays.length + '회차의 문제·기록을 백업했습니다.';
   } catch (error) {
     status.textContent = '백업 저장 실패 · ' + (error.message || '회차를 다시 확인해 주세요.');
   } finally { button.disabled = false; }
 }
 
+const CLASSROOM_VERSION = document.querySelector('meta[name="jlpt-classroom-version"]').content;
 const catalog = new Map(rows.map(row => [row.date, {date:row.date, version:row.version}]));
 const ymd = new Intl.DateTimeFormat('ko-KR', { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' });
 const md = new Intl.DateTimeFormat('ko-KR', { timeZone: 'UTC', month: 'long', day: 'numeric' });
@@ -1077,7 +2236,7 @@ function updateHeading() {
   byId('edition-date').textContent = displayDate(study.date);
   byId('edition-heading').textContent = displayDate(study.date, false) + ' 회차';
   const suffix = study.releaseSuffix === '문제해석풀이_R3' ? '문제 해석·풀이 보완본 R3' : study.releaseSuffix;
-  byId('edition-version').textContent = [study.version, suffix || offered.get(study.date)?.revision.toUpperCase(), '300문항'].filter(Boolean).join(' · ');
+  byId('edition-version').textContent = ['회차 원고 ' + study.version, suffix, '학습실 ' + CLASSROOM_VERSION, '300문항'].filter(Boolean).join(' · ');
   byId('files-date').textContent = displayDate(study.date) + ' · ' + study.version + (suffix ? ' · ' + suffix : '');
 }
 async function getEdition(date) {
@@ -1088,7 +2247,7 @@ async function getEdition(date) {
     {date, study:validateStudy(await DailyCatalog.read(row)), files:{}, publishedHash:row.sha256};
   if (stored) {
     const records = getDateRecords(date);
-    if ((Object.keys(records.answers).length || Object.keys(records.marks).length) &&
+    if (Object.values(records).some(entries => Object.keys(entries).length) &&
         !compatibleStudy(stored.study, edition.study)) {
       notice('기존 답안과 공개 수정본의 문제가 달라 저장된 회차를 열었습니다.');
       return stored;
@@ -1127,8 +2286,15 @@ async function selectEdition(date, reset = true) {
   updateProgress();
   showStorageStatus();
   render();
+  resumeMockIfRunning();
 }
 function renderRecords() {
+  byId('records-course').textContent = courseCompleted() + ' / ' + courseSize + '단원 완료 · 문법 학습 열기';
+  const earlier = readLegacyCourseProgress();
+  const legacyLine = byId('records-old-course');
+  legacyLine.hidden = !hasCourseProgress(earlier);
+  legacyLine.textContent = '이전 기초 문법 30일 과정 기록 · ' + completedCourseCount(earlier) + ' / ' +
+    legacyCourseCounts.length + '일 완료';
   const details = LEVELS.map(level => {
     const qs = allQuestions.filter(q => q.level === level);
     const correct = qs.filter(q => result(q) === 'correct').length;
@@ -1138,12 +2304,14 @@ function renderRecords() {
     return '<li><b>' + level + '</b> · 정답 ' + correct + ' · 오답 ' + incorrect +
       ' · 미채점 ' + pending + ' · 단어 ' + markedWords(level).length + ' · 문법 ' + checkedGrammar + '</li>';
   }).join('');
+  const rechecked = Object.keys(data.retries).length;
+  const flagged = allQuestions.filter(q => markOn(q.id)).length;
   const history = Array.from(catalog.keys()).sort().reverse().map(date => {
     const count = answeredCount(date === study.date ? data : getDateRecords(date));
     return '<li><button type="button" class="date-entry" data-open-date="' + date + '"><time datetime="' + date + '">' +
       esc(displayDate(date)) + '</time><small>' + count + ' / 300 응답</small></button></li>';
   }).join('');
-  byId('record-body').innerHTML = '<p class="hint">' + esc(displayDate(study.date)) + '</p><ul class="record-lines">' + details +
+  byId('record-body').innerHTML = '<p class="hint">' + esc(displayDate(study.date)) + ' · 헷갈림 ' + flagged + ' · 다시 푼 문항 ' + rechecked + '</p><ul class="record-lines">' + details +
     '</ul><div class="dialog-section"><h3>날짜별 진도</h3><ul class="record-lines date-history">' + history + '</ul></div>';
 }
 function openImport() {
@@ -1187,7 +2355,7 @@ async function copyRequest() {
   if (!validDate(date)) { status.textContent = '제작 날짜를 선택해 주세요.'; return; }
   const box = byId('request-text');
   box.value = date < EXAM_PROFILE.starts ? date + ' JLPT 데일리 학습자료를 해당 날짜의 기존 유형 배분과 R3 문제 풀이·선지별 해설 형식으로 제작해 주세요.' :
-    date + ' JLPT 데일리 실전형 학습자료를 제작해 주세요. R3의 문제 해석·풀이와 선지별 해설을 포함하고, 실전형 제작기 v1.2.2로 작성해 주세요.\n\n' +
+    date + ' JLPT 데일리 실전형 학습자료를 제작해 주세요. R3의 문제 해석·풀이와 선지별 해설을 포함하고, 실전형 제작기 v1.3.0로 작성해 주세요.\n\n' +
     DAILY_FORMAT.map((value, i) => (i + 1) + '. ' + value).join('\n') +
     '\n\n공식 안내 https://www.jlpt.jp/guideline/testsections.html\n공식 문제집 ' + EXAM_PROFILE.workbook;
   try {
@@ -1202,6 +2370,7 @@ async function copyRequest() {
   }
 }
 function bindPlatform() {
+  byId('classroom-version').textContent = 'JLPT 데일리 학습실 ' + CLASSROOM_VERSION;
   byId('levels').innerHTML = LEVELS.map(level => '<button type="button" data-level="' + level +
     '"><b>' + level + '</b><span class="level-mark" id="level-progress-' + level + '"></span></button>').join('');
   byId('date-search').addEventListener('input', renderDates);
@@ -1234,6 +2403,7 @@ function bindPlatform() {
     if (button.hasAttribute('data-add-edition')) openImport();
     if (button.dataset.openDate) {
       if (records.open) records.close();
+      showGrammarCourse(false, false);
       await selectEdition(button.dataset.openDate);
       scrollTop();
     }
@@ -1258,6 +2428,10 @@ function bindPlatform() {
 }
 async function initialize() {
   bindPlatform();
+  bindGrammarCourse();
+  bindDailyGrammar();
+  bindReviewTools();
+  bindMock();
   data = cleanRecords(getDateRecords(seed.date), study);
   updateHeading();
   renderDates();
@@ -1265,12 +2439,16 @@ async function initialize() {
   render();
   let dates = [];
   try { dates = await storedDates(); } catch { editionStorageAvailable = false; }
+  try { await hydrateHistory(); } catch { /* The existing per-date local copy is still read on demand. */ }
   for (const item of dates) catalog.set(item.date, item);
   let last;
   try { last = localStorage.getItem('jlpt-daily-recent-date'); } catch { recordStorageAvailable = false; }
+  const requested = new URLSearchParams(location.search).get('date');
+  if (catalog.has(requested)) last = requested;
   await selectEdition(catalog.has(last) ? last : Array.from(catalog.keys()).sort().at(-1), false);
+  if (location.hash === '#course-panel') showGrammarCourse(true);
+  if (location.hash === '#daily-grammar') await openDaily(study.date);
 }
 await initialize();
-
 }
 startStudyRoom().catch(DailyCatalog.failure);

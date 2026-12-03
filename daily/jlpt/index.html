@@ -5,20 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#152b2a">
-<meta name="description" content="N1·N2·N3 매일 연습문제와 해설, 어휘·문법 복습을 날짜별로 이어가는 학습실">
+<meta name="description" content="N5부터 N1까지 단계별 문법과 N1·N2·N3 일일 연습문제를 제공하는 JLPT 데일리 학습실">
+<meta name="jlpt-classroom-version" content="v1.8.0">
 <title>JLPT 데일리 학습실</title>
-
-
-
-<link rel="stylesheet" href="style.css">
-</head>
+<link rel="stylesheet" href="style.css?v=1.8.0"></head>
 <body>
-<a class="skip" href="#study-main">학습 영역으로 건너뛰기</a>
+<a class="skip" id="study-skip" href="#study-main">학습 영역으로 건너뛰기</a>
 <header class="site-top" id="top">
   <div class="frame site-nav">
     <div class="brand"><span class="brand-symbol" lang="ja" aria-hidden="true">習</span><span>JLPT 데일리</span></div>
     <nav aria-label="플랫폼 기능">
-      <a class="daily-home" href="../../">학습 홈</a><button type="button" id="format-open">제작 기준</button>
+      <a href="../../" class="daily-home">학습 홈</a><button type="button" id="format-open">제작 기준</button>
       <button type="button" id="record-open">내 기록</button>
     </nav>
   </div>
@@ -30,12 +27,16 @@
     <p>매일 한 회차씩 풀고, 문제 해석과 선지별 해설로 복습하세요.</p>
   </div>
   <div class="hero-actions">
-    <a class="daily-home" href="../../previews/daily-2026-12-02/#jlpt">v1.3.0 R2 미리보기</a><button type="button" class="secondary" id="files-open">학습 자료</button>
-    <button type="button" class="primary" data-add-edition><span aria-hidden="true">＋</span> 회차 추가</button>
-  </div>
+    <button type="button" class="primary" id="dg-open" data-daily-action aria-controls="course-panel">데일리 문법 150</button>
+    <button type="button" class="secondary" id="course-open" aria-controls="course-panel">JLPT 단계별 문법</button>
+    <button type="button" class="secondary" id="course-exit" aria-controls="daily-classroom" hidden>일일 학습으로 돌아가기</button>
+    <button type="button" class="secondary" id="exam-open" data-daily-action>필기 모의시험</button>
+    <button type="button" class="secondary" id="files-open" data-daily-action>학습 자료</button>
+    <button type="button" class="primary" data-daily-action data-add-edition><span aria-hidden="true">＋</span> 회차 추가</button>
+  <a href="../../previews/daily-2026-12-03/" class="daily-home">업데이트 미리보기</a></div>
 </div>
 
-<div class="frame shell">
+<div class="frame shell" id="daily-classroom">
   <aside class="rail" aria-label="회차 선택">
     <section class="sidebar">
       <div class="sidebar-head"><h2>학습 회차</h2><span id="date-count"></span></div>
@@ -51,8 +52,8 @@
     <div id="save-warning" class="notice" role="status" hidden></div>
     <section class="session-head" aria-label="선택한 회차와 진도">
       <div class="session-title">
-        <div><p class="session-day"><time id="edition-date" >회차 불러오는 중</time></p>
-          <h2 id="edition-heading">JLPT 데일리</h2><p id="edition-version" class="session-version"></p></div>
+        <div><p class="session-day"><time id="edition-date" datetime="2026-12-01">2026년 12월 1일</time></p>
+          <h2 id="edition-heading">12월 1일 회차</h2><p id="edition-version" class="session-version"></p></div>
         <div class="session-total"><span>회차 진도</span><strong id="edition-progress">0 / 300</strong><progress id="progress-bar" value="0" max="300" aria-label="회차의 응답 진도"></progress></div>
       </div>
       <div class="controls levels" role="group" aria-label="급수 선택" id="levels"></div>
@@ -73,6 +74,53 @@
   </main>
 </div>
 
+<main class="frame course-shell" id="course-panel" aria-labelledby="course-title" hidden>
+  <header class="course-header">
+    <div>
+      <h2 id="course-title" tabindex="-1">JLPT 단계별 문법</h2>
+      <p id="course-description">단원별 문법은 날짜와 관계없이 이어서 공부하는 고정 과정입니다. 급수를 고른 뒤, 31단원부터 추가된 문형을 학습할 수 있습니다.</p>
+    </div>
+    <div class="course-metrics">
+      <p><strong id="course-total"></strong> <span id="course-total-label">학습 완료</span></p>
+      <progress id="course-progress" max="188" value="0" aria-label="완료한 문법 단원 수"></progress>
+    </div>
+  </header>
+  <div class="course-mode-row">
+    <div class="course-view-switch" role="group" aria-label="문법 학습 선택">
+      <button type="button" id="dg-mode-units" aria-pressed="true">단원별 학습 · 188단원</button>
+      <button type="button" id="dg-mode-daily" aria-pressed="false">데일리 문법 150</button>
+    </div>
+    <label id="dg-date-wrap" hidden>문법 회차 <select id="dg-date"></select></label>
+  </div>
+  <p id="dg-status" class="hint" role="status" hidden></p>
+  <p class="notice" id="course-storage-warning" role="status" hidden>문법 진도를 자동 저장할 수 없습니다. 창을 닫기 전에 ‘내 기록’에서 학습 백업을 저장하세요.</p>
+  <nav id="course-levels" class="course-levels" aria-label="문법 급수 선택"></nav>
+  <div id="course-guide">
+    <div class="course-extension-row">
+      <button type="button" id="course-extension" class="secondary" data-course-extension></button>
+      <span class="hint" id="course-level-scope"></span>
+    </div>
+    <details class="course-sources">
+      <summary>급수별 편성 기준과 문형 수</summary>
+      <p>JLPT 주최기관은 급수별 읽기·듣기 수준과 문항 유형을 안내합니다. 급수별 공식 문법 목록과 필수 개수는 공개하지 않습니다. 아래 참고 목록은 My Senpai가 나눈 학습 항목 수입니다. 이 과정은 급수별 목표와 여러 공개 목록을 참고해 구성했습니다.</p>
+      <table><thead><tr><th scope="col">급수</th><th scope="col">학습실 단원</th><th scope="col">학습실 해설 항목</th><th scope="col">참고 목록 항목</th></tr></thead><tbody><tr><th scope="row">N5</th><td>33</td><td>132</td><td>63</td></tr><tr><th scope="row">N4</th><td>35</td><td>140</td><td>87</td></tr><tr><th scope="row">N3</th><td>38</td><td>152</td><td>117</td></tr><tr><th scope="row">N2</th><td>40</td><td>161</td><td>124</td></tr><tr><th scope="row">N1</th><td>42</td><td>170</td><td>166</td></tr></tbody></table>
+      <p>학습실에서는 해설 카드 한 장을 한 항목으로 셉니다. 활용·조사·복습도 포함되고, 관련 문형 여러 개를 한 장에 묶기도 합니다. 참고 목록과 집계 단위가 달라 두 수치로 출제 범위나 완성도를 계산할 수 없습니다.</p>
+      <p><a href="https://www.jlpt.jp/e/reference/pdf/guidebook_s_e.pdf" target="_blank" rel="noopener">JLPT 공식 가이드 3·9쪽</a> · <a href="https://my-senpai.com/grammar/jlpt/" target="_blank" rel="noopener">My Senpai 급수별 목록</a> · <a href="https://jlptsensei.com/complete-jlpt-grammar-list/" target="_blank" rel="noopener">JLPT Sensei 문형 목록</a></p>
+    </details></div>
+  <div class="course-columns">
+    <details class="course-plan" id="course-plan" open>
+      <summary id="course-plan-title">단원 목차</summary>
+      <label class="course-find"><span>단원 찾기</span><input type="search" id="course-find" placeholder="번호, 단원명, 일본어 문형" autocomplete="off" aria-controls="course-units"></label>
+      <p id="course-no-match" class="hint" role="status" hidden>이 급수에 일치하는 단원이 없습니다.</p>
+      <nav id="course-units" class="course-day-list" aria-label="급수별 단원 목차"></nav>
+    </details>
+    <article class="course-lesson" id="course-lesson" aria-labelledby="course-lesson-title"></article>
+  </div>
+</main>
+
+<dialog id="passage-dialog" aria-labelledby="passage-title"><div class="dialog-head"><h2 id="passage-title">지문 다시 보기</h2><form method="dialog"><button>문제로 돌아가기</button></form></div><div id="passage-body" lang="ja" class="passage"></div></dialog>
+<dialog id="retry-dialog" aria-labelledby="retry-title"><div class="dialog-head"><h2 id="retry-title">답 가리고 다시 풀기</h2><form method="dialog"><button>닫기</button></form></div><div id="retry-body"></div></dialog>
+<dialog id="exam-dialog" aria-labelledby="exam-title"><div class="dialog-head"><h2 id="exam-title">필기 모의시험</h2><button type="button" id="exam-close">닫기</button></div><div id="exam-body"></div></dialog>
 <dialog id="import-dialog" aria-labelledby="import-title">
   <div class="dialog-head"><h2 id="import-title">회차 추가</h2><form method="dialog"><button type="submit">닫기</button></form></div>
   <p>JLPT 일일 제작 ZIP이나 학습 HTML을 넣으면 날짜별로 등록됩니다. 이전에 푼 회차는 <strong>기록 포함 HTML</strong>로 넣으세요.</p>
@@ -87,6 +135,12 @@
   <div class="dialog-head"><h2 id="record-title">내 기록</h2><form method="dialog"><button type="submit">닫기</button></form></div>
   <div id="record-body"></div>
   <div class="dialog-section">
+    <h3>JLPT 단계별 문법</h3>
+    <button type="button" id="records-course"></button>
+    <button type="button" id="records-dg">날짜별 데일리 문법 진도</button>
+    <p class="hint" id="records-old-course" hidden></p>
+  </div>
+  <div class="dialog-section">
     <h3>현재 회차 결과</h3>
     <div class="record-actions">
       <button type="button" data-export-csv="core">문법·독해 CSV</button>
@@ -95,7 +149,7 @@
   </div>
   <div class="dialog-section">
     <h3>회차와 기록 옮기기</h3>
-    <p class="hint">회차 문제와 학습 기록을 백업 ZIP으로 저장합니다. 다른 브라우저에서 받으려면 백업 ZIP을 불러오세요.</p>
+    <p class="hint">회차·학습 기록과 단계별 문법 진도를 백업 ZIP 하나에 저장합니다. 다른 브라우저나 학습실에서 백업 ZIP을 불러오세요.</p>
     <div class="record-actions">
       <button class="primary" type="button" id="backup-save">학습 백업 저장</button>
       <button type="button" id="backup-open">백업 불러오기</button>
@@ -113,9 +167,8 @@
 
 <dialog id="format-dialog" aria-labelledby="format-title">
   <div class="dialog-head"><h2 id="format-title">일일 제작 기준</h2><form method="dialog"><button type="submit">닫기</button></form></div>
-  <p>12월 2일자부터 적용하는 기준입니다. 문항 수는 일일 학습 분량이고, 유형과 독해 분량은 JLPT 공식 안내를 따릅니다.</p>
+  <p>12월 3일부터 하루 300문항 안에 급수별 필기 모의시험을 구성합니다. 시간은 공식 시험 안내, 유형별 문항 수는 공식 문제집 제2집을 기준으로 합니다.</p>
   <ol id="format-rules" class="format-rules"></ol>
-  
   <div class="format-action">
     <label for="request-date">제작할 날짜</label><input id="request-date" type="date" required>
     <button type="button" class="primary" id="request-copy">제작 요청문 복사</button>
@@ -126,35 +179,9 @@
 <p id="flash" class="sr-only" role="status" aria-live="polite"></p>
 <div id="print-area" hidden></div>
 <button type="button" class="back-top" id="back-top" aria-label="맨 위로 이동" hidden>맨 위</button>
-<footer class="frame page-footer"><span>JLPT 데일리 학습실 v1.2.2</span><span>자체 제작 연습문제 · 브라우저에 학습 기록 저장</span></footer>
-<script type="application/json" id="exam-profile">{
-  "id": "jlpt-daily-exam-style-1",
-  "starts": "2026-12-02",
-  "lengthTolerancePercent": 15,
-  "n2Vocabulary": {
-    "한자 읽기": 8,
-    "표기(한자 쓰기)": 8,
-    "단어 형성": 8,
-    "문맥 규정": 10,
-    "유의 표현": 8,
-    "용법": 8
-  },
-  "reading": {
-    "N1": {"내용 이해 · 짧은 글": 200, "내용 이해 · 중간 글": 500, "내용 이해 · 긴 글": 1000, "통합 이해": 600, "주장 이해 · 긴 글": 1000, "정보 검색": 700},
-    "N2": {"내용 이해 · 짧은 글": 200, "내용 이해 · 중간 글": 500, "통합 이해": 600, "주장 이해 · 긴 글": 900, "정보 검색": 700},
-    "N3": {"내용 이해 · 짧은 글": [150, 200], "내용 이해 · 중간 글": 350, "내용 이해 · 긴 글": 550, "정보 검색": 600}
-  },
-  "workbook": "https://www.jlpt.jp/samples/sampleindex.html"
-}
-</script>
-
-
-
-
-
-
-<script src="../vendor/jszip.min.js"></script>
-<script src="../catalog.js"></script>
-<script src="study.js"></script>
-</body>
+<footer class="frame page-footer"><span id="classroom-version">JLPT 데일리 학습실</span><span>자체 제작 연습문제 · 브라우저에 학습 기록 저장</span></footer>
+<script type="application/json" id="exam-profile">{"id":"jlpt-daily-exam-style-1","starts":"2026-12-02","lengthTolerancePercent":15,"n2Vocabulary":{"한자 읽기":8,"표기(한자 쓰기)":8,"단어 형성":8,"문맥 규정":10,"유의 표현":8,"용법":8},"reading":{"N1":{"내용 이해 · 짧은 글":200,"내용 이해 · 중간 글":500,"내용 이해 · 긴 글":1000,"통합 이해":600,"주장 이해 · 긴 글":1000,"정보 검색":700},"N2":{"내용 이해 · 짧은 글":200,"내용 이해 · 중간 글":500,"통합 이해":600,"주장 이해 · 긴 글":900,"정보 검색":700},"N3":{"내용 이해 · 짧은 글":[150,200],"내용 이해 · 중간 글":350,"내용 이해 · 긴 글":550,"정보 검색":600}},"workbook":"https://www.jlpt.jp/samples/sampleindex.html","mock":{"id":"jlpt-written-wb2-2018-v1","from":"2026-12-03","source":"https://www.jlpt.jp/samples/sampleindex.html","dailyN3Vocabulary":{"한자 읽기":10,"표기(한자 쓰기)":9,"문맥 규정":11,"유의 표현":10,"용법":10},"minutes":{"N1":[110],"N2":[105],"N3":[30,70]},"items":{"N1":{"한자 읽기":6,"문맥 규정":7,"유의 표현":6,"용법":6,"문형 선택":10,"문장 배열":5,"글의 문법":5,"내용 이해 · 짧은 글":4,"내용 이해 · 중간 글":9,"내용 이해 · 긴 글":4,"통합 이해":2,"주장 이해 · 긴 글":4,"정보 검색":2},"N2":{"한자 읽기":5,"표기(한자 쓰기)":5,"단어 형성":5,"문맥 규정":7,"유의 표현":5,"용법":5,"문형 선택":12,"문장 배열":5,"글의 문법":5,"내용 이해 · 짧은 글":5,"내용 이해 · 중간 글":9,"통합 이해":2,"주장 이해 · 긴 글":3,"정보 검색":2},"N3":{"한자 읽기":8,"표기(한자 쓰기)":6,"문맥 규정":11,"유의 표현":5,"용법":5,"문형 선택":13,"문장 배열":5,"글의 문법":5,"내용 이해 · 짧은 글":4,"내용 이해 · 중간 글":6,"내용 이해 · 긴 글":4,"정보 검색":2}}}}
+</script><script type="application/json" id="mock-supplement">[{"id":"N1-extra-01","level":"N1","category":"내용 이해 · 짧은 글","title":"館に届く声","body":["美術館の展示を決める際、来館者の要望を集計するのは有効だ。ただ、票の少ない企画を外し続けると、まだその館を訪れたことのない人の関心は、いつまでも票にならない。要望の多い企画を減らせと言いたいのではない。むしろその人気を支えに、集計表には現れない関心を確かめる展示にも、試す余地を残しておきたい。判断の材料として頼った数字が、次の判断に必要な声を集める機会まで狭めては困るからだ。"],"translation":["미술관이 전시를 정할 때 관람객의 요청을 집계하는 것은 유용하다. 다만 표가 적은 기획을 계속 제외하면 아직 미술관을 찾지 않은 사람의 관심은 끝내 표로 잡히지 않는다. 인기 기획을 줄이자는 뜻은 아니다. 그 인기를 발판으로 집계표에 나타나지 않은 관심을 확인할 전시도 시도할 여지를 두고 싶다. 판단 자료로 삼은 숫자가 다음 판단에 필요한 목소리를 모을 기회까지 좁혀서는 곤란하기 때문이다."],"stem":"筆者は、展示を決める際に何が必要だと考えているか。","options":["票の少ない企画の展示期間を延ばし、希望の総数をそろえること。","人気のある企画を生かし、未把握の関心を探る企画も試すこと。","来館経験のない人の希望だけを調べ、企画の順序を決めること。","票の多い企画を減らし、新しい展示のための期間を増やすこと。"],"correct":1,"evidence":"集計表には現れない関心を確かめる展示にも、試す余地を残しておきたい","why":"인기 기획은 발판으로 삼되, 기존 관람객의 표에 잡히지 않는 관심도 시험해 보자는 주장이다.","questionKo":"필자는 전시를 정할 때 무엇이 필요하다고 보는가?","reasons":["기간을 연장해 득표수를 맞추자는 방안은 제시하지 않았다.","","기존 관람객의 요구도 유효하다고 했으므로 조사 대상을 미방문자로 한정할 수 없다.","인기 기획을 줄이자는 뜻은 아니라고 명시했다."]},{"id":"N2-extra-01","level":"N2","category":"내용 이해 · 짧은 글","title":"下見の連絡","body":["新しい会議室を予約した団体には、初回に限り下見をお願いしています。以前この建物を利用したことがあっても、この部屋を使うのが初めてなら対象です。ただし、前の週に行う合同説明会で実際に室内を見た方が、当日も担当として来る場合は省略できます。説明会に出た方と当日の担当が異なる場合には、改めて当日の担当の方が下見にお越しください。希望の時間は受付までお知らせください。"],"translation":["새 회의실을 예약한 단체는 처음 이용할 때 사전 답사를 해야 한다. 건물을 이용한 적이 있어도 이 방이 처음이면 대상이다. 다만 전주 합동 설명회에서 실제로 방을 본 사람이 당일 담당자로 올 경우에는 생략할 수 있다. 설명회 참석자와 당일 담당자가 다르면 당일 담당자가 다시 답사해야 한다. 원하는 시간은 접수처에 알린다."],"stem":"初めてこの会議室を使う団体で、下見を省略できるのはどの場合か。","options":["当日の担当者が、前に同じ建物の別の会議室を利用している場合。","当日の担当者が、受付に下見を希望する時間を知らせている場合。","当日の担当者が、合同説明会でこの部屋を実際に見ている場合。","当日の担当者が、説明会に出た同僚から室内の様子を聞いた場合。"],"correct":2,"evidence":"実際に室内を見た方が、当日も担当として来る場合","why":"면제 조건은 당일 담당자 본인이 설명회에서 그 방을 직접 보았다는 것이다.","questionKo":"이 방을 처음 쓰는 단체가 사전 답사를 생략할 수 있는 경우는?","reasons":["같은 건물을 이용한 경험만으로는 이 방의 첫 이용 조건이 해제되지 않는다.","시간 통보는 답사를 예약하는 절차다.","","동료에게 설명을 들은 경우는 당일 담당자가 직접 보았다는 조건을 충족하지 않는다."]},{"id":"N2-extra-02","level":"N2","category":"내용 이해 · 짧은 글","title":"記録に残す時間","body":["配達の遅れを調べるため、運転手は出発と到着の時刻だけを記入してきた。しかし、到着していても荷物を渡す相手が不在なら、すぐ次の配達には出られない。そこで来月からは、荷物を渡し終えた時刻も記入する。到着時刻を記入する欄は今まで通り残す。二つの時刻の差が長い場所が分かれば、道順を変える前に、受け取り側と時間を相談したほうがよいか判断できるからだ。"],"translation":["배송 지연을 조사하려고 지금까지는 출발과 도착 시각만 적었다. 그러나 도착해도 받을 사람이 없으면 바로 다음 배송을 떠날 수 없다. 다음 달부터는 인도를 마친 시각도 적고 기존 도착 시각란을 유지한다. 두 시각의 차가 긴 곳을 파악하면 경로 변경에 앞서 수령자와 시간을 조정할지 판단할 수 있기 때문이다."],"stem":"荷物を渡し終えた時刻を新たに記入する目的は何か。","options":["到着後に時間がかかる場所を見つけ、受け取り時間の調整を検討するため。","出発から到着までの時間を比べ、最も早く回れる道順を決めるため。","受け取る側が指定した時間を集め、出発時刻を一律に決めるため。","到着後に時間がかかる場所を見つけ、最初から配達順を入れ替えるため。"],"correct":0,"evidence":"道順を変える前に、受け取り側と時間を相談したほうがよいか判断できる","why":"도착과 인도 완료 사이의 대기 시간을 분리하면 경로를 바꾸기 전에 수령자와 시간을 조율할지 판단할 수 있다.","questionKo":"인도를 마친 시각까지 적으려는 목적은?","reasons":["","이동 시간은 기존 출발·도착 기록만으로도 알 수 있다.","모든 배송의 출발 시각을 하나로 맞추는 방안은 나오지 않는다.","대기가 긴 곳을 찾는 점은 맞지만 첫 조치를 경로 변경으로 바꿨다."]},{"id":"N3-extra-01","level":"N3","category":"문맥 규정","stem":"強《つよ》い風が続《つづ》いているので、安全《あんぜん》が確認《かくにん》できるまで、船の運航《うんこう》を（　）ことになった。","options":["引き継《つ》ぐ","繰《く》り上げる","入《い》れ替《か》える","見合わせる"],"correct":3,"why":"강풍 때문에 안전을 확인할 때까지 운항을 잠시 보류한다는 문맥이므로 見合わせる가 맞다.","questionKo":"강풍이 계속되어 안전을 확인할 때까지 배 운항을 잠정 보류하기로 했다.","reasons":["담당 업무를 이어받는다는 뜻이다.","예정 시각을 앞당기는 말이다.","둘을 서로 교체한다는 뜻이다.",""]}]
+</script><script type="application/json" id="course-outline">{"version":4,"units":[{"level":"N5","start":1,"end":33,"pointCount":132,"extensionStart":31},{"level":"N4","start":34,"end":68,"pointCount":140,"extensionStart":64},{"level":"N3","start":69,"end":106,"pointCount":152,"extensionStart":99},{"level":"N2","start":107,"end":146,"pointCount":161,"extensionStart":137},{"level":"N1","start":147,"end":188,"pointCount":170,"extensionStart":177}],"sections":[{"kind":"form","label":"문형 선택","count":12},{"kind":"order","label":"문장 배열","count":4},{"kind":"text","label":"글의 문법","count":4}]}
+</script><script src="../vendor/jszip.min.js"></script><script src="../catalog.js"></script><script src="study.js?v=1.8.0"></script></body>
 </html>
