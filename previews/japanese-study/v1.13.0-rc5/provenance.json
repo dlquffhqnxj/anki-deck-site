@@ -1,0 +1,14 @@
+{
+  "version": "v1.13.0-RC5",
+  "scope": "단어 읽기 앞·뒷면을 재현한 공개 예시 1장. 예문은 공개 표본용으로 작성했습니다.",
+  "audio": {
+    "text": "勉強",
+    "reading": "べんきょう",
+    "sha256": "2eb97396c74e89294c59e6070c5b0f4d994ae719714f5e88f5785fcc316675b4",
+    "engine": "Open JTalk 1.11-5",
+    "voice": "MMDAgent HTS Voice Mei",
+    "attribution": "Copyright 2009–2013 Nagoya Institute of Technology, Department of Computer Science",
+    "license": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "fullPreview": "https://github.com/dlquffhqnxj/anki-deck-project/releases/download/Japanese_Study_v1.13.0-RC5/Japanese_Study_PREVIEW_v1.13.0-RC5.html"
+}

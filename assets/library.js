@@ -24,7 +24,7 @@
     {
       subject: 'japanese', name: '일본어', practice: 'study.html',
       method: '단어와 문법을 문장 속에서 떠올려 보세요. 한자는 뜻·읽기를 익히고, 닮은 글자는 구별되는 획과 예문을 확인하세요.',
-      products: ['jlpt-vocabulary-grammar-lab', ...kanjiProducts],
+      products: ['japanese-study', 'jlpt-vocabulary-grammar-lab', ...kanjiProducts],
     },
     {
       subject: 'english', name: '영어·TOEIC', practice: 'study.html?subject=toeic',
@@ -154,12 +154,12 @@
               <a class="button" href="daily/electrical/">전기기사 데일리</a>
               <a class="button" href="daily/jlpt/">JLPT 데일리</a>
             </div>
-            <a class="daily-edition-preview" href="previews/daily-2026-12-03/">
+            <a class="daily-edition-preview" href="previews/daily-2026-12-04/">
               <span class="daily-edition-shots" aria-hidden="true">
-                <img src="previews/daily-2026-12-03/screens/classroom.jpg" alt="" width="59" height="38">
-                <img src="previews/daily-2026-12-03/screens/grammar.jpg" alt="" width="34" height="38">
+                <img src="previews/daily-2026-12-04/screens/classroom.jpg" alt="" width="59" height="38">
+                <img src="previews/daily-2026-12-04/screens/grammar.jpg" alt="" width="34" height="38">
               </span>
-              <span><strong>12월 3일 JLPT 데일리 v1.8.0</strong><small>오늘의 300문항 · 데일리 문법 · 단계별 문법</small></span>
+              <span><strong>12월 4일 JLPT 데일리 v1.8.0</strong><small>오늘의 300문항 · 데일리 문법 · 단계별 문법</small></span>
             </a>
             <a class="daily-edition-preview" href="previews/daily-2026-12-02/">
               <span class="daily-edition-shots" aria-hidden="true">

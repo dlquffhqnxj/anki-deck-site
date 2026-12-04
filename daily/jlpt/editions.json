@@ -28,5 +28,15 @@
     "sha256": "aad396b7824581ff722a3761072accfdb9472758b19a7045ea8afcc86324a14d",
     "questions": 300,
     "release": "daily-jlpt-20261203-v1.8.0-r1"
+  },
+  {
+    "id": "2026-12-04",
+    "date": "2026-12-04",
+    "version": "v1.3.0",
+    "revision": "r1",
+    "file": "editions/2026-12-04-r1.json",
+    "sha256": "59a70a4c9d806c65d28aa8771d556b3f1ce607517199c3b75c9564006a20a78f",
+    "questions": 300,
+    "release": "daily-jlpt-20261204-v1.8.0-r1"
   }
 ]
