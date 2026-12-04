@@ -790,7 +790,7 @@ window.ANKI_LIBRARY = {
           "name": "JLPT_Vocabulary_Grammar_LAB_v2.0.0_RC2_PREVIEW.zip",
           "size": 9315,
           "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/download/JLPT_Vocabulary_Grammar_V2.0.0_RC2/JLPT_Vocabulary_Grammar_LAB_v2.0.0_RC2_PREVIEW.zip",
-          "sha256": "5abb88c49c8071a14e9b8b8fcb2e949c57e496416119b54d208afb78cb816fbe",
+          "sha256": "92cc644f1d176230b9eff383f88c40a35a89f10cdadbce5bdfdfaee8e9e3e594",
           "kind": "미리보기",
           "blocked": false
         }
@@ -910,7 +910,7 @@ window.ANKI_LIBRARY = {
           "name": "Business_Japanese_LAB_BUNDLE_v1.1.0_RC2_PREVIEW.zip",
           "size": 13421,
           "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/download/Business_Japanese_LAB_BUNDLE/Business_Japanese_LAB_BUNDLE_v1.1.0_RC2_PREVIEW.zip",
-          "sha256": "64830f991ccb30e64cc247041cf9a7cd895f638e9ca7d0b11d58138c1042f0e2",
+          "sha256": "a1763f43113dba6f1f60779c5a9f602da9520e81d740103e32772f989c3977c0",
           "kind": "미리보기",
           "blocked": false
         }
@@ -1017,7 +1017,7 @@ window.ANKI_LIBRARY = {
           "name": "JLPT_Confusion_Context_LAB_v1.1.0_RC3_PREVIEW.zip",
           "size": 22298,
           "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/download/JLPT_Confusion_Context_LAB/JLPT_Confusion_Context_LAB_v1.1.0_RC3_PREVIEW.zip",
-          "sha256": "0c43352ea423352516f97f8f4602725ce3e7143213eacf4502c1a793a2ea6213",
+          "sha256": "c4647298890f9409470b5270d3149a5b6146121acb78c0a6b6cdac4aa198e24d",
           "kind": "미리보기",
           "blocked": false
         }
@@ -1561,7 +1561,7 @@ window.ANKI_LIBRARY = {
           "name": "Electrical_Engineer_Summary_LAB_v1.0.0_PREVIEW.zip",
           "size": 358716,
           "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/download/Electrical_Engineer/Electrical_Engineer_Summary_LAB_v1.0.0_PREVIEW.zip",
-          "sha256": "aeb5b3125228edd4df6b1a12f090992618056605fcffccab4aaf0a6cdeb0f93b",
+          "sha256": "c3aed88f1e4bafe81e4d8acc0e9d37d339ccedd8e168e87c12e915a5628b5706",
           "kind": "미리보기",
           "blocked": false
         },
@@ -1693,7 +1693,7 @@ window.ANKI_LIBRARY = {
           "name": "Electrical_Engineer_CBT_v1.0.0_PREVIEW.zip",
           "size": 11431,
           "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/download/Electrical_Engineer_CBT_FULL_2016-2026/Electrical_Engineer_CBT_v1.0.0_PREVIEW.zip",
-          "sha256": "214ad173e69442d607d5b2c908a534db3d0401dbd9d93a738d0924d3e90837d7",
+          "sha256": "f36fb96de8cf9a2bd123968cd9bbb39b60550ec9fb8867c7c0e7de49774d0ecf",
           "kind": "미리보기",
           "blocked": false
         }
@@ -3305,7 +3305,7 @@ window.ANKI_LIBRARY = {
           "name": "Kanji_Revolution_TEXT_COMPLETE_v1.0.4_PREVIEW_BUNDLE.zip",
           "size": 961898,
           "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/download/JLPT_Anki/Kanji_Revolution_TEXT_COMPLETE_v1.0.4_PREVIEW_BUNDLE.zip",
-          "sha256": "e7c6c5db68fe46bdce0ef9b6db5ff82875b24c7cbdecffc9175939a46de3f0fd",
+          "sha256": "b35f619fafe3f764e50ce2eef52db0e97ff7ec88eaed29184f9e651b6d3db1cb",
           "kind": "미리보기",
           "blocked": false
         }
