@@ -1433,7 +1433,7 @@ window.ANKI_LIBRARY = {
           "name": "TOEIC_RC_Vol3_AI_Interactive_v2.0.0_PREVIEW.zip",
           "size": 11454,
           "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/download/TOEIC_RC_Vol3_AI_Interactive/TOEIC_RC_Vol3_AI_Interactive_v2.0.0_PREVIEW.zip",
-          "sha256": "98db6b84b75073c2192cfffdc1443a75513abf144e324db8afea186449678bf9",
+          "sha256": "34f8f7c5ef1ac4bb39f415b4b2cd9cf762a770c202368db725f62a795e9185fe",
           "kind": "미리보기",
           "blocked": false
         },
@@ -3125,7 +3125,7 @@ window.ANKI_LIBRARY = {
           "name": "TOEIC_Vocabulary_Idiom_Adverb_LAB_v1.1.0_PREVIEW.zip",
           "size": 9804,
           "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/download/TOEIC_Vocabulary/TOEIC_Vocabulary_Idiom_Adverb_LAB_v1.1.0_PREVIEW.zip",
-          "sha256": "6918138eb3d5e509431747805b6a8ff56683112c38ecc259ca003ee9b476a05c",
+          "sha256": "22919f5318aa6292dfd7146d6e897ff885a950cf9ab2fb8ed49032f1edb070fb",
           "kind": "미리보기",
           "blocked": false
         }
