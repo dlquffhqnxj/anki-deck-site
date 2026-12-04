@@ -1,10 +1,118 @@
 {
   "schema_version": 1,
   "site_version": "1.3.1",
-  "updated_at": "2026-11-23",
+  "updated_at": "2026-12-04",
   "source_repository": "dlquffhqnxj/anki-deck-project",
   "source_commit": "493ef9cca49bb110ce5b11587407de39a1db364e",
   "decks": [
+    {
+      "id": "japanese-study-v1.13.0-rc5",
+      "product_id": "japanese-study",
+      "title": "일본어 종합공부",
+      "subject": "japanese",
+      "subject_label": "일본어",
+      "version": "v1.13.0-RC5",
+      "current": true,
+      "prerelease": true,
+      "published_at": "2026-12-04",
+      "blocked": false,
+      "counts": {
+        "notes": 13447,
+        "cards": 17719,
+        "media": 6634
+      },
+      "tracks": {
+        "kanji": [
+          "N5",
+          "N4",
+          "N3",
+          "N2",
+          "N1"
+        ],
+        "language": [
+          "N5",
+          "N4",
+          "N3",
+          "N2",
+          "N1"
+        ],
+        "practice": [
+          "N5",
+          "N4",
+          "N3",
+          "N2",
+          "N1"
+        ]
+      },
+      "purpose": "N5~N1 한자·단어·문법·실전문제 통합 덱입니다. 단어 읽기 5,425장에 발음이 연결되어 있습니다.",
+      "structure": [
+        "한자 읽기·쓰기 4,272장",
+        "단어 읽기 5,425장 · 교재 원음 1,406장, 합성 발음 4,019장",
+        "실전문제 6,550장 · 단원 문법과 데일리 문법, 10문제 연습"
+      ],
+      "study": "단어를 소리 내어 읽고 답면에서 독음과 발음을 확인하세요. 급수별 단원 문법을 복습한 뒤 실전문제를 풀 수 있습니다.",
+      "update": "동기화와 컬렉션 백업 후 같은 프로필에서 가져옵니다. 학습 진행 상태·덱 프리셋 가져오기와 노트 유형 병합을 끕니다. 노트 유형 업데이트는 항상, 기존 노트 업데이트는 최신인 경우를 선택합니다.",
+      "download_note": "지원 ZIP에 Excel MASTER, TSV, 원본 미리보기, 검수 기록과 가져오기 안내가 들어 있습니다.",
+      "shots": [
+        {
+          "path": "assets/release-screenshots/japanese-study-v1.13.0-rc5-front.jpg",
+          "caption": "앞면 · 단어 읽기"
+        },
+        {
+          "path": "assets/release-screenshots/japanese-study-v1.13.0-rc5-back.jpg",
+          "caption": "뒷면 · 독음과 합성 발음"
+        }
+      ],
+      "shot_kind": "example",
+      "shot_scope": "공개 단어 읽기 예시에서 캡처했습니다.",
+      "preview": "previews/japanese-study/v1.13.0-rc5/index.html",
+      "preview_label": "단어 읽기와 발음 체험",
+      "preview_scope": "공개 예시 1장입니다. 정답을 열어 독음, 뜻, 합성 발음을 확인할 수 있습니다.",
+      "preview_asset": "Japanese_Study_PREVIEW_v1.13.0-RC5.html",
+      "qa": {
+        "STATIC": "PASS",
+        "IMPORT": "PASS",
+        "UPDATE": "PASS",
+        "DEVICE": "NOT_TESTED"
+      },
+      "qa_note": "제작 검수 · Anki 26.09.4 엔진의 새 프로필 가져오기와 RC4 업데이트, 17,719카드의 시험 일정 보존 및 재가져오기 중복 0장을 확인했습니다.",
+      "device_note": "RC5 모바일 실기기 재생 및 AnkiWeb 동기화는 미확인입니다.",
+      "release_url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/tag/Japanese_Study_v1.13.0-RC5",
+      "assets": [
+        {
+          "name": "Japanese_Study_v1.13.0-RC5.apkg",
+          "size": 216097305,
+          "kind": "통합 APKG",
+          "sha256": "5c658fa2d42a79c034f3a3fb44c7aa132feb621127252fcba6972ea5cf23ce63",
+          "blocked": false,
+          "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/download/Japanese_Study_v1.13.0-RC5/Japanese_Study_v1.13.0-RC5.apkg"
+        },
+        {
+          "name": "Japanese_Study_SUPPORT_v1.13.0-RC5.zip",
+          "size": 28005322,
+          "kind": "지원 ZIP · MASTER·TSV·QA",
+          "sha256": "0c364528828a047312530de04eb50c19081aef33326573a7a2bf14fc9a7dc3de",
+          "blocked": false,
+          "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/download/Japanese_Study_v1.13.0-RC5/Japanese_Study_SUPPORT_v1.13.0-RC5.zip"
+        },
+        {
+          "name": "Japanese_Study_PREVIEW_v1.13.0-RC5.html",
+          "size": 5565387,
+          "kind": "오프라인 카드 HTML",
+          "sha256": "271d810d850c5c88abddedfb982a33df61378d6bde1f44f553d82f341aa6b116",
+          "blocked": false,
+          "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/download/Japanese_Study_v1.13.0-RC5/Japanese_Study_PREVIEW_v1.13.0-RC5.html"
+        },
+        {
+          "name": "Japanese_Study_SHA256SUMS_v1.13.0-RC5.txt",
+          "size": 309,
+          "kind": "SHA-256 목록",
+          "sha256": "ffecf8c197d12fefdb090adce4bda65578721b869aee41f93806e7ee86968412",
+          "blocked": false,
+          "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/download/Japanese_Study_v1.13.0-RC5/Japanese_Study_SHA256SUMS_v1.13.0-RC5.txt"
+        }
+      ]
+    },
     {
       "subject": "japanese",
       "subject_label": "일본어",
