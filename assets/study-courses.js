@@ -258,7 +258,7 @@ window.STUDY_COURSES = [
     name: '전기기사',
     language: 'ko',
     version: 'design-electrical-1',
-    relatedDeck: {id: 'electrical-engineer-summary-v1.0.0', name: '전기기사 요점정리 LAB'},
+    relatedDeck: {id: 'electrical-engineer-integrated-v2.0.4', name: '전기기사 필기 통합'},
     reasons: {
       unknown: '아직 모르겠음',
       unit: '단위를 잘못 환산함',
