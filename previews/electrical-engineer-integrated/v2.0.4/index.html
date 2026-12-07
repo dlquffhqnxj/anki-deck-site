@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전기기사 필기 통합 v2.0.4 · 카드 미리보기</title>
+<style>
+  :root {
+    color-scheme: light;
+    --page: #f4f3ee;
+    --paper: #fff;
+    --soft: #f5f6f2;
+    --text: #202e28;
+    --muted: #53635a;
+    --line: #d9e0d7;
+    --accent: #356250;
+    --accent-soft: #e7f0e9;
+    --error: #a13b30;
+    --error-bg: #fff1ed;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --page: #18211e;
+    --paper: #212d28;
+    --soft: #26352c;
+    --text: #f1f4ef;
+    --muted: #b6c7bd;
+    --line: #41554a;
+    --accent: #a4d5b7;
+    --accent-soft: #2c4739;
+    --error: #ffc0b3;
+    --error-bg: #512e2b;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--text); font: 16px/1.62 "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; }
+  button, a { touch-action: manipulation; }
+  button { color: var(--text); font: inherit; cursor: pointer; }
+  a { color: var(--accent); }
+  a:focus-visible, button:focus-visible { outline: 3px solid #c8884a; outline-offset: 3px; }
+  [hidden] { display: none !important; }
+  .wrap { width: min(1080px, calc(100% - 44px)); margin-inline: auto; }
+  .hero { background: #202f27; color: #fff; padding: 42px 0 33px; }
+  .hero-line, .card-header, .hero-actions, .controls, .test-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .hero-line, .card-header, .test-bar { justify-content: space-between; }
+  .hero-meta { color: #bcd7c7; font-size: .85rem; font-weight: 700; }
+  .hero h1 { margin: 7px 0; font-size: clamp(1.9rem, 6vw, 3.5rem); letter-spacing: -.06em; line-height: 1.2; word-break: keep-all; }
+  .hero p { color: #d3e1d8; margin: 10px 0 21px; }
+  .hero a { color: #f2fff6; text-underline-offset: 4px; }
+  .hero-actions { gap: 18px; }
+  .count { display: inline-block; padding: 5px 11px; border: 1px solid #60796a; border-radius: 7px; color: #eaf7ee; font-size: .85rem; }
+  main { margin-block: 25px 42px; }
+  .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 18px; }
+  .tab { text-decoration: none; color: var(--text); background: var(--paper); padding: 11px 13px; min-height: 62px; border: 1px solid var(--line); border-radius: 9px; font-weight: 760; line-height: 1.35; }
+  .tab small { display: block; color: var(--muted); font-weight: 520; margin-bottom: 3px; }
+  .tab[aria-current="page"] { border-color: var(--accent); box-shadow: inset 0 -3px var(--accent); background: var(--accent-soft); }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 18px; align-items: start; }
+  .card, .aside { min-width: 0; border: 1px solid var(--line); border-radius: 13px; background: var(--paper); }
+  .card { border-top: 3px solid var(--accent); padding: clamp(16px, 3.2vw, 30px); min-height: 333px; overflow-wrap: anywhere; box-shadow: 0 9px 25px #13251a0a; }
+  .card h2 { font-size: clamp(1.25rem, 3vw, 1.62rem); line-height: 1.42; letter-spacing: -.035em; word-break: keep-all; margin: 12px 0 17px; }
+  .card h3 { font-size: 1rem; margin: 12px 0 4px; }
+  .card p { margin: 8px 0; }
+  .card::after { content: "전기기사 필기 통합 v2.0.4 · 공개 미리보기용 창작 예시"; display: block; font-size: .75rem; color: var(--muted); margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--line); }
+  .card-tag { color: var(--accent); font-size: .83rem; font-weight: 800; }
+  .aside { padding: 16px 17px; }
+  .aside h2, .gallery h2 { margin: 0; letter-spacing: -.035em; }
+  .aside h2 { font-size: 1.03rem; }
+  .aside p, .aside a { font-size: .87rem; }
+  .aside p { color: var(--muted); margin: 7px 0 11px; }
+  .parts { margin: 0 0 12px; padding: 0; }
+  .parts div { display: flex; justify-content: space-between; gap: 6px; font-size: .84rem; padding: 6px 0; border-top: 1px solid var(--line); }
+  .parts dt, .parts dd { margin: 0; }
+  .parts dd { font-weight: 760; }
+  .button, .option { background: var(--soft); border: 1px solid var(--line); padding: 8px 12px; min-height: 44px; border-radius: 8px; }
+  .button { font-weight: 690; }
+  .button.primary { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .button.compact { font-size: .8rem; font-weight: 620; min-height: 38px; }
+  .button:disabled { opacity: .5; cursor: default; }
+  .options { display: grid; gap: 7px; margin: 12px 0 15px; }
+  .option { width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 9px; align-items: center; text-align: start; background: var(--paper); }
+  .option .num { width: 1.65em; height: 1.65em; line-height: 1.5; border: 1px solid var(--line); border-radius: 50%; text-align: center; font-size: .9rem; }
+  .option .mark { font-size: .82rem; font-weight: 710; }
+  .option[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+  .option.correct { color: var(--accent); background: var(--accent-soft); border-color: var(--accent); }
+  .option.incorrect { color: var(--error); background: var(--error-bg); border-color: var(--error); }
+  .result { border: 1px solid var(--line); border-radius: 8px; background: var(--soft); padding: 10px 13px; margin-top: 12px; }
+  .result ol { margin: 5px 0 5px 1.25rem; padding: 0; }
+  .result strong { color: var(--accent); }
+  .result summary { cursor: pointer; font-weight: 720; }
+  .formula { display: block; overflow-x: auto; margin-block: 6px; font-size: 1.05rem; }
+  .circuit { margin: 8px 0 13px; background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 7px; }
+  .circuit canvas { display: block; width: 100%; max-width: 440px; height: auto; margin: auto; }
+  .circuit figcaption, .test-bar { color: var(--muted); font-size: .83rem; }
+  .circuit figcaption { text-align: center; }
+  .test-bar { padding: 7px 10px; background: var(--soft); border-radius: 6px; }
+  .test-bar time { font-variant-numeric: tabular-nums; font-weight: 770; color: var(--accent); }
+  .test-intro { max-width: 520px; }
+  .test-intro ul { padding-left: 22px; color: var(--muted); }
+  .gallery { margin-top: 34px; }
+  .gallery h2 { font-size: 1.35rem; }
+  .gallery p { color: var(--muted); margin: 5px 0 13px; }
+  .figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+  .figures figure { background: var(--paper); border: 1px solid var(--line); border-radius: 9px; margin: 0; padding: 7px 7px 8px; overflow: hidden; }
+  .figures img { display: block; width: 100%; aspect-ratio: 1.58; object-fit: contain; object-position: top; border-radius: 5px; background: var(--page); }
+  .figures figcaption { margin: 5px 2px 0; font-size: .78rem; font-weight: 700; }
+  @media (max-width: 760px) {
+    .layout { grid-template-columns: 1fr; }
+    .aside { order: 2; }
+  }
+  @media (max-width: 500px) {
+    .wrap { width: calc(100% - 26px); }
+    .hero { padding: 26px 0 22px; }
+    .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tab { min-height: 53px; font-size: .94rem; padding: 8px 10px; }
+    .card { min-height: 0; }
+    .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .option { padding-inline: 8px; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-line"><span class="hero-meta">전기기사 · Anki v2.0.4</span><span class="count">6,773장 수록</span></div>
+    <h1>전기기사 필기 통합</h1>
+    <p>개념을 확인하고, 공식과 조건을 떠올린 뒤 CBT와 모의고사에 적용합니다.</p>
+    <div class="hero-actions">
+      <a href="#screens">미리보기 6컷</a>
+      <a href="https://github.com/dlquffhqnxj/anki-deck-project/releases/tag/Electrical_Engineer_Integrated_v2.0.4" target="_blank" rel="noopener">APKG 다운로드 · 비공개 Release</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="tabs" aria-label="카드 유형">
+    <a class="tab" href="#concept"><small>유형 1 · 요점정리</small>개념 객관식</a>
+    <a class="tab" href="#recall"><small>유형 2 · 요점정리</small>직접 회상</a>
+    <a class="tab" href="#cbt"><small>유형 3 · 실전</small>CBT 4지선다</a>
+    <a class="tab" href="#mock"><small>유형 4 · 실전</small>회차 모의고사</a>
+  </nav>
+  <div class="layout">
+    <article class="card" id="card" aria-label="카드 표본"></article>
+    <aside class="aside">
+      <h2>덱 구성</h2>
+      <dl class="parts">
+        <div><dt>요점정리</dt><dd>2,301장</dd></div>
+        <div><dt>CBT 실전문제</dt><dd>2,250장</dd></div>
+        <div><dt>모의고사</dt><dd>2,222장</dd></div>
+      </dl>
+      <p>모의고사는 문항별 2,200장과 100문항 회차형 22장으로 구성됩니다.</p>
+      <p>공개 화면에 쓰인 문제와 도식은 미리보기용 창작 예시입니다. 기록은 이 화면에서만 사용됩니다.</p>
+    </aside>
+  </div>
+  <section class="gallery" id="screens" aria-labelledby="gallery-title">
+    <h2 id="gallery-title">미리보기 화면</h2>
+    <p>그림을 선택하면 원래 크기로 열립니다.</p>
+    <div class="figures">
+      <figure><a href="screens/concept.jpg" target="_blank" rel="noopener"><img src="screens/concept.jpg" alt="개념 객관식의 문제와 네 가지 보기" loading="lazy" width="704" height="440"></a><figcaption>유형 1 · 개념 객관식</figcaption></figure>
+      <figure><a href="screens/recall.jpg" target="_blank" rel="noopener"><img src="screens/recall.jpg" alt="전압 분배 회로를 보고 답을 직접 떠올리는 화면" loading="lazy" width="704" height="440"></a><figcaption>유형 2 · 직접 회상 앞면</figcaption></figure>
+      <figure><a href="screens/recall-answer.jpg" target="_blank" rel="noopener"><img src="screens/recall-answer.jpg" alt="전압 분배의 정답과 공식, 성립 조건이 나온 화면" loading="lazy" width="704" height="440"></a><figcaption>유형 2 · 공식과 조건</figcaption></figure>
+      <figure><a href="screens/cbt.jpg" target="_blank" rel="noopener"><img src="screens/cbt.jpg" alt="CBT에서 내 오답과 정답이 표시된 화면" loading="lazy" width="704" height="440"></a><figcaption>유형 3 · CBT 선택 및 피드백</figcaption></figure>
+      <figure><a href="screens/mock.jpg" target="_blank" rel="noopener"><img src="screens/mock.jpg" alt="모의고사 시험 모드의 문항과 남은 시간" loading="lazy" width="704" height="440"></a><figcaption>유형 4 · 회차 모의고사 진행</figcaption></figure>
+      <figure><a href="screens/mock-result.jpg" target="_blank" rel="noopener"><img src="screens/mock-result.jpg" alt="모의고사 제출 후 점수와 오답 해설" loading="lazy" width="704" height="440"></a><figcaption>유형 4 · 제출 및 해설</figcaption></figure>
+    </div>
+  </section>
+</main>
+<script>
+  'use strict';
+  const samples = {
+    concept: {
+      label: '유형 1 · 개념 객관식 / 회로이론',
+      stem: '저항 두 개를 직렬로 연결했을 때, 두 저항에서 반드시 같은 것은?',
+      options: ['전류', '전압 강하', '소비 전력', '저항값'],
+      correct: 0,
+      explanation: '전류가 흐르는 경로가 하나라서 각 저항을 지나는 전류가 같다. 전압 강하와 소비 전력은 저항값에 따라 달라진다.',
+    },
+    cbt: {
+      label: '유형 3 · CBT 실전문제 / 회로이론',
+      stem: '직렬 RL 회로에서 저항은 3 Ω, 유도성 리액턴스는 4 Ω이다. 임피던스의 크기는?',
+      options: ['1 Ω', '5 Ω', '7 Ω', '12 Ω'],
+      correct: 1,
+      explanation: '저항 성분과 리액턴스 성분은 복소평면에서 직교한다. 크기는 √(3² + 4²) = 5 Ω이다.',
+      traps: ['1 Ω은 두 성분의 차다.', '7 Ω은 두 성분의 단순 합이다.', '12 Ω은 두 성분의 곱이다.'],
+    },
+  };
+  const questions = [
+    { subject: '전기자기학', stem: '진공의 같은 점전하에서 거리가 두 배가 되면 전계의 크기는 처음 값의 얼마인가?', options: ['1/2', '1/4', '2배', '4배'], correct: 1, explanation: '점전하의 전계는 거리의 제곱에 반비례하므로 1/2² = 1/4이다.' },
+    { subject: '회로이론', stem: '6 Ω과 3 Ω의 저항을 병렬로 연결했다. 합성 저항은 몇 Ω인가?', options: ['2 Ω', '3 Ω', '6 Ω', '9 Ω'], correct: 0, explanation: '1/R = 1/6 + 1/3 = 1/2이므로 합성 저항은 2 Ω이다.' },
+    { subject: '전기기기', stem: '이상 변압기의 1차와 2차 권수비가 2:1이고 1차 전압이 220 V이다. 2차 전압은?', options: ['55 V', '110 V', '220 V', '440 V'], correct: 1, explanation: '이상 변압기의 전압비는 권수비와 같으므로 220 V의 절반인 110 V이다.' },
+  ];
+  const card = document.getElementById('card');
+  const tabLinks = [...document.querySelectorAll('.tab')];
+  const state = { type: 'concept', selected: null, showAnswer: false };
+  const test = { phase: 'ready', index: 0, answers: {}, deadline: 0 };
+  const header = label => '<header class="card-header"><span class="card-tag">' + label + '</span><button type="button" class="button compact" data-action="theme">' + (document.documentElement.dataset.theme === 'dark' ? '라이트 화면' : '다크 화면') + '</button></header>';
+
+  function optionButtons(options, selected, correct, graded, action) {
+    return '<div class="options" role="group" aria-label="선택지">' + options.map((value, index) => {
+      const good = graded && index === correct;
+      const wrong = graded && index === selected && index !== correct;
+      const mark = good ? (index === selected ? '정답 · 내 선택' : '정답') : wrong ? '오답 · 내 선택' : '';
+      return '<button type="button" class="option' + (good ? ' correct' : wrong ? ' incorrect' : '') + '" data-action="' + action + '" data-index="' + index + '" aria-pressed="' + (index === selected) + '"' + (graded ? ' disabled' : '') + '><span class="num">' + (index + 1) + '</span><span>' + value + '</span><span class="mark">' + mark + '</span></button>';
+    }).join('') + '</div>';
+  }
+
+  function choiceCard() {
+    const item = samples[state.type];
+    const selected = state.selected !== null;
+    const feedback = selected ? (state.selected === item.correct ? '정답입니다.' : '오답입니다. 정답은 ' + (item.correct + 1) + '번입니다.') : '';
+    const explanation = state.showAnswer
+      ? '<section class="result" aria-label="해설"><strong>풀이</strong><p>' + item.explanation + '</p>' + (item.traps ? '<details><summary>다른 선택지가 틀린 이유</summary><ul>' + item.traps.map(trap => '<li>' + trap + '</li>').join('') + '</ul></details>' : '') + '</section>'
+      : '';
+    return header(item.label) + '<h2>' + item.stem + '</h2>'
+      + optionButtons(item.options, state.selected, item.correct, selected, 'choose')
+      + (selected ? '<p role="status">' + feedback + '</p><div class="controls"><button type="button" class="button primary" data-action="answer">' + (state.showAnswer ? '해설 접기' : '해설 보기') + '</button><button type="button" class="button" data-action="reset">다시 풀기</button></div>' : '')
+      + explanation;
+  }
+
+  function recallCard() {
+    const solution = '<section class="result" aria-label="정답과 공식"><strong>정답 · 8 V</strong><div class="formula"><math display="block" aria-label="V 2는 12 곱하기 4 나누기 괄호 2 더하기 4, 8 볼트"><mrow><msub><mi>V</mi><mn>2</mn></msub><mo>=</mo><mn>12</mn><mo>×</mo><mfrac><mn>4</mn><mrow><mn>2</mn><mo>+</mo><mn>4</mn></mrow></mfrac><mo>=</mo><mn>8</mn><mtext> V</mtext></mrow></math></div><p>두 저항을 지나는 전류가 같아 전압은 저항값의 비로 나뉜다.</p><details><summary>성립 조건</summary><p>이상적인 직류 전원에서 두 저항을 직렬로 연결하고, 중간 단자에는 부하를 연결하지 않는다.</p></details></section>';
+    return header('유형 2 · 직접 회상 / 회로이론') + '<h2>아래 직렬 회로에서 R₂ 양단의 전압을 떠올려 보세요.</h2><figure class="circuit"><canvas width="440" height="136" role="img" aria-label="12 볼트 직류 전원, 저항 R1 2 킬로옴, R2 4 킬로옴이 직렬 연결된 회로">12 V 전원과 R₁ 2 kΩ, R₂ 4 kΩ의 직렬 회로</canvas><figcaption>12 V 전원 · R₁ 2 kΩ · R₂ 4 kΩ</figcaption></figure><div class="controls"><button type="button" class="button primary" data-action="answer">' + (state.showAnswer ? '질문만 보기' : '회상 후 정답 보기') + '</button></div>' + (state.showAnswer ? solution : '');
+  }
+
+  function drawCircuit() {
+    const canvas = card.querySelector('canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const colors = getComputedStyle(document.documentElement);
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = colors.getPropertyValue('--accent').trim();
+    ctx.fillStyle = colors.getPropertyValue('--text').trim();
+    ctx.font = '600 16px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.beginPath();
+    ctx.moveTo(70, 62);
+    ctx.lineTo(70, 37);
+    ctx.lineTo(130, 37);
+    ctx.moveTo(205, 37);
+    ctx.lineTo(260, 37);
+    ctx.moveTo(335, 37);
+    ctx.lineTo(385, 37);
+    ctx.lineTo(385, 108);
+    ctx.lineTo(70, 108);
+    ctx.lineTo(70, 77);
+    ctx.moveTo(56, 62);
+    ctx.lineTo(84, 62);
+    ctx.moveTo(63, 77);
+    ctx.lineTo(77, 77);
+    ctx.rect(130, 26, 75, 22);
+    ctx.rect(260, 26, 75, 22);
+    ctx.stroke();
+    ctx.fillText('R₁', 168, 20);
+    ctx.fillText('R₂', 298, 20);
+    ctx.fillText('12 V', 31, 75);
+    ctx.fillText('2 kΩ', 168, 72);
+    ctx.fillText('4 kΩ', 298, 72);
+  }
+
+  function clockText() {
+    const seconds = Math.max(0, Math.ceil((test.deadline - Date.now()) / 1000));
+    return String(Math.floor(seconds / 60)).padStart(2, '0') + ':' + String(seconds % 60).padStart(2, '0');
+  }
+
+  function testCard() {
+    const top = header('유형 4 · 회차 모의고사 / 시험 모드');
+    if (test.phase === 'ready') {
+      return top + '<div class="test-intro"><h2>모의고사 체험 회차</h2><ul><li>표본 3문항 · 제한시간 3분</li><li>시험 도중에는 선택을 바꿀 수 있습니다.</li><li>시험을 제출하면 점수와 문항별 해설이 표시됩니다.</li></ul><button type="button" class="button primary" data-action="start">시험처럼 풀기</button></div>';
+    }
+    const item = questions[test.index];
+    const selected = test.answers[test.index] ?? null;
+    const graded = test.phase === 'graded';
+    const hits = questions.filter((q, idx) => q.correct === test.answers[idx]).length;
+    const result = graded ? '<section class="result" role="status"><strong>결과 · ' + hits + ' / ' + questions.length + '문항 정답</strong><p>응답 ' + Object.keys(test.answers).length + '문항 · 정답 ' + (item.correct + 1) + '번</p><p>' + item.explanation + '</p></section>' : '';
+    return top
+      + '<div class="test-bar"><span>' + (test.index + 1) + ' / ' + questions.length + '문항 · ' + item.subject + '</span>' + (graded ? '<span>제출 완료</span>' : '<time id="clock" aria-label="남은 시간">' + clockText() + '</time>') + '</div>'
+      + '<h2>' + item.stem + '</h2>' + optionButtons(item.options, selected, item.correct, graded, 'test-choice')
+      + result + '<div class="controls"><button type="button" class="button" data-action="prev"' + (test.index === 0 ? ' disabled' : '') + '>이전 문항</button><button type="button" class="button" data-action="next"' + (test.index + 1 === questions.length ? ' disabled' : '') + '>다음 문항</button><button type="button" class="button primary" data-action="' + (graded ? 'retake' : 'submit') + '">' + (graded ? '다시 풀기' : '답안 제출') + '</button></div>';
+  }
+
+  function render(focus) {
+    for (const link of tabLinks) {
+      if (link.hash === '#' + state.type) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
+    card.innerHTML = state.type === 'recall' ? recallCard() : state.type === 'mock' ? testCard() : choiceCard();
+    drawCircuit();
+    if (focus) card.querySelector(focus)?.focus({ preventScroll: true });
+  }
+
+  function nav() {
+    const type = location.hash.slice(1);
+    if (!['concept', 'recall', 'cbt', 'mock'].includes(type) || state.type === type) return;
+    Object.assign(state, { type, selected: null, showAnswer: false });
+    render();
+  }
+
+  card.addEventListener('click', event => {
+    const button = event.target.closest('button[data-action]');
+    if (!button) return;
+    const index = Number(button.dataset.index);
+    let focus = '[data-action="' + button.dataset.action + '"]';
+    switch (button.dataset.action) {
+      case 'theme':
+        document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        break;
+      case 'choose':
+        state.selected = index;
+        focus = '[data-action="answer"]';
+        break;
+      case 'answer':
+        state.showAnswer = !state.showAnswer;
+        break;
+      case 'reset':
+        Object.assign(state, { selected: null, showAnswer: false });
+        focus = '[data-action="choose"]';
+        break;
+      case 'start':
+        Object.assign(test, { phase: 'running', index: 0, answers: {}, deadline: Date.now() + 180000 });
+        focus = '[data-action="test-choice"]';
+        break;
+      case 'test-choice':
+        test.answers[test.index] = index;
+        focus = '[data-action="test-choice"][data-index="' + index + '"]';
+        break;
+      case 'prev':
+        test.index--;
+        break;
+      case 'next':
+        test.index++;
+        break;
+      case 'submit':
+        test.phase = 'graded';
+        focus = '[data-action="retake"]';
+        break;
+      case 'retake':
+        Object.assign(test, { phase: 'ready', index: 0, answers: {}, deadline: 0 });
+        focus = '[data-action="start"]';
+        break;
+    }
+    render(focus);
+  });
+
+  setInterval(() => {
+    if (test.phase !== 'running') return;
+    if (Date.now() >= test.deadline) {
+      test.phase = 'graded';
+      if (state.type === 'mock') render();
+    } else {
+      const clock = document.getElementById('clock');
+      if (clock) clock.textContent = clockText();
+    }
+  }, 250);
+  window.addEventListener('hashchange', nav);
+  nav();
+  if (!card.firstElementChild) render();
+</script>
+</body>
+</html>

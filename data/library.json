@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "site_version": "1.3.1",
-  "updated_at": "2026-12-04",
+  "updated_at": "2026-12-07",
   "source_repository": "dlquffhqnxj/anki-deck-project",
-  "source_commit": "493ef9cca49bb110ce5b11587407de39a1db364e",
+  "source_commit": "76e2ac60c4c00d11ac14f3444faa2ce5525123a0",
   "decks": [
     {
       "id": "japanese-study-v1.13.0-rc5",
@@ -1453,6 +1453,110 @@
       },
       "runtime_sync": "PASS",
       "runtime_reported_at": "2026-12-03"
+    },
+    {
+      "id": "electrical-engineer-integrated-v2.0.4",
+      "product_id": "electrical-engineer-integrated",
+      "title": "전기기사 필기 통합",
+      "subject": "electrical-engineer",
+      "subject_label": "전기기사",
+      "version": "v2.0.4",
+      "current": true,
+      "prerelease": true,
+      "release_url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/tag/Electrical_Engineer_Integrated_v2.0.4",
+      "published_at": "2026-12-07T12:30:18Z",
+      "purpose": "요점정리, CBT, 모의고사를 한 덱에서 학습합니다.",
+      "study": "개념 객관식과 직접 회상에서 공식·조건을 떠올린 뒤 CBT와 회차 모의고사에 적용하세요.",
+      "update": "컬렉션을 백업하고 기존판 위 가져오기는 시험 프로필에서 중복과 학습기록 보존을 확인한 뒤 적용하세요.",
+      "structure": [
+        "요점정리 2,301장 · 유형 1 개념 객관식 1,000장 · 유형 2 직접 회상 1,167장 · 기타 요점·공식 134장",
+        "CBT 2,250장 · 기출 기반 2,000장 · 창작 연습 250장",
+        "모의고사 2,222장 · 문항별 2,200장 · 100문항 회차형 22장",
+        "구기준 설비·검토 대기 616장은 수록 수에 포함되며 일시 중지 상태"
+      ],
+      "qa": {
+        "STATIC": "PASS",
+        "IMPORT": "NOT_TESTED",
+        "UPDATE": "NOT_TESTED",
+        "DEVICE": "NOT_TESTED"
+      },
+      "qa_note": "APKG의 ZIP CRC, SQLite, 수량과 미디어 참조를 확인했습니다. 웹 표본은 Chrome Desktop과 387px에서 확인했습니다.",
+      "device_note": "v2.0.4의 Anki 앱과 AnkiWeb 동기화는 기기별로 미확인입니다.",
+      "download_note": "APKG는 개인 학습용입니다. 오프라인 미리보기는 ZIP을 풀고 index.html을 여세요.",
+      "preview": "previews/electrical-engineer-integrated/v2.0.4/index.html",
+      "preview_label": "전기기사 카드 4유형 체험",
+      "shots": [
+        {
+          "path": "assets/release-screenshots/electrical-integrated-v2.0.4-study.jpg",
+          "caption": "요점정리 · 유형 1·2",
+          "sha256": "902752d7cb2ea94bacc9fe2f8f235e974f40d91d65e00786b50e9bcb365a4ee0"
+        },
+        {
+          "path": "assets/release-screenshots/electrical-integrated-v2.0.4-practice.jpg",
+          "caption": "실전문제 · 유형 3·4",
+          "sha256": "1d046372df1d024f326c867cedf82a99f562d1db372cfb33180773beaaba7fd7"
+        }
+      ],
+      "shot_kind": "example",
+      "shot_heading": "유형별 대표 화면",
+      "shot_scope": "창작 예시로 카드 4유형을 재현한 브라우저 화면입니다. 조작형 미리보기 하단에서 6컷을 확대할 수 있습니다.",
+      "preview_scope": "전기기사 v2.0.4의 학습 흐름을 창작 예시로 체험합니다. 시험 모드는 3문항 표본입니다.",
+      "assets": [
+        {
+          "name": "Electrical_Engineer_Integrated_PREVIEW_v2.0.4.zip",
+          "size": 248991,
+          "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/download/Electrical_Engineer_Integrated_v2.0.4/Electrical_Engineer_Integrated_PREVIEW_v2.0.4.zip",
+          "sha256": "ee313e9cbe76629207cc039ad8573d307894c0ffff6e64510cce2097fe3d99b5",
+          "kind": "오프라인 미리보기",
+          "blocked": false
+        },
+        {
+          "name": "Electrical_Engineer_Integrated_SHA256SUMS_v2.0.4.txt",
+          "size": 225,
+          "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/download/Electrical_Engineer_Integrated_v2.0.4/Electrical_Engineer_Integrated_SHA256SUMS_v2.0.4.txt",
+          "sha256": "6db530e2392e53f96dd89771bd8890ee552a382b2918412a9e813ab7968573ab",
+          "kind": "SHA-256",
+          "blocked": false
+        },
+        {
+          "name": "Electrical_Engineer_Integrated_v2.0.4.apkg",
+          "size": 303478000,
+          "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/download/Electrical_Engineer_Integrated_v2.0.4/Electrical_Engineer_Integrated_v2.0.4.apkg",
+          "sha256": "58aaf6dc54ac27951ed29e9314bc102a56a3a86d27c95b6a2f457ac5ba8e64b7",
+          "kind": "APKG",
+          "blocked": false
+        }
+      ],
+      "blocked": false,
+      "counts": {
+        "notes": 6773,
+        "cards": 6773,
+        "media": 12216,
+        "needs_review": 16,
+        "excluded": null
+      },
+      "tracks": {
+        "summary": [],
+        "practice": []
+      },
+      "runtime_devices": {
+        "Desktop": "NOT_TESTED",
+        "iPad": "NOT_TESTED",
+        "iPhone": "NOT_TESTED",
+        "Android": "NOT_TESTED"
+      },
+      "runtime_sync": "NOT_TESTED",
+      "runtime_scope": "전기기사 필기 통합 v2.0.4의 실제 Anki 앱과 동기화 미검증",
+      "related": [
+        [
+          "electrical-engineer-summary-v1.0.0",
+          "단독 요점정리 v1.0.0"
+        ],
+        [
+          "electrical-engineer-cbt-v1.0.0",
+          "단독 CBT v1.0.0"
+        ]
+      ]
     },
     {
       "learner": {

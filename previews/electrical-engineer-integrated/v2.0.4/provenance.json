@@ -1,0 +1,35 @@
+{
+  "product": "electrical-engineer-integrated",
+  "version": "v2.0.4",
+  "scope": "공개용 창작 예시. v2.0.4 APKG의 4개 카드 흐름을 독립 재현.",
+  "apkg_bytes": 303478000,
+  "apkg_sha256": "58aaf6dc54ac27951ed29e9314bc102a56a3a86d27c95b6a2f457ac5ba8e64b7",
+  "browser_check": "Chrome Desktop 및 387px",
+  "release": "https://github.com/dlquffhqnxj/anki-deck-project/releases/tag/Electrical_Engineer_Integrated_v2.0.4",
+  "screens": {
+    "cbt.jpg": {
+      "sha256": "f11c5e9176f0036c39aebd3a5c9c90eccc43575a758ac65d5def03b078233524",
+      "bytes": 66686
+    },
+    "concept.jpg": {
+      "sha256": "7ea374b1f977040a33458dae7d3fd1aabff382da5f8727e75d774df5780ad7df",
+      "bytes": 39798
+    },
+    "mock-result.jpg": {
+      "sha256": "637b2466fc85890d4bfb4c3f2f4d7f8ce024fab0937cd5b93e9adcf385ed1588",
+      "bytes": 65732
+    },
+    "mock.jpg": {
+      "sha256": "29135596b9cc02a0e19a3bbeeb4d496d1e1d21c950349ce695ef7940e4850eb5",
+      "bytes": 51767
+    },
+    "recall-answer.jpg": {
+      "sha256": "bd5140af667c179bf1691dd07c7eba4a18ea530796b6bc3c61c44c82ea2ce214",
+      "bytes": 59386
+    },
+    "recall.jpg": {
+      "sha256": "f039ac59336edc983d8431de7b6c6fb7f8149e810f1bad937ed90edb226eb969",
+      "bytes": 38180
+    }
+  }
+}

@@ -34,7 +34,7 @@
     {
       subject: 'electrical-engineer', name: '전기기사', practice: 'study.html?subject=electrical',
       method: '구할 값과 단위를 적고, 문제 조건에 맞는 공식을 고르세요. 틀렸다면 풀이에서 놓친 단계를 확인한 뒤 수치가 다른 문제를 풀어 보세요.',
-      products: ['electrical-engineer-summary', 'electrical-engineer-cbt'],
+      products: ['electrical-engineer-integrated', 'electrical-engineer-summary', 'electrical-engineer-cbt'],
     },
   ];
   const learningGuides = {
@@ -71,6 +71,10 @@
       goal: 'TOEIC Part 5·6·7에서 답을 고르는 근거를 연습하고 싶어요',
       start: '한 파트를 골라 풀고, 지문이나 문법에서 찾은 근거를 오답 해설과 대조하세요.',
       next: {product: 'toeic-lab', when: '단어·숙어의 뜻이나 결합을 몰라 자주 틀릴 때'}
+    },
+    'electrical-engineer-integrated': {
+      goal: '전기기사 요점정리, CBT와 모의고사를 한 덱에서 공부하고 싶어요',
+      start: '개념 객관식과 직접 회상부터 보고, CBT로 적용한 다음 회차 모의고사를 풀어 보세요.'
     },
     'electrical-engineer-summary': {
       goal: '전기기사 공식을 단위·조건과 함께 떠올리고 싶어요',
@@ -386,7 +390,7 @@
       <nav class="section-jumps" aria-label="덱 상세 항목">${guide ? '<a href="#learning">학습 방법</a>' : ''}<a href="#screens">대표 화면</a><a href="#downloads">다운로드</a>${d.runtime_reported_at ? '<a href="#device-status">기기별 검수표</a>' : ''}<a href="#verification">출시 당시 검수</a>${guide ? '' : '<a href="#learning">학습 방법</a>'}${d.classification === 'platform' ? '<a href="#development">제작 계획</a>' : ''}</nav>
       ${guide ? `<section class="section" id="learning">${learning}</section>` : ''}
       <section class="section" id="screens">
-        <div class="section-heading"><h2>${d.shots.length && d.shot_kind !== 'example' ? '대표 카드 화면' : '앞·뒷면 학습 예시'}</h2>${d.shots.length ? '<span class="section-note">이미지를 눌러 확대</span>' : ''}</div>
+        <div class="section-heading"><h2>${esc(d.shot_heading || (d.shots.length && d.shot_kind !== 'example' ? '대표 카드 화면' : '앞·뒷면 학습 예시'))}</h2>${d.shots.length ? '<span class="section-note">이미지를 눌러 확대</span>' : ''}</div>
         <div class="screen-stage">${previewPair(d, true)}</div>
         ${d.shot_scope ? `<p class="scope">${esc(d.shot_scope)}</p>` : ''}
       </section>
