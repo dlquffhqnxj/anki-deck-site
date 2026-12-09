@@ -37,6 +37,8 @@ def check():
 
     releases = set()
     ids = set()
+    current_products = set()
+    predecessor_products = {deck['previous_product_id'] for deck in index['decks'] if deck.get('previous_product_id')}
     for deck in index['decks']:
         name = deck['id']
         prefix = f'{name}: '
@@ -54,6 +56,11 @@ def check():
             errors.append(prefix + 'invalid or duplicate release URL')
         ids.add(name)
         releases.add(tag)
+        product = deck['product_id']
+        if deck['current']:
+            if product in current_products or product in predecessor_products or deck.get('previous_product_id'):
+                errors.append(prefix + 'multiple current decks or predecessor listed as current')
+            current_products.add(product)
         assets = {a['name']: a for a in deck['assets']}
         if len(assets) != len(deck['assets']):
             errors.append(prefix + 'duplicate asset name')
@@ -109,6 +116,9 @@ def check():
                 if 'options' in question and question['options'].count(question['answer']) != 1:
                     errors.append(prefix + f'question {question["id"]} has no unique answer')
 
+    for deck in index['decks']:
+        if deck.get('previous_product_id') and deck['product_id'] not in current_products:
+            errors.append(deck['id'] + ': predecessor has no current deck')
     return errors, len(releases)
 
 

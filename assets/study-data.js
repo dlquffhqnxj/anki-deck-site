@@ -57,7 +57,7 @@ window.STUDY_BANK = {
           ['한자페디아 · 未', 'https://www.kanjipedia.jp/kanji/0006595900'],
           ['한자페디아 · 末', 'https://www.kanjipedia.jp/kanji/0006556900'],
         ],
-        deck: {id: 'jlpt-kanji-lab-v1.9.2-rc1', name: 'JLPT Kanji LAB 2136'},
+        deck: {id: 'japanese-study-v2.8.4', name: '일본어 종합공부'},
       },
     },
   ],

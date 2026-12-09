@@ -3,7 +3,7 @@
   "site_version": "1.3.1",
   "updated_at": "2026-12-09",
   "source_repository": "dlquffhqnxj/anki-deck-project",
-  "source_commit": "6912d419a748790efb0e634d751952cc750ae96b",
+  "source_commit": "229fdc5516acb47aba4360f9be594e147ab87a30",
   "decks": [
     {
       "id": "japanese-study-v2.8.4",
@@ -51,14 +51,8 @@
         "N5~N1 단원·데일리 문법과 실전 연습"
       ],
       "study": "앞면에서 단어의 읽기를 떠올리고, 정답면에서 독음·품사·뜻·발음을 확인하세요. 삽화가 있는 단어는 짧은 용례와 함께 볼 수 있습니다.",
-      "update": "컬렉션을 백업한 뒤 같은 프로필에서 APKG를 가져옵니다. 노트 유형 업데이트를 허용하고 학습 진행 상태 가져오기는 끕니다.",
+      "update": "일본어 종합공부 v2.8.3에서 올릴 때는 컬렉션을 백업한 뒤 같은 프로필에서 APKG를 가져옵니다. 노트 유형 업데이트를 허용하고 학습 진행 상태 가져오기는 끕니다. JLPT Kanji LAB 2136에서 학습 기록을 함께 옮기는 직접 업데이트는 미확인입니다.",
       "download_note": "별도 HTML에서 카드 표본 37장과 단어 5,425장 검색을 볼 수 있습니다. 지원 ZIP에는 Excel MASTER, TSV, 검수·변경 기록과 가져오기 안내가 들어 있습니다.",
-      "related": [
-        [
-          "japanese-study-v1.13.0-rc5",
-          "이전 공개 표본 v1.13.0-RC5"
-        ]
-      ],
       "shots": [
         {
           "path": "assets/release-screenshots/japanese-study-v2.8.4-front.png",
@@ -660,7 +654,7 @@
     {
       "subject": "japanese",
       "subject_label": "일본어",
-      "current": true,
+      "current": false,
       "blocked": false,
       "counts": {
         "notes": 11975,
@@ -679,7 +673,7 @@
       ],
       "shot_scope": "v1.9.2-RC1의 실제 브라우저 앞·뒷면입니다.",
       "id": "jlpt-kanji-lab-v1.9.2-rc1",
-      "product_id": "jlpt-kanji-lab",
+      "product_id": "japanese-study",
       "title": "JLPT Kanji LAB 2136",
       "version": "v1.9.2-RC1",
       "purpose": "한자 학습과 급수별 실전에 오답·플래그 복습 도우미를 개선한 배포 후보입니다.",
@@ -805,7 +799,8 @@
       "runtime_sync": "PASS",
       "runtime_reported_at": "2026-12-03",
       "runtime_scope": "게시된 APKG의 실제 사용 및 기기 간 동기화",
-      "device_note": "2026-12-03 사용자 실기기 확인. 앱·OS 세부 버전과 시험 시각은 미기록입니다."
+      "device_note": "2026-12-03 사용자 실기기 확인. 앱·OS 세부 버전과 시험 시각은 미기록입니다.",
+      "previous_product_id": "jlpt-kanji-lab"
     },
     {
       "learner": {
@@ -2779,7 +2774,7 @@
       ],
       "shot_scope": "v1.8.2-RC1의 실제 브라우저 앞·뒷면입니다.",
       "id": "jlpt-kanji-lab-v1.8.2-rc1",
-      "product_id": "jlpt-kanji-lab",
+      "product_id": "japanese-study",
       "title": "JLPT Kanji LAB 2136",
       "version": "v1.8.2-RC1",
       "purpose": "인식·쓰기·대표어 뒷면에서 PC 획순 크기와 제목·버튼 정렬을 보정한 버전입니다.",
@@ -2868,7 +2863,8 @@
       "runtime_sync": "PASS",
       "runtime_reported_at": "2026-12-03",
       "runtime_scope": "게시된 APKG의 실제 사용 및 기기 간 동기화",
-      "device_note": "2026-12-03 사용자 실기기 확인. 앱·OS 세부 버전과 시험 시각은 미기록입니다."
+      "device_note": "2026-12-03 사용자 실기기 확인. 앱·OS 세부 버전과 시험 시각은 미기록입니다.",
+      "previous_product_id": "jlpt-kanji-lab"
     },
     {
       "subject": "japanese",
@@ -2892,7 +2888,7 @@
       ],
       "shot_scope": "v1.8.1-RC1의 실제 N5 독해 카드 앞·뒷면입니다.",
       "id": "jlpt-kanji-lab-v1.8.1-rc1",
-      "product_id": "jlpt-kanji-lab",
+      "product_id": "japanese-study",
       "title": "JLPT Kanji LAB 2136",
       "version": "v1.8.1-RC1",
       "purpose": "N5~N1 독해 400문항의 후리가나 표시와 대표어 읽기 음악 설정을 보완한 버전입니다.",
@@ -2986,7 +2982,8 @@
       "runtime_sync": "PASS",
       "runtime_reported_at": "2026-12-03",
       "runtime_scope": "게시된 APKG의 실제 사용 및 기기 간 동기화",
-      "device_note": "2026-12-03 사용자 실기기 확인. 앱·OS 세부 버전과 시험 시각은 미기록입니다."
+      "device_note": "2026-12-03 사용자 실기기 확인. 앱·OS 세부 버전과 시험 시각은 미기록입니다.",
+      "previous_product_id": "jlpt-kanji-lab"
     },
     {
       "learner": {
@@ -3371,7 +3368,7 @@
       },
       "qa_reported_at": "2026-10-02",
       "id": "jlpt-kanji-lab-v1.2.0",
-      "product_id": "jlpt-kanji-lab",
+      "product_id": "japanese-study",
       "title": "JLPT Kanji LAB 2136",
       "subject": "japanese",
       "subject_label": "일본어",
@@ -3446,7 +3443,8 @@
         "excluded": 0
       },
       "runtime_sync": "PASS",
-      "runtime_reported_at": "2026-12-03"
+      "runtime_reported_at": "2026-12-03",
+      "previous_product_id": "jlpt-kanji-lab"
     },
     {
       "learner": null,
