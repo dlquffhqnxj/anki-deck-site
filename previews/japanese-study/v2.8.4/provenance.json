@@ -1,0 +1,24 @@
+{
+  "version": "v2.8.4",
+  "scope": "V2.8.4 원본의 「議論」 대표어 읽기 표본을 바탕으로 공개용 앞면과 정답면을 구성했습니다.",
+  "sampleId": "0286",
+  "sourcePreview": {
+    "sha256": "c0087b5ef648f63f42f6c90afa2f034ec25f599e0f73c4f6e1eb86e80e0a9b98",
+    "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/download/Japanese_Study_v2.8.4/Japanese_Study_PREVIEW_V2.8.4.html"
+  },
+  "media": {
+    "giron.mp3": {
+      "source": "_js130rc5_ja_ee0a57cba9f3836d08d1.mp3",
+      "sha256": "c1e969ccc2ea0a822781d46cdc1b89ab96faf7f7a2379c2477d58b3364fe2946"
+    },
+    "giron.jpg": {
+      "source": "jps_anime_b01_102_480.jpg",
+      "sha256": "43e200ef908f4d2f83068003ea1250d488c5e7a78567184ba491413311e5794d"
+    }
+  },
+  "audioModel": {
+    "name": "NIT ATR503 M001",
+    "attribution": "Nagoya Institute of Technology / Tokyo Institute of Technology",
+    "license": "https://creativecommons.org/licenses/by/3.0/"
+  }
+}

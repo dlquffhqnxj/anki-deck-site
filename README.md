@@ -41,6 +41,7 @@
 
 | 공개 표본 | 출처와 범위 |
 | --- | --- |
+| [일본어 종합공부 v2.8.4](preview.html?id=japanese-study-v2.8.4) | 「議論」의 새 단어 읽기 앞면, 삽화·용례와 합성 발음을 체험할 수 있습니다. |
 | [일본어 종합공부 v1.13.0-RC5](preview.html?id=japanese-study-v1.13.0-rc5) | 단어 읽기 카드의 앞·뒷면과 합성 발음을 체험할 수 있습니다. |
 | [한자혁명 v1.10.0-RC1](https://dlquffhqnxj.github.io/anki-deck-site/preview.html?id=kanji-revolution-v1.10.0-rc1) | 원본 76장 중 단어 읽기·5파트 실전·보충을 포함한 8장이 열립니다. |
 | 한자혁명 v1.7.1-RC1 | 릴리스 HTML에서 한자 학습 1장과 실전 3장을 선별했습니다. 학습 표본에는 교재 그림과 원문을 제외했습니다. |
@@ -58,7 +59,7 @@
 
 GitHub Pages는 `.github/workflows/pages.yml`에서 main 변경을 게시합니다. 사이트 파일은 저장소 루트에 있으며 상대 경로를 사용합니다.
 
-릴리스 목록과 자산은 제작 저장소의 공개 게시 상태와 대조한 스냅샷입니다. 등록 기준 커밋은 `493ef9cca49bb110ce5b11587407de39a1db364e`입니다. 릴리스가 바뀌면 `data/library.json`과 브라우저용 `assets/library-data.js`를 함께 갱신합니다. Pages는 게시 전에 `python3 scripts/check_catalog.py`로 두 파일의 일치와 상세·미리보기·다운로드 경로를 검사합니다. 비공개 제작 저장소의 Check release library and previews 워크플로는 게시된 카탈로그를 실제 GitHub 릴리스와 대조합니다.
+릴리스 목록과 자산은 제작 저장소의 공개 게시 상태와 대조한 스냅샷입니다. 일본어 종합공부 v2.8.4 등록 기준 커밋은 `6912d419a748790efb0e634d751952cc750ae96b`입니다. 릴리스가 바뀌면 `data/library.json`과 브라우저용 `assets/library-data.js`를 함께 갱신합니다. Pages는 게시 전에 `python3 scripts/check_catalog.py`로 두 파일의 일치와 상세·미리보기·다운로드 경로를 검사합니다. 비공개 제작 저장소의 Check release library and previews 워크플로는 게시된 카탈로그를 실제 GitHub 릴리스와 대조합니다.
 
 공개 저장소에는 HTML, CSS, JavaScript, 카탈로그와 대표 이미지를 둡니다. 기존 미리보기의 출처와 표본을 해당 경로의 `provenance.json`에서 확인할 수 있습니다.
 

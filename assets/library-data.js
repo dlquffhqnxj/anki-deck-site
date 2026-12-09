@@ -1,10 +1,124 @@
 window.ANKI_LIBRARY = {
   "schema_version": 1,
   "site_version": "1.3.1",
-  "updated_at": "2026-12-07",
+  "updated_at": "2026-12-09",
   "source_repository": "dlquffhqnxj/anki-deck-project",
-  "source_commit": "76e2ac60c4c00d11ac14f3444faa2ce5525123a0",
+  "source_commit": "6912d419a748790efb0e634d751952cc750ae96b",
   "decks": [
+    {
+      "id": "japanese-study-v2.8.4",
+      "product_id": "japanese-study",
+      "title": "일본어 종합공부",
+      "subject": "japanese",
+      "subject_label": "일본어",
+      "version": "v2.8.4",
+      "current": true,
+      "prerelease": true,
+      "published_at": "2026-12-09",
+      "blocked": false,
+      "counts": {
+        "notes": 13447,
+        "cards": 17719,
+        "media": 11621
+      },
+      "tracks": {
+        "kanji": [
+          "N5",
+          "N4",
+          "N3",
+          "N2",
+          "N1"
+        ],
+        "language": [
+          "N5",
+          "N4",
+          "N3",
+          "N2",
+          "N1"
+        ],
+        "practice": [
+          "N5",
+          "N4",
+          "N3",
+          "N2",
+          "N1"
+        ]
+      },
+      "purpose": "JLPT N5~N1 한자·어휘·문법·실전문제 통합 덱입니다. 단어 읽기 5,425장의 앞면에 읽기 지시와 단어를 담은 질문 상자를 적용했습니다.",
+      "structure": [
+        "한자 읽기·쓰기와 급수별 어휘 학습",
+        "대표어 읽기 2,136장 · 추가 단어 읽기 3,289장",
+        "N5~N1 단원·데일리 문법과 실전 연습"
+      ],
+      "study": "앞면에서 단어의 읽기를 떠올리고, 정답면에서 독음·품사·뜻·발음을 확인하세요. 삽화가 있는 단어는 짧은 용례와 함께 볼 수 있습니다.",
+      "update": "컬렉션을 백업한 뒤 같은 프로필에서 APKG를 가져옵니다. 노트 유형 업데이트를 허용하고 학습 진행 상태 가져오기는 끕니다.",
+      "download_note": "별도 HTML에서 카드 표본 37장과 단어 5,425장 검색을 볼 수 있습니다. 지원 ZIP에는 Excel MASTER, TSV, 검수·변경 기록과 가져오기 안내가 들어 있습니다.",
+      "related": [
+        [
+          "japanese-study-v1.13.0-rc5",
+          "이전 공개 표본 v1.13.0-RC5"
+        ]
+      ],
+      "shots": [
+        {
+          "path": "assets/release-screenshots/japanese-study-v2.8.4-front.png",
+          "caption": "앞면 · 테두리 안에서 「議論」의 읽기 떠올리기"
+        },
+        {
+          "path": "assets/release-screenshots/japanese-study-v2.8.4-back.png",
+          "caption": "정답면 · 삽화, 읽기, 뜻과 짧은 용례"
+        }
+      ],
+      "shot_kind": "example",
+      "shot_scope": "v2.8.4 공개 표본 「議論」의 앞면과 정답면입니다.",
+      "preview": "previews/japanese-study/v2.8.4/index.html",
+      "preview_label": "대표어 읽기 「議論」",
+      "preview_scope": "원본의 대표어 읽기 카드를 바탕으로 구성한 공개 표본 1장입니다.",
+      "preview_asset": "Japanese_Study_PREVIEW_V2.8.4.html",
+      "qa": {
+        "STATIC": "PASS",
+        "IMPORT": "PASS",
+        "UPDATE": "PASS",
+        "DEVICE": "NOT_TESTED"
+      },
+      "qa_note": "v2.8.4 제작 검수에서 Anki 엔진 26.09.5 신규 가져오기 및 v2.8.3 위 재가져오기를 확인했습니다. 평가 일정 17,719개와 시험 복습 3건, 깃발 1건이 보존되었습니다.",
+      "device_note": "v2.8.4 모바일 실기기와 AnkiWeb 동기화는 아직 확인되지 않았습니다.",
+      "release_url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/tag/Japanese_Study_v2.8.4",
+      "assets": [
+        {
+          "name": "Japanese_Study_V2.8.4.apkg",
+          "size": 493796456,
+          "sha256": "ea35ffcd1aa602e5738f1000a5099ed1114a749458fb50266e6e633118b3cd88",
+          "kind": "통합 APKG",
+          "blocked": false,
+          "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/download/Japanese_Study_v2.8.4/Japanese_Study_V2.8.4.apkg"
+        },
+        {
+          "name": "Japanese_Study_PREVIEW_V2.8.4.html",
+          "size": 10238672,
+          "sha256": "c0087b5ef648f63f42f6c90afa2f034ec25f599e0f73c4f6e1eb86e80e0a9b98",
+          "kind": "오프라인 HTML · 카드 표본 37장",
+          "blocked": false,
+          "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/download/Japanese_Study_v2.8.4/Japanese_Study_PREVIEW_V2.8.4.html"
+        },
+        {
+          "name": "Japanese_Study_SUPPORT_V2.8.4.zip",
+          "size": 31461930,
+          "sha256": "6edcb409e48c9181ab8721f5b29b749c75cb8a047f9de7469a48be16b5c709dc",
+          "kind": "지원 ZIP · Excel MASTER·TSV·QA",
+          "blocked": false,
+          "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/download/Japanese_Study_v2.8.4/Japanese_Study_SUPPORT_V2.8.4.zip"
+        },
+        {
+          "name": "Japanese_Study_SHA256SUMS_V2.8.4.txt",
+          "size": 294,
+          "sha256": "c47638b8062d88cf689993c998b8ddb1563f49d99e9a68530f783e6af78fa260",
+          "kind": "SHA-256 목록",
+          "blocked": false,
+          "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/download/Japanese_Study_v2.8.4/Japanese_Study_SHA256SUMS_V2.8.4.txt"
+        }
+      ]
+    },
     {
       "id": "japanese-study-v1.13.0-rc5",
       "product_id": "japanese-study",
@@ -12,7 +126,7 @@ window.ANKI_LIBRARY = {
       "subject": "japanese",
       "subject_label": "일본어",
       "version": "v1.13.0-RC5",
-      "current": true,
+      "current": false,
       "prerelease": true,
       "published_at": "2026-12-04",
       "blocked": false,
