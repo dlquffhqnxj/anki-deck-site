@@ -30,7 +30,7 @@
     {
       subject: 'english', name: '영어·TOEIC', practice: 'study.html?subject=toeic',
       method: '빈칸 앞뒤를 보고 필요한 품사와 뒤에 오는 절·명사구를 판단하세요. 답을 고른 뒤 해설에서 정답 근거와 함께 쓰이는 표현을 확인하세요.',
-      products: ['toeic-lab', 'toeic-rc'],
+      products: ['toeic-lab'],
     },
     {
       subject: 'electrical-engineer', name: '전기기사', practice: 'study.html?subject=electrical',
@@ -64,14 +64,8 @@
       start: '업무 상황 하나를 골라 핵심 표현을 떠올린 뒤, 같은 표현을 다른 문맥에서 사용해 보세요.'
     },
     'toeic-lab': {
-      goal: 'TOEIC 어휘의 뜻과 함께 쓰이는 표현을 익히고 싶어요',
-      start: '뜻을 먼저 떠올리고, 예문에서 그 단어와 함께 쓰인 표현까지 말해 보세요.',
-      next: {product: 'toeic-rc', when: '어휘를 익힌 뒤 문장이나 지문에서 정답 근거를 연습할 때'}
-    },
-    'toeic-rc': {
-      goal: 'TOEIC Part 5·6·7에서 답을 고르는 근거를 연습하고 싶어요',
-      start: '한 파트를 골라 풀고, 지문이나 문법에서 찾은 근거를 오답 해설과 대조하세요.',
-      next: {product: 'toeic-lab', when: '단어·숙어의 뜻이나 결합을 몰라 자주 틀릴 때'}
+      goal: 'TOEIC 어휘·문법과 RC Part 5·6·7을 한 덱에서 공부하고 싶어요',
+      start: '어휘와 함께 쓰이는 표현을 먼저 떠올린 뒤 RC 문제에서 정답을 고르고 근거를 확인하세요.'
     },
     'electrical-engineer-integrated': {
       goal: '전기기사 요점정리, CBT와 모의고사를 한 덱에서 공부하고 싶어요',

@@ -1,0 +1,15 @@
+{
+  "version": "v1.4.2-RC3",
+  "preview_source": "TOEIC_LAB_v1.4.2_RC_Vol3_INTEGRATED.apkg",
+  "package_sha256": "ff2bc9a273c99c58a5ae4486b9b85a321a850fefc94ff848408ccaf2863ddb4c",
+  "templates": [
+    "TOEIC_LAB::Vocabulary_v1",
+    "TOEIC_RC_LAB::AI_Interactive_Explanation_v2"
+  ],
+  "preview_cards": 4,
+  "scope": "어휘 allocate의 연상 삽화 두 컷과 공통 템플릿을 사용했다. 예문과 Part 5·6·7 문항은 공개 미리보기에 맞춰 새로 작성했다.",
+  "vocabulary_illustration_sha256": [
+    "34f19b97acd87d2089768a0860b53a4b4cadf6932a1ad21c735e5a419c8bebb1",
+    "825d13a0fa21769b098e0761e5aed7c71c55ede1208add2a188bd9bd839f3aef"
+  ]
+}
