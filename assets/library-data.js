@@ -1330,6 +1330,172 @@ window.ANKI_LIBRARY = {
       "device_note": "2026-12-03 사용자 실기기 확인. 앱·OS 세부 버전과 시험 시각은 미기록입니다."
     },
     {
+      "id": "toeic-lab-v1.4.2-rc3",
+      "product_id": "toeic-lab",
+      "title": "TOEIC LAB 통합",
+      "subject": "english",
+      "subject_label": "영어·TOEIC",
+      "version": "v1.4.2-RC3",
+      "current": true,
+      "prerelease": true,
+      "release_url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/tag/toeic-lab-v1.4.2-rc3",
+      "published_at": "2026-12-09",
+      "purpose": "어휘·숙어·문법을 익히고 RC Vol.3 Part 5·6·7에서 정답 근거를 연습하는 통합 덱입니다.",
+      "study": "단어 뜻과 함께 쓰이는 표현을 떠올린 뒤, RC에서 보기를 고르고 정답 근거와 오답 해설을 확인하세요.",
+      "update": "Anki를 백업합니다. 별도 RC 덱의 상위 이름을 TOEIC_LAB::05_RC_Vol3로 변경합니다. 기존 노트·노트 유형 업데이트를 허용하고 학습 진행 상태 가져오기와 덱 프리셋 가져오기를 끕니다.",
+      "structure": [
+        "어휘 3,585장 · 숙어·연어 510장 · 부사·문법 127장",
+        "실전 연습 460장",
+        "RC Vol.3 Part 5 300문항 · Part 6 160문항 · Part 7 540문항"
+      ],
+      "qa": {
+        "STATIC": "PASS",
+        "IMPORT": "PASS",
+        "UPDATE": "PASS",
+        "DEVICE": "NOT_TESTED"
+      },
+      "qa_note": "정적 검사와 미디어 참조를 확인했습니다. 원본 QA의 Anki 26.09.5 시험 프로필에서 신규 가져오기와 v1.4.2 최적화판·RC v2.0.0 이관을 검증했습니다. RC 별도 덱이 있는 프로필은 상위 덱 이름을 변경해 시험했습니다.",
+      "device_note": "이 후보판의 데스크톱 앱 UI, 실기기 및 AnkiWeb 동기화는 미확인입니다.",
+      "runtime_devices": {
+        "Desktop": "NOT_TESTED",
+        "iPad": "NOT_TESTED",
+        "iPhone": "NOT_TESTED",
+        "Android": "NOT_TESTED"
+      },
+      "runtime_sync": "NOT_TESTED",
+      "runtime_scope": "v1.4.2-RC3 APKG 실행 및 기기 간 동기화",
+      "download_note": "비공개 릴리스에는 통합 APKG, RC 1,000문항 오프라인 HTML, MASTER·검수 ZIP이 있습니다.",
+      "preview": "previews/toeic-lab/v1.4.2-rc3/index.html",
+      "preview_label": "어휘·Part 5·6·7 체험",
+      "preview_scope": "어휘 카드 삽화 두 컷과 Part 5·6·7 창작 예시 세 문항으로 통합판 템플릿을 체험합니다.",
+      "preview_asset": "TOEIC_LAB_v1.4.2_RC_Vol3_PREVIEW.html",
+      "shots": [
+        {
+          "path": "assets/release-screenshots/toeic-lab-v1.4.2-rc3-vocab.jpg",
+          "caption": "어휘 · 품사·뜻·연상 삽화",
+          "sha256": "43dff17260bd50e02da164e67dd36a934f2d1d3ff7f14e4bcc7da9e0448e3cbc"
+        },
+        {
+          "path": "assets/release-screenshots/toeic-lab-v1.4.2-rc3-rc.jpg",
+          "caption": "RC Part 5 · 선택 결과와 풀이 해설",
+          "sha256": "058a68a1fdc42bae57fd785d01f9f8fc1b9d39029e39be6240a7acc39410a691"
+        }
+      ],
+      "shot_kind": "example",
+      "shot_scope": "어휘 답면과 Part 5 채점 후 해설을 현재 템플릿으로 표시한 브라우저 화면입니다.",
+      "assets": [
+        {
+          "name": "TOEIC_LAB_v1.4.2_RC_Vol3_INTEGRATED.apkg",
+          "size": 396774722,
+          "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/download/toeic-lab-v1.4.2-rc3/TOEIC_LAB_v1.4.2_RC_Vol3_INTEGRATED.apkg",
+          "sha256": "ff2bc9a273c99c58a5ae4486b9b85a321a850fefc94ff848408ccaf2863ddb4c",
+          "kind": "APKG",
+          "blocked": false
+        },
+        {
+          "name": "TOEIC_LAB_v1.4.2_RC_Vol3_PREVIEW.html",
+          "size": 4336963,
+          "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/download/toeic-lab-v1.4.2-rc3/TOEIC_LAB_v1.4.2_RC_Vol3_PREVIEW.html",
+          "sha256": "21684127a6aaf958aeda0c392dfa218b5edfe184cac23223ce61c5b3ba52c2ed",
+          "kind": "원본 HTML 미리보기",
+          "blocked": false
+        },
+        {
+          "name": "TOEIC_LAB_v1.4.2_RC_Vol3_MASTER_QA.zip",
+          "size": 260657508,
+          "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/download/toeic-lab-v1.4.2-rc3/TOEIC_LAB_v1.4.2_RC_Vol3_MASTER_QA.zip",
+          "sha256": "976025d9f1b859e95eb46b0fd3eabafcbbbd95d0eeea9224a92a3a604ad8635f",
+          "kind": "MASTER·검수 ZIP",
+          "blocked": false
+        },
+        {
+          "name": "TOEIC_LAB_v1.4.2-RC3_SHA256SUMS.txt",
+          "size": 316,
+          "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/download/toeic-lab-v1.4.2-rc3/TOEIC_LAB_v1.4.2-RC3_SHA256SUMS.txt",
+          "sha256": "4a0eebb52b7506738740f57d9899e975b956f565a911a788208ad4ded301d49c",
+          "kind": "SHA-256",
+          "blocked": false
+        }
+      ],
+      "blocked": false,
+      "counts": {
+        "notes": 5682,
+        "cards": 5682,
+        "media": 20752,
+        "needs_review": 542
+      },
+      "tracks": {
+        "language": [],
+        "practice": []
+      },
+      "related": [
+        [
+          "toeic-vocabulary-v1.2.0-rc5",
+          "이전판 · TOEIC LAB v1.2.0-RC5"
+        ],
+        [
+          "toeic-rc-vol3-ai-interactive-v2.0.0",
+          "이전판 · TOEIC RC Vol.3 v2.0.0"
+        ]
+      ],
+      "install": {
+        "asset": "TOEIC_LAB_v1.4.2_RC_Vol3_INTEGRATED.apkg",
+        "paths": [
+          {
+            "id": "fresh",
+            "label": "처음 설치",
+            "copy": "통합 APKG를 Anki에서 가져오면 TOEIC_LAB 아래에 학습 덱이 생성됩니다."
+          },
+          {
+            "id": "lab-142",
+            "label": "TOEIC LAB v1.4.2",
+            "copy": "컬렉션을 백업한 뒤 같은 프로필에 통합 APKG를 가져옵니다. 기존 노트와 노트 유형 업데이트는 허용하고 진행 상태와 덱 프리셋 가져오기는 끕니다."
+          },
+          {
+            "id": "rc-vol3",
+            "label": "별도 RC Vol.3 v2.0.0 사용 중",
+            "copy": "Anki를 백업합니다. 별도 RC 덱의 상위 이름을 TOEIC_LAB::05_RC_Vol3로 변경합니다. 기존 노트·노트 유형 업데이트를 허용하고 학습 진행 상태 가져오기와 덱 프리셋 가져오기를 끕니다.",
+            "scope": "대상 경로가 이미 있다면 가져오기 전에 기존 카드가 들어 있는 TEST·PART를 확인하세요."
+          },
+          {
+            "id": "legacy-lab",
+            "label": "이전 TOEIC LAB v1.2.0-RC5",
+            "copy": "컬렉션을 백업한 뒤 시험 프로필에서 중복과 복습 일정 보존을 확인하고 통합판을 적용하세요.",
+            "scope": "v1.2.0-RC5에서의 직접 업데이트는 미확인입니다."
+          }
+        ]
+      },
+      "learner": {
+        "version": "v1.4.2-RC3",
+        "reviewed_at": "2026-12-09",
+        "steps": [
+          {
+            "title": "어휘·숙어·문법",
+            "text": "단어 뜻이나 문법 조건을 먼저 떠올린 다음 예문과 결합 표현을 확인하세요."
+          },
+          {
+            "title": "RC Part 5·6·7",
+            "text": "어법 또는 지문에서 근거를 찾고, 보기 선택 후 정답과 오답별 해설을 비교하세요."
+          }
+        ],
+        "change_title": "이번 통합",
+        "changes": [
+          "기존 TOEIC LAB 4,682장에 RC Vol.3 1,000문항을 추가했습니다.",
+          "보기 선택 후 문제·보기 위치를 유지하고 정오답·정답 근거·보기별 오답 이유를 표시합니다."
+        ],
+        "issues": [
+          {
+            "title": "RC 542문항 추가 검토",
+            "kind": "원문과 해설 재검토",
+            "impact": "Part 5 48문항, Part 6 17문항, Part 7 477문항에 검토 태그를 붙였습니다.",
+            "workaround": "Anki 찾아보기에서 tag:toeic_rc_vol3::review_pending으로 확인하세요.",
+            "status": "검토 대기"
+          }
+        ],
+        "source": "https://github.com/dlquffhqnxj/anki-deck-project/blob/main/10_subjects/english/toeic-lab/OPERATING_STANDARD.md"
+      }
+    },
+    {
       "learner": {
         "version": "v1.2.0-RC5",
         "reviewed_at": "2026-10-02",
@@ -1370,13 +1536,13 @@ window.ANKI_LIBRARY = {
       "subject": "english",
       "subject_label": "영어·TOEIC",
       "version": "v1.2.0-RC5",
-      "current": true,
+      "current": false,
       "prerelease": true,
       "release_url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/tag/TOEIC_LAB_v1.2.0-RC5_Vocabulary",
       "published_at": "2026-09-30T09:57:28Z",
       "purpose": "정답뿐 아니라 예문·해석·출제 표현·연상 단서를 함께 회상합니다.",
       "study": "단어 뜻을 맞힌 뒤 예문 속 결합 표현까지 말할 수 있는지 확인합니다.",
-      "update": "기존 버전 위 업데이트 PASS 기록을 유지합니다. 사용자도 업데이트한 덱의 학습 기록 보존을 확인했습니다. 새 프로필 가져오기는 사용자 확인 PASS입니다.",
+      "update": "현행 TOEIC LAB 통합판의 설치·업데이트 안내를 확인하세요.",
       "structure": [
         "단어",
         "숙어",
@@ -1446,7 +1612,13 @@ window.ANKI_LIBRARY = {
         "practice": []
       },
       "runtime_sync": "PASS",
-      "runtime_reported_at": "2026-12-03"
+      "runtime_reported_at": "2026-12-03",
+      "related": [
+        [
+          "toeic-lab-v1.4.2-rc3",
+          "현행판 · TOEIC LAB 통합 v1.4.2-RC3"
+        ]
+      ]
     },
     {
       "learner": {
@@ -1484,18 +1656,18 @@ window.ANKI_LIBRARY = {
       },
       "qa_reported_at": "2026-10-02",
       "id": "toeic-rc-vol3-ai-interactive-v2.0.0",
-      "product_id": "toeic-rc",
+      "product_id": "toeic-lab",
       "title": "TOEIC RC Vol.3",
       "subject": "english",
       "subject_label": "영어·TOEIC",
       "version": "v2.0.0",
-      "current": true,
+      "current": false,
       "prerelease": true,
       "release_url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/tag/TOEIC_RC_Vol3_AI_Interactive",
       "published_at": "2026-09-22T00:41:22Z",
       "purpose": "문제를 풀고 정답·번역·해설을 확인하는 TOEIC 독해 연습입니다.",
       "study": "선택지를 고른 뒤 정답 근거와 오답 해설을 확인합니다.",
-      "update": "컬렉션을 백업하고 같은 제품의 업데이트 안내에 따라 적용합니다.",
+      "update": "현행 TOEIC LAB 통합판의 설치·업데이트 안내를 확인하세요.",
       "structure": [
         "PART 5 · PART 6 · PART 7"
       ],
@@ -1542,7 +1714,7 @@ window.ANKI_LIBRARY = {
           "name": "TOEIC_RC_Vol3_AI_Interactive_v2.0.0_PREVIEW.zip",
           "size": 11454,
           "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/download/TOEIC_RC_Vol3_AI_Interactive/TOEIC_RC_Vol3_AI_Interactive_v2.0.0_PREVIEW.zip",
-          "sha256": "34f8f7c5ef1ac4bb39f415b4b2cd9cf762a770c202368db725f62a795e9185fe",
+          "sha256": "98db6b84b75073c2192cfffdc1443a75513abf144e324db8afea186449678bf9",
           "kind": "미리보기",
           "blocked": false
         },
@@ -1561,7 +1733,14 @@ window.ANKI_LIBRARY = {
         "practice": []
       },
       "runtime_sync": "PASS",
-      "runtime_reported_at": "2026-12-03"
+      "runtime_reported_at": "2026-12-03",
+      "related": [
+        [
+          "toeic-lab-v1.4.2-rc3",
+          "현행판 · TOEIC LAB 통합 v1.4.2-RC3"
+        ]
+      ],
+      "previous_product_id": "toeic-rc"
     },
     {
       "id": "electrical-engineer-integrated-v2.0.4",

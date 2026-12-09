@@ -1,5 +1,5 @@
 /* Original questions for the browser-based study experience. */
-const toeicReadingDeck = {id: 'toeic-rc-vol3-ai-interactive-v2.0.0', name: 'TOEIC RC Vol.3'};
+const toeicDeck = {id: 'toeic-lab-v1.4.2-rc3', name: 'TOEIC LAB 통합'};
 
 window.STUDY_COURSES = [
   {
@@ -14,7 +14,7 @@ window.STUDY_COURSES = [
     name: 'TOEIC',
     language: 'en',
     version: 'design-toeic-1',
-    relatedDeck: {id: 'toeic-vocabulary-v1.2.0-rc5', name: 'TOEIC LAB'},
+    relatedDeck: toeicDeck,
     reasons: {
       unknown: '아직 모르겠음',
       meaning: '어휘 뜻을 몰랐음',
@@ -34,7 +34,7 @@ window.STUDY_COURSES = [
           example: 'The instructions are clear. / Please explain them clearly.',
           translation: '안내문이 명확합니다. / 명확하게 설명해 주세요.',
           source: ['Cambridge Grammar · 형용사 위치', 'https://dictionary.cambridge.org/grammar/british-grammar/adjective-phrases-position'],
-          deck: toeicReadingDeck,
+          deck: toeicDeck,
         },
       },
       {
@@ -50,7 +50,7 @@ window.STUDY_COURSES = [
             ['Cambridge Grammar · because와 because of', 'https://dictionary.cambridge.org/grammar/british-grammar/because-because-of'],
             ['Cambridge Grammar · despite', 'https://dictionary.cambridge.org/grammar/british-grammar/in-spite-of-and-despite'],
           ],
-          deck: toeicReadingDeck,
+          deck: toeicDeck,
         },
       },
       {

@@ -45,6 +45,7 @@ JLPT Kanji LAB 2136의 후속판은 일본어 종합공부입니다. [일본어 
 
 | 공개 표본 | 출처와 범위 |
 | --- | --- |
+| [TOEIC LAB 통합 v1.4.2-RC3](preview.html?id=toeic-lab-v1.4.2-rc3) | 어휘 1장과 Part 5·6·7 미리보기. TOEIC LAB과 RC Vol.3는 통합판 상세의 이전판 링크에서 확인할 수 있습니다. |
 | [일본어 종합공부 v2.8.4](preview.html?id=japanese-study-v2.8.4) | 「議論」의 새 단어 읽기 앞면, 삽화·용례와 합성 발음을 체험할 수 있습니다. |
 | [일본어 종합공부 v1.13.0-RC5](preview.html?id=japanese-study-v1.13.0-rc5) | 단어 읽기 카드의 앞·뒷면과 합성 발음을 체험할 수 있습니다. |
 | [한자혁명 v1.10.0-RC1](https://dlquffhqnxj.github.io/anki-deck-site/preview.html?id=kanji-revolution-v1.10.0-rc1) | 원본 76장 중 단어 읽기·5파트 실전·보충을 포함한 8장이 열립니다. |
