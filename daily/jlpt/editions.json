@@ -38,5 +38,35 @@
     "sha256": "59a70a4c9d806c65d28aa8771d556b3f1ce607517199c3b75c9564006a20a78f",
     "questions": 300,
     "release": "daily-jlpt-20261204-v1.8.0-r1"
+  },
+  {
+    "id": "2026-12-05",
+    "date": "2026-12-05",
+    "version": "v1.3.0",
+    "revision": "r1",
+    "file": "editions/2026-12-05-r1.json",
+    "sha256": "3b6de9e99881b1613bbe2cf462998e41efd6b1eaed47304a65359d037b8a0acf",
+    "questions": 300,
+    "release": "daily-jlpt-20261205-web-source-v1.9.0-r1"
+  },
+  {
+    "id": "2026-12-06",
+    "date": "2026-12-06",
+    "version": "v1.3.0",
+    "revision": "r1",
+    "file": "editions/2026-12-06-r1.json",
+    "sha256": "67ea17b508430b7d4574be3ce3fadc87a25eba7154625aab80a003ed7f935f90",
+    "questions": 300,
+    "release": "daily-jlpt-20261206-v1.8.1-r1"
+  },
+  {
+    "id": "2026-12-07",
+    "date": "2026-12-07",
+    "version": "v1.3.0",
+    "revision": "r1",
+    "file": "editions/2026-12-07-r1.json",
+    "sha256": "058ed49c5d8cf37bd4356633a63bba0471db9ce97f448668e625796cbf3d0a18",
+    "questions": 300,
+    "release": "daily-jlpt-20261207-v1.8.2-r1"
   }
 ]
