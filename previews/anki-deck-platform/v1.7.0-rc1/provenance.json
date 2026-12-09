@@ -1,0 +1,7 @@
+{
+  "platform": "v1.7.0-RC1",
+  "RULE-06": "v1.7.0",
+  "RULE-07": "v1.3.0",
+  "base_preview": "previews/toeic-lab/v1.4.2-rc3/index.html",
+  "scope": "TOEIC 공개용 Part 5·6·7 창작 표본에 새 플랫폼 버전 표기를 표시한다."
+}

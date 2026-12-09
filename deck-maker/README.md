@@ -2,6 +2,10 @@
 
 같은 주소에서 노트를 모으고, 수정한 노트와 새 노트를 확인한 뒤 누적 APKG를 만듭니다. 첫 화면에서 **혼동 표현 10쌍 열기**를 누르면 20개의 일본어 예문으로 만든 10장을 직접 편집하거나 Anki용으로 제작할 수 있습니다. [제작기 열기](https://dlquffhqnxj.github.io/anki-deck-site/deck-maker/) · [10장 바로 풀기](https://dlquffhqnxj.github.io/anki-deck-site/deck-maker/contrast/) · [버전 이력](CHANGELOG.md)
 
+## 현행 공통 제작 플랫폼
+
+v1.7.0-RC1은 TOEIC RC의 보기·지문 근거·오답 해설과 기록 이관을 제작 모델로 다룹니다. [운영 기준 열기](https://dlquffhqnxj.github.io/anki-deck-site/deck-maker/?view=rules) · [공통 플랫폼 체험](https://dlquffhqnxj.github.io/anki-deck-site/preview.html?id=anki-deck-platform-v1.7.0-rc1) · [지원 ZIP](https://github.com/dlquffhqnxj/anki-deck-project/releases/tag/Anki_Deck_Platform_v1.7.0-RC1)
+
 ## RULE-06 v1.3.0 적용 기록
 
 새 후보는 `RUN.json`과 `manifest.json`에 운영 기준 날짜와 SHA-256, 제작 모델, 카드 UI와 템플릿 해시, 기능별 포함 여부·기본값, 파트별 수량 및 검수 결과를 기록합니다. 검증 탭에서 실제 앱·기기 검사 결과를 입력하면 두 기록과 `QA.json`이 함께 갱신됩니다. 이전 후보는 제작 당시의 기록과 파일로 다시 열 수 있습니다.

@@ -52,6 +52,7 @@ JLPT Kanji LAB 2136의 후속판은 일본어 종합공부입니다. [일본어 
 | 한자혁명 v1.7.1-RC1 | 릴리스 HTML에서 한자 학습 1장과 실전 3장을 선별했습니다. 학습 표본에는 교재 그림과 원문을 제외했습니다. |
 | 일본어 동사 활용 LAB v1.0.0-preview.1 | 릴리스 HTML에서 동사 분류·활용 변환·문장 적용·오답 교정 5장을 골랐습니다. |
 | JLPT 한자 N5 v1.3.0-preview.1 | 릴리스 HTML에서 한자 인식·쓰기·대표어 읽기 6장을 골랐습니다. |
+| [공통 제작 플랫폼 v1.7.0-RC1](https://dlquffhqnxj.github.io/anki-deck-site/preview.html?id=anki-deck-platform-v1.7.0-rc1) | RULE-06 v1.7.0·RULE-07 v1.3.0과 TOEIC RC Part 5·6·7의 선택·해설, 덱 이관 흐름을 확인합니다. |
 | [공통 제작 플랫폼 v1.4.0-RC1](https://dlquffhqnxj.github.io/anki-deck-site/preview.html?id=anki-deck-platform-v1.4.0-rc1) | 원본 23장 중 8장으로 진단·보충·7일 재시험과 음성·필기를 체험합니다. |
 | 공통 제작 플랫폼 v1.3.0 | 플랫폼 HTML에서 각 파트 1장씩 골라 학습 설정·내 기록·즉시 채점·오답 필터를 보여 줍니다. |
 | JLPT Kanji LAB v1.8.1-RC1, v1.8.2-RC1, v1.9.2-RC1 | 릴리스 본문의 실제 브라우저 캡처와 사이트용 학습 예시를 각각 제공합니다. |

@@ -2,6 +2,11 @@
 
 [제작기 열기](https://dlquffhqnxj.github.io/anki-deck-site/deck-maker/)
 
+## v0.14.0 · 2026-12-10
+
+- 운영 기준 탭에서 공통 제작 플랫폼 v1.7.0-RC1, RULE-06 v1.7.0과 RULE-07 v1.3.0을 열 수 있습니다.
+- TOEIC RC Part 5·6·7 조작형 표본과 별도 RC 덱의 학습 기록 이관 방법을 연결했습니다. [공통 플랫폼 미리보기](https://dlquffhqnxj.github.io/anki-deck-site/preview.html?id=anki-deck-platform-v1.7.0-rc1)
+
 ## v0.13.0 · 2026-12-03
 
 - 공통 UI는 2026-11-19의 RULE-06 v1.3.0을 적용합니다. 실행 기록과 manifest에 2026-12-03 보완 기준, 비교 버전, 전체 노트·카드, 이번 적용 수량과 급수별 카드 수를 기록합니다.

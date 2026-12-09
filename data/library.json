@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "site_version": "1.3.1",
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-12-10",
   "source_repository": "dlquffhqnxj/anki-deck-project",
   "source_commit": "d53921bd7c2b84722fc0058dc3fdb15ca94b18ac",
   "decks": [
@@ -2222,9 +2222,99 @@
       "runtime_reported_at": "2026-12-03"
     },
     {
+      "id": "anki-deck-platform-v1.7.0-rc1",
+      "product_id": "anki-deck-platform",
+      "title": "Anki 공통 제작 플랫폼",
       "subject": "tools",
       "subject_label": "제작 플랫폼",
+      "version": "v1.7.0-RC1",
+      "classification": "platform",
       "current": true,
+      "blocked": false,
+      "prerelease": true,
+      "published_at": "2026-12-10",
+      "release_url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/tag/Anki_Deck_Platform_v1.7.0-RC1",
+      "purpose": "TOEIC RC의 Part 5·6·7 선택·해설과 덱 이관 절차를 공통 제작 모델로 제공합니다.",
+      "structure": [
+        "RULE-06 v1.7.0 · RULE-07 v1.3.0 · 모델·모듈 레지스트리",
+        "TOEIC RC 선택 결과·지문 근거·오답 이유와 학습 기록 이관",
+        "일본어 종합공부·TOEIC 그림 어휘 및 공통 학습 도구는 전체 플랫폼 HTML에서 체험"
+      ],
+      "study": "Part 5·6·7 중 하나를 고르고 답을 선택해 보세요. 카드 하단에서 적용 버전도 확인할 수 있습니다.",
+      "update": "기존 덱을 백업하고 제작 계획에서 이관 경로를 확정합니다. 별도 RC 상위 덱을 TOEIC_LAB::05_RC_Vol3로 변경하고 학습 진행 상태 가져오기를 끕니다.",
+      "preview": "previews/anki-deck-platform/v1.7.0-rc1/index.html",
+      "preview_label": "TOEIC RC Part 5·6·7 체험",
+      "preview_scope": "새 플랫폼 기준을 적용한 TOEIC RC 공개용 예시 3문항입니다.",
+      "preview_asset": "Anki_Deck_Platform_PREVIEW_v1.7.0-RC1.html",
+      "shots": [
+        {
+          "path": "assets/release-screenshots/anki-platform-v1.7.0-rc1-front.jpg",
+          "caption": "앞면 · 문제와 보기",
+          "sha256": "a178d0746ce54d2aecbee9165930ea018c2d63707364a130dec2c4fc6fb48d04"
+        },
+        {
+          "path": "assets/release-screenshots/anki-platform-v1.7.0-rc1-answer.jpg",
+          "caption": "채점 후 · 선택한 오답과 정답 근거",
+          "sha256": "7d8110badcc1bbfdee5729bbb70ad7088cd38d00fdc98b4f3a05d179d6346cec"
+        }
+      ],
+      "shot_kind": "example",
+      "shot_scope": "공개 창작 표본에서 보기와 채점 후 해설을 캡처했습니다.",
+      "related": [
+        [
+          "anki-deck-platform-v1.4.0-rc1",
+          "이전 플랫폼 v1.4.0-RC1 · 진단·보충 체험"
+        ],
+        [
+          "toeic-lab-v1.4.2-rc3",
+          "참조 덱 · TOEIC LAB 통합 v1.4.2-RC3"
+        ]
+      ],
+      "qa": {
+        "STATIC": "PASS",
+        "IMPORT": "NOT_APPLICABLE",
+        "UPDATE": "NOT_APPLICABLE",
+        "DEVICE": "NOT_TESTED"
+      },
+      "qa_note": "RC 모델 계획과 참조 APKG를 검사했고, 375px·1280px와 오프라인 HTML에서 채점·답면·버전 표기를 확인했습니다. Anki 가져오기·업데이트 검수는 각 제품 릴리스를 따릅니다.",
+      "device_note": "이 플랫폼 후보의 실기기와 AnkiWeb 동기화는 미확인입니다.",
+      "download_note": "독립 플랫폼 HTML, 예제·모델·운영 기준과 검사 도구가 포함된 지원 ZIP을 제공합니다.",
+      "qa_source": "공통 플랫폼 RC1 QA",
+      "counts": {},
+      "tracks": {
+        "production": []
+      },
+      "assets": [
+        {
+          "name": "Anki_Deck_Platform_PREVIEW_v1.7.0-RC1.html",
+          "size": 11325415,
+          "sha256": "3fd0850148c0f966c9ed714fc97eac86cc1c69f90d5ff89c350b6b8df09249cf",
+          "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/download/Anki_Deck_Platform_v1.7.0-RC1/Anki_Deck_Platform_PREVIEW_v1.7.0-RC1.html",
+          "kind": "미리보기 HTML",
+          "blocked": false
+        },
+        {
+          "name": "Anki_Deck_Platform_v1.7.0-RC1_SUPPORT.zip",
+          "size": 88214432,
+          "sha256": "06840827e83e52680a209dc481edf1e8fe33c13b55e85768460840f787302509",
+          "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/download/Anki_Deck_Platform_v1.7.0-RC1/Anki_Deck_Platform_v1.7.0-RC1_SUPPORT.zip",
+          "kind": "지원 ZIP",
+          "blocked": false
+        },
+        {
+          "name": "Anki_Deck_Platform_v1.7.0-RC1_SHA256SUMS.txt",
+          "size": 217,
+          "sha256": "3ee9ff7652ec198617a5cf92793b29d3419cabe1db26cf832cdafcd01562e36e",
+          "url": "https://github.com/dlquffhqnxj/anki-deck-project/releases/download/Anki_Deck_Platform_v1.7.0-RC1/Anki_Deck_Platform_v1.7.0-RC1_SHA256SUMS.txt",
+          "kind": "SHA-256 목록",
+          "blocked": false
+        }
+      ]
+    },
+    {
+      "subject": "tools",
+      "subject_label": "제작 플랫폼",
+      "current": false,
       "blocked": false,
       "counts": {},
       "shots": [
@@ -2252,6 +2342,10 @@
       "study": "카드의 ‘시작 진단’에서 약식·정밀을 선택하세요. 진단과 재시험 일정은 학습한 기기에 저장됩니다.",
       "update": "덱 MASTER의 개념과 문제은행을 플랫폼 모듈에 연결하고 같은 설정을 APKG와 HTML에 적용한 뒤 제품별로 가져오기를 시험합니다.",
       "related": [
+        [
+          "anki-deck-platform-v1.7.0-rc1",
+          "현행 제작 플랫폼 v1.7.0-RC1"
+        ],
         [
           "anki-deck-platform-v1.3.0",
           "이전 제작 플랫폼 v1.3.0"
