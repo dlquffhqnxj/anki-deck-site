@@ -39,6 +39,8 @@
 
 ## 버전별 미리보기
 
+JLPT Kanji LAB 2136의 후속판은 일본어 종합공부입니다. [일본어 종합공부 상세의 이전판](deck.html?id=japanese-study-v2.8.4#previous-versions)에서 각 릴리스의 미리보기와 배포 파일을 확인할 수 있습니다.
+
 | 공개 표본 | 출처와 범위 |
 | --- | --- |
 | [일본어 종합공부 v2.8.4](preview.html?id=japanese-study-v2.8.4) | 「議論」의 새 단어 읽기 앞면, 삽화·용례와 합성 발음을 체험할 수 있습니다. |
@@ -59,7 +61,7 @@
 
 GitHub Pages는 `.github/workflows/pages.yml`에서 main 변경을 게시합니다. 사이트 파일은 저장소 루트에 있으며 상대 경로를 사용합니다.
 
-릴리스 목록과 자산은 제작 저장소의 공개 게시 상태와 대조한 스냅샷입니다. 일본어 종합공부 v2.8.4 등록 기준 커밋은 `6912d419a748790efb0e634d751952cc750ae96b`입니다. 릴리스가 바뀌면 `data/library.json`과 브라우저용 `assets/library-data.js`를 함께 갱신합니다. Pages는 게시 전에 `python3 scripts/check_catalog.py`로 두 파일의 일치와 상세·미리보기·다운로드 경로를 검사합니다. 비공개 제작 저장소의 Check release library and previews 워크플로는 게시된 카탈로그를 실제 GitHub 릴리스와 대조합니다.
+릴리스 목록과 자산은 제작 저장소의 공개 게시 상태와 대조한 스냅샷입니다. 일본어 종합공부와 JLPT Kanji LAB 2136의 통합 관리 기준 커밋은 `229fdc5516acb47aba4360f9be594e147ab87a30`입니다. 릴리스가 바뀌면 `data/library.json`과 브라우저용 `assets/library-data.js`를 함께 갱신합니다. Pages는 게시 전에 `python3 scripts/check_catalog.py`로 두 파일의 일치와 상세·미리보기·다운로드 경로를 검사합니다. 비공개 제작 저장소의 Check release library and previews 워크플로는 게시된 카탈로그를 실제 GitHub 릴리스와 대조합니다.
 
 공개 저장소에는 HTML, CSS, JavaScript, 카탈로그와 대표 이미지를 둡니다. 기존 미리보기의 출처와 표본을 해당 경로의 `provenance.json`에서 확인할 수 있습니다.
 

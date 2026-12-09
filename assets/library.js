@@ -19,12 +19,12 @@
   const hasInteractivePreview = d => Boolean(d.preview || d.sample);
   const isApkg = asset => asset.name.toLowerCase().endsWith('.apkg');
   const apkgFiles = d => d.assets.filter(asset => isApkg(asset) && !asset.blocked);
-  const kanjiProducts = ['jlpt-kanji-lab', 'kanji-revolution'];
+  const kanjiProducts = ['japanese-study', 'kanji-revolution'];
   const subjectStudyRoutes = [
     {
       subject: 'japanese', name: '일본어', practice: 'study.html',
       method: '단어와 문법을 문장 속에서 떠올려 보세요. 한자는 뜻·읽기를 익히고, 닮은 글자는 구별되는 획과 예문을 확인하세요.',
-      products: ['japanese-study', 'jlpt-vocabulary-grammar-lab', ...kanjiProducts],
+      products: ['japanese-study', 'jlpt-vocabulary-grammar-lab', 'kanji-revolution'],
     },
     {
       subject: 'english', name: '영어·TOEIC', practice: 'study.html?subject=toeic',
@@ -38,15 +38,15 @@
     },
   ];
   const learningGuides = {
-    'jlpt-kanji-lab': {
-      goal: '한자의 뜻과 읽기를 익히고 싶어요',
-      start: '공부 중인 급수의 한자 인식 카드부터 풀고, 획순과 대표어를 확인하세요.',
+    'japanese-study': {
+      goal: 'JLPT N5~N1 한자·어휘·문법과 실전문제를 한 덱에서 공부하고 싶어요',
+      start: '공부 중인 급수의 한자 읽기·쓰기와 대표어를 익힌 뒤 단원 문법과 실전문제로 넘어가세요.',
       next: {product: 'kanji-revolution', when: '뜻·읽기를 익힌 뒤 닮은 한자나 문장 속 쓰임이 헷갈릴 때'}
     },
     'kanji-revolution': {
       goal: '비슷한 한자와 문장 속 쓰임이 헷갈려요',
       start: '3문항 체험에서 읽기·모양·활용 중 헷갈린 유형을 찾아 그 유형부터 연습하세요.',
-      next: {product: 'jlpt-kanji-lab', when: '한 글자의 뜻·읽기나 획순부터 익히고 싶을 때'}
+      next: {product: 'japanese-study', when: '한 글자의 뜻·읽기나 획순부터 익히고 싶을 때'}
     },
     'jlpt-vocabulary-grammar-lab': {
       goal: 'JLPT 단어와 문법을 문장 속에서 떠올리고 싶어요',
@@ -120,8 +120,16 @@
     return asset ? external(asset.url, '원본 HTML 다운로드 · 권한 필요', 'button') : '';
   }
   function relatedVersions(d) {
-    if (!d.related?.length) return '';
-    return `<nav class="related-versions" aria-label="관련 버전">${d.related.map(([id, label]) => `<a class="text-link" href="${detailUrl({id})}">${esc(label)}</a>`).join('')}</nav>`;
+    const isJapaneseStudy = d.product_id === 'japanese-study';
+    const label = isJapaneseStudy ? (d.current ? '이전판' : '현행판') : '관련 버전';
+    const related = isJapaneseStudy
+      ? data.decks.filter(deck => deck.product_id === d.product_id && deck.current !== d.current)
+        .map(deck => [deck.id, `${deck.title} ${deck.version}`])
+      : d.related;
+    if (!related?.length) return '';
+    const heading = isJapaneseStudy ? `<strong>${label}</strong>` : '';
+    const anchor = isJapaneseStudy && d.current ? ' id="previous-versions"' : '';
+    return `<nav class="related-versions"${anchor} aria-label="${label}">${heading}${related.map(([id, title]) => `<a class="text-link" href="${detailUrl({id})}">${esc(title)}</a>`).join('')}</nav>`;
   }
   function subjectStudyGuide(current) {
     const open = ['#study-guide', '#kanji-guide'].includes(location.hash);
@@ -217,6 +225,8 @@
     const aliases = {english:'영어 토익', japanese:'일본어 JLPT', 'electrical-engineer':'전기기사 자격증'};
     const searchable = current.map(d => [
       d.title, d.version, d.subject_label, d.purpose, aliases[d.subject], learningGuides[d.product_id]?.goal, ...d.structure,
+      ...data.decks.filter(previous => previous.previous_product_id && previous.product_id === d.product_id)
+        .map(previous => previous.title),
       ...Object.entries(d.tracks || {}).flatMap(([topic, grades]) => [topics[topic], ...grades])
     ].join(' ').toLowerCase());
     function applyFilters() {

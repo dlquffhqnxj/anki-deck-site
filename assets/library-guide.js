@@ -55,7 +55,10 @@
     const requested = decks.find(deck => deck.id === params.get('id'));
     const startingFlow = params.get('flow') || location.hash.slice(1);
     const initialFlow = Object.hasOwn(flows, startingFlow) ? startingFlow : 'install';
-    const activeDeck = available.find(d => d.id === requested?.id || d.product_id === requested?.product_id);
+    const archivedDeck = requested?.previous_product_id && !requested.current && !requested.blocked && installFiles(requested).length
+      ? requested : null;
+    if (archivedDeck) available.push(archivedDeck);
+    const activeDeck = archivedDeck || available.find(d => d.id === requested?.id || d.product_id === requested?.product_id);
     const requestedVersion = requested && requested.id !== activeDeck?.id ? requested.version.match(/^v\d+\.\d+\.\d+/)?.[0] : '';
     const state = {
       flow: initialFlow,
