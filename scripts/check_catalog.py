@@ -37,7 +37,7 @@ def check():
 
     releases = set()
     ids = set()
-    current_products = set()
+    current_products = {}
     predecessor_products = {deck['previous_product_id'] for deck in index['decks'] if deck.get('previous_product_id')}
     for deck in index['decks']:
         name = deck['id']
@@ -60,7 +60,7 @@ def check():
         if deck['current']:
             if product in current_products or product in predecessor_products or deck.get('previous_product_id'):
                 errors.append(prefix + 'multiple current decks or predecessor listed as current')
-            current_products.add(product)
+            current_products[product] = deck
         assets = {a['name']: a for a in deck['assets']}
         if len(assets) != len(deck['assets']):
             errors.append(prefix + 'duplicate asset name')
@@ -119,6 +119,23 @@ def check():
     for deck in index['decks']:
         if deck.get('previous_product_id') and deck['product_id'] not in current_products:
             errors.append(deck['id'] + ': predecessor has no current deck')
+    collection_ids = set()
+    grouped_products = set()
+    for collection in index.get('collections', []):
+        name = collection['id']
+        if not IDENTIFIER.fullmatch(name) or name in collection_ids or not collection['title'].strip():
+            errors.append(f'{name}: invalid or duplicate collection')
+        collection_ids.add(name)
+        subjects = set()
+        for topic in collection['topics']:
+            product = topic['product_id']
+            if product not in current_products or product in grouped_products or not topic['label'].strip():
+                errors.append(f'{name}: invalid or duplicate collection topic {product}')
+            else:
+                subjects.add(current_products[product]['subject'])
+            grouped_products.add(product)
+        if len(subjects) != 1:
+            errors.append(f'{name}: a collection must contain current decks for one subject')
     return errors, len(releases)
 
 

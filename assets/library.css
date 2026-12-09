@@ -359,6 +359,8 @@ main:focus { outline: none; }
 .card-links { margin-left: auto; }
 .card-links .button, .card-action { font-size: .85rem; }
 .card-action { display: inline-flex; min-height: 44px; align-items: center; }
+.collection-topics { margin: 10px 0 0; padding: 0; list-style: none; }
+.collection-topics a { display: flex; align-items: center; min-height: 44px; border-top: 1px solid var(--line); font-size: .92rem; }
 
 .shot-switch { display: none; }
 .shot-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; padding: 0 14px 13px; }
@@ -475,6 +477,10 @@ thead th { background: var(--soft); color: var(--ink); font-weight: 750; }
 .release-row h3 .version { margin: 3px; }
 .release-links { flex-shrink: 0; padding-top: 3px; }
 .release-links .text-link { padding: 6px; font-size: .9rem; }
+.collection-topic { scroll-margin-top: 5rem; }
+.collection-topic:target { background: var(--accent-bg); }
+.collection-topic h2 { font-size: 1.16rem; }
+.topic-deck-title { margin: 3px 0 6px; color: var(--muted); font-size: .85rem; }
 .release-changes ul { padding-left: 1.35em; margin: 8px 0 0; }
 .release-changes li + li { margin-top: 5px; }
 .release-changes .scope { margin-top: 6px; }
