@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>일본어 종합공부 v2.8.4 카드 미리보기</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f0f1e8;
+      --paper: #fffdfa;
+      --box: #f7f7f6;
+      --ink: #20251f;
+      --muted: #4d5b50;
+      --line: #c4c7b8;
+      --accent: #28594b;
+      font: 16px/1.5 system-ui, "Noto Sans CJK KR", sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --page: #181c19;
+        --paper: #242925;
+        --box: #2d342f;
+        --ink: #edf1eb;
+        --muted: #b7c3ba;
+        --line: #5a675e;
+        --accent: #abd6bd;
+      }
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; color: var(--ink); background: var(--page); }
+    main { width: min(100%, 780px); margin: auto; padding: 20px; }
+    .controls, .labels, .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .controls { margin: 0 0 12px; }
+    button {
+      min-height: 44px;
+      padding: 8px 13px;
+      color: var(--accent);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .card { display: grid; gap: 18px; padding: 22px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; }
+    .labels span { border: 1px solid var(--line); border-radius: 20px; padding: 3px 8px; font-size: .83rem; }
+    .labels span:first-child { color: var(--accent); font-weight: 700; }
+    .question {
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      gap: 8px;
+      min-height: 218px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      text-align: center;
+    }
+    .question p { margin: 0; color: var(--muted); }
+    .word { margin: 0; font-size: clamp(2.4rem, 9vw, 4rem); line-height: 1.2; }
+    .answer-grid { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr); gap: 14px 20px; align-items: center; }
+    .answer-grid img { width: 100%; max-width: 320px; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+    .answer-info { min-width: 0; }
+    .answer-info .word { font-size: clamp(2rem, 8vw, 3.1rem); }
+    .reading { margin: 4px 0 10px; color: var(--accent); font-size: 1.3rem; }
+    .meaning { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; }
+    .part-of-speech { padding: 2px 7px; border: 1px solid var(--line); border-radius: 5px; font-size: .84rem; }
+    .example, details { padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--box); }
+    .example { margin-top: 16px; }
+    .example h3 { margin: 0 0 7px; color: var(--accent); font-size: .9rem; }
+    .example p, details p { margin: 6px 0 0; overflow-wrap: anywhere; }
+    rt { font-size: .62em; }
+    details { margin-top: 10px; }
+    summary { cursor: pointer; }
+    .meta { color: var(--muted); font-size: .78rem; }
+    .meta p { margin: 0; }
+    .attribution { margin: 12px 0 0; color: var(--muted); font-size: .75rem; }
+    .attribution a { color: var(--accent); }
+    @media (max-width: 480px) {
+      main { padding: 12px; }
+      .card { gap: 14px; padding: 15px; }
+      .question { min-height: 170px; }
+      .answer-grid { grid-template-columns: 1fr; }
+      .answer-info { grid-row: 1; }
+      .answer-grid img { max-width: 275px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="controls" aria-label="카드 면" role="group">
+      <button type="button" id="show-front" aria-controls="front" aria-pressed="true">앞면</button>
+      <button type="button" id="show-back" aria-controls="back" aria-pressed="false">정답 보기</button>
+    </div>
+    <article class="card">
+      <header class="labels" aria-label="카드 분류">
+        <span>일본어 종합공부</span><span>대표어 읽기</span><span>N3 · 학습용</span>
+      </header>
+      <section id="front" class="question" aria-label="단어 읽기 문제">
+        <p>이 단어의 읽기를 떠올려 보세요</p>
+        <h1 class="word" lang="ja">議論</h1>
+      </section>
+      <section id="back" hidden aria-label="정답과 용례">
+        <div class="answer-grid">
+          <img src="giron.jpg" alt="회의에서 예산에 관해 토론하는 사람들" width="480" height="480">
+          <div class="answer-info">
+            <h2 class="word" lang="ja">議論</h2>
+            <p class="reading" lang="ja">ぎろん</p>
+            <p class="meaning"><span class="part-of-speech">명사</span><strong>의논</strong></p>
+            <button id="pronounce" type="button">합성 발음 듣기</button>
+            <audio id="pronunciation" src="giron.mp3" preload="none"></audio>
+            <p id="audio-status" role="status" hidden></p>
+          </div>
+        </div>
+        <section class="example" aria-labelledby="example-heading">
+          <h3 id="example-heading">짧은 용례</h3>
+          <p lang="ja"><ruby>会議<rt>かいぎ</rt></ruby>で<ruby>予算<rt>よさん</rt></ruby>について<ruby>議論<rt>ぎろん</rt></ruby>した。</p>
+          <p>회의에서 예산에 관해 토론했다.</p>
+        </section>
+        <details>
+          <summary>헷갈리는 표현</summary>
+          <p><strong lang="ja">議論（ぎろん）</strong> 의논</p>
+          <p><strong lang="ja">論議（ろんぎ）</strong> 논의</p>
+        </details>
+      </section>
+      <footer class="meta">
+        <p>기준키 0286 / 2136 · 초등 4학년</p>
+        <p><strong>덱 v2.8.4</strong> · 공통 UI v2.5.1 · <time datetime="2026-12-09">2026-12-09</time></p>
+        <p>RULE-06 v1.6.1</p>
+      </footer>
+    </article>
+    <p id="attribution" class="attribution" hidden>합성 음성 모델 NIT ATR503 M001 · Nagoya Institute of Technology / Tokyo Institute of Technology · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
+  </main>
+  <script>
+    const front = document.querySelector('#front');
+    const back = document.querySelector('#back');
+    const frontButton = document.querySelector('#show-front');
+    const backButton = document.querySelector('#show-back');
+    const attribution = document.querySelector('#attribution');
+    const audio = document.querySelector('#pronunciation');
+    const pronounce = document.querySelector('#pronounce');
+    const audioStatus = document.querySelector('#audio-status');
+
+    function showAnswer(show) {
+      front.hidden = show;
+      back.hidden = !show;
+      attribution.hidden = !show;
+      frontButton.setAttribute('aria-pressed', String(!show));
+      backButton.setAttribute('aria-pressed', String(show));
+      if (!show) audio.pause();
+    }
+
+    frontButton.addEventListener('click', () => showAnswer(false));
+    backButton.addEventListener('click', () => showAnswer(true));
+    pronounce.addEventListener('click', async () => {
+      if (!audio.paused) {
+        audio.pause();
+        return;
+      }
+      audioStatus.hidden = true;
+      try {
+        audio.currentTime = 0;
+        await audio.play();
+      } catch {
+        audioStatus.textContent = '발음을 재생할 수 없습니다.';
+        audioStatus.hidden = false;
+      }
+    });
+    audio.addEventListener('playing', () => { pronounce.textContent = '재생 정지'; });
+    for (const event of ['ended', 'pause']) {
+      audio.addEventListener(event, () => { pronounce.textContent = '합성 발음 듣기'; });
+    }
+  </script>
+</body>
+</html>
