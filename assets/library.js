@@ -8,6 +8,7 @@
   const size = n => n >= 1048576 ? `${(n / 1048576).toFixed(1)} MiB` : `${(n / 1024).toFixed(1)} KiB`;
   const seoulDate = new Intl.DateTimeFormat('ko-KR', {dateStyle:'medium', timeZone:'Asia/Seoul'});
   const detailUrl = d => `deck.html?id=${encodeURIComponent(d.id)}`;
+  const collectionUrl = (c, product) => `deck.html?collection=${encodeURIComponent(c.id)}${product ? '#' + encodeURIComponent(product) : ''}`;
   const previewUrl = d => `preview.html?id=${encodeURIComponent(d.id)}`;
   const trialUrl = d => `trial.html?id=${encodeURIComponent(d.id)}`;
   const kanjiTrainingUrl = 'https://anki-study-hub.yyttbbpre1.chatgpt.site/#kanji/start';
@@ -24,7 +25,7 @@
     {
       subject: 'japanese', name: '일본어', practice: 'study.html',
       method: '단어와 문법을 문장 속에서 떠올려 보세요. 한자는 뜻·읽기를 익히고, 닮은 글자는 구별되는 획과 예문을 확인하세요.',
-      products: ['japanese-study', 'jlpt-vocabulary-grammar-lab', 'kanji-revolution'],
+      products: ['japanese-study', 'kanji-revolution'],
     },
     {
       subject: 'english', name: '영어·TOEIC', practice: 'study.html?subject=toeic',
@@ -131,24 +132,37 @@
     const anchor = isJapaneseStudy && d.current ? ' id="previous-versions"' : '';
     return `<nav class="related-versions"${anchor} aria-label="${label}">${heading}${related.map(([id, title]) => `<a class="text-link" href="${detailUrl({id})}">${esc(title)}</a>`).join('')}</nav>`;
   }
-  function subjectStudyGuide(current) {
+  function catalogEntries(current) {
+    const byProduct = new Map(current.map(deck => [deck.product_id, deck]));
+    const groupedByProduct = new Map();
+    for (const collection of data.collections || []) {
+      const topics = collection.topics.map(topic => ({...topic, deck: byProduct.get(topic.product_id)})).filter(topic => topic.deck);
+      const entry = {collection, topics};
+      for (const topic of topics) groupedByProduct.set(topic.product_id, entry);
+    }
+    return [...new Set(current.map(deck => groupedByProduct.get(deck.product_id) || {deck}))];
+  }
+  function subjectStudyGuide(current, entries) {
     const open = ['#study-guide', '#kanji-guide'].includes(location.hash);
     const currentByProduct = new Map(current.map(deck => [deck.product_id, deck]));
     return `<div id="kanji-guide"><details class="subject-study-guide" id="study-guide"${open ? ' open' : ''}>
       <summary>어떻게 공부하면 좋을까요?</summary>
       <div class="subject-study-options">${subjectStudyRoutes.map(route => {
         const decks = route.products.map(product => currentByProduct.get(product)).filter(Boolean);
+        const collections = entries.filter(entry => entry.collection && entry.topics[0].deck.subject === route.subject);
         return `<article data-study-subject="${esc(route.subject)}">
           <h3>${esc(route.name)}</h3>
           <p>${esc(route.method)}</p>
-          <ul aria-label="${esc(route.name)} 관련 덱">${decks.map(deck => `<li><a class="text-link" href="${detailUrl(deck)}#learning">${esc(deck.title)}</a></li>`).join('')}</ul>
+          <ul aria-label="${esc(route.name)} 관련 덱">
+            ${decks.map(deck => `<li><a class="text-link" href="${detailUrl(deck)}#learning">${esc(deck.title)}</a></li>`).join('')}
+            ${collections.map(({collection}) => `<li><a class="text-link" href="${collectionUrl(collection)}">${esc(collection.title)}</a></li>`).join('')}
+          </ul>
           <a class="button" href="${esc(route.practice)}">${esc(route.name)} 학습 체험</a>
         </article>`;
       }).join('')}</div>
     </details></div>`;
   }
-  function catalog() {
-    const current = data.decks.filter(d => d.current);
+  function catalog(current, entries) {
     const subjects = [...new Map(current.map(d => [d.subject, d.subject_label]))];
     const levels = ['N5', 'N4', 'N3', 'N2', 'N1'];
     const topics = {kanji:'한자 읽기·쓰기', language:'어휘·문법', practice:'실전문제', work:'실무', summary:'핵심 정리', production:'덱 제작'};
@@ -205,8 +219,8 @@
             <button class="button" type="reset">초기화</button>
           </div>
         </form>
-        ${subjectStudyGuide(current)}
-        <div class="deck-grid">${current.map(deckCard).join('')}</div>
+        ${subjectStudyGuide(current, entries)}
+        <div class="deck-grid">${entries.map(entry => entry.collection ? collectionCard(entry) : deckCard(entry.deck)).join('')}</div>
         <p class="empty panel" id="no-decks" hidden>조건에 맞는 덱이 없습니다. 검색어나 필터를 바꿔 보세요.</p>
       </section>
       <aside class="section panel preview-launch"><div><h2>이전 버전이 필요하신가요?</h2><p>이전 릴리스의 미리보기와 배포 파일을 확인하세요.</p></div><a class="button" href="releases.html">릴리스 기록 보기</a></aside>`;
@@ -223,22 +237,32 @@
     const currentSubject = [...form.elements.subject].find(input => input.value === requestedSubject);
     if (currentSubject) currentSubject.checked = true;
     const aliases = {english:'영어 토익', japanese:'일본어 JLPT', 'electrical-engineer':'전기기사 자격증'};
-    const searchable = current.map(d => [
+    const searchable = new Map(current.map(d => [d.id, [
       d.title, d.version, d.subject_label, d.purpose, aliases[d.subject], learningGuides[d.product_id]?.goal, ...d.structure,
       ...data.decks.filter(previous => previous.previous_product_id && previous.product_id === d.product_id)
         .map(previous => previous.title),
       ...Object.entries(d.tracks || {}).flatMap(([topic, grades]) => [topics[topic], ...grades])
-    ].join(' ').toLowerCase());
+    ].join(' ').toLowerCase()]));
     function applyFilters() {
       const {q, subject, level, topic} = Object.fromEntries(new FormData(form));
       guideSubjects.forEach(card => { card.hidden = Boolean(subject && card.dataset.studySubject !== subject); });
       guide.hidden = guideSubjects.every(card => card.hidden);
       const tokens = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const matchesDeck = (d, extra = '') => {
+        const matchesTrack = (!level && !topic) || Object.entries(d.tracks || {}).some(([key, grades]) => (!topic || key === topic) && (!level || grades.includes(level)));
+        const text = searchable.get(d.id) + ' ' + extra.toLowerCase();
+        return (!subject || d.subject === subject) && matchesTrack && tokens.every(token => text.includes(token));
+      };
       let shown = 0;
       cards.forEach((card, index) => {
-        const d = current[index];
-        const matchesTrack = (!level && !topic) || Object.entries(d.tracks || {}).some(([key, grades]) => (!topic || key === topic) && (!level || grades.includes(level)));
-        card.hidden = Boolean((subject && d.subject !== subject) || !matchesTrack || !tokens.every(token => searchable[index].includes(token)));
+        const {deck, collection, topics: members} = entries[index];
+        if (collection) {
+          const items = card.querySelectorAll('[data-collection-topic]');
+          members.forEach(({deck, label}, i) => { items[i].hidden = !matchesDeck(deck, collection.title + ' ' + label); });
+          card.hidden = [...items].every(item => item.hidden);
+        } else {
+          card.hidden = !matchesDeck(deck);
+        }
         if (!card.hidden) shown++;
       });
       document.querySelector('#results').textContent = `${shown}개 항목`;
@@ -250,6 +274,19 @@
     form.addEventListener('submit', event => { event.preventDefault(); applyFilters(); });
     form.addEventListener('reset', () => setTimeout(applyFilters, 0));
     applyFilters();
+  }
+  function collectionCard({collection, topics}) {
+    const first = topics[0].deck;
+    return `<article class="deck-card" data-subject="${esc(first.subject)}">
+      <div class="card-head">
+        <div class="card-top"><span class="subject">${esc(first.subject_label)}</span></div>
+        <h3 class="card-title"><a href="${collectionUrl(collection)}">${esc(collection.title)}</a></h3>
+        <ul class="collection-topics" aria-label="연습 주제">${topics.map(topic => `
+          <li data-collection-topic><a class="text-link" href="${collectionUrl(collection, topic.product_id)}">${esc(topic.label)}</a></li>`).join('')}
+        </ul>
+      </div>
+      <div class="card-bottom"><div class="card-links"><a class="button" href="${collectionUrl(collection)}">주제 보기</a></div></div>
+    </article>`;
   }
   function deckCard(d) {
     const guide = learningGuides[d.product_id];
@@ -368,13 +405,15 @@
     select.addEventListener('change', render);
     render();
   }
-  function detail(d) {
+  function detail(d, collection) {
     document.title = `${d.title} ${d.version} · Anki 덱 라이브러리`;
     const guide = d.current && learningGuides[d.product_id];
     const nextDeck = guide?.next && data.decks.find(deck => deck.current && deck.product_id === guide.next.product);
     const steps = d.learner?.steps || [];
     const structure = `<p>${esc(d.study)}</p>${d.structure.length ? `<ul>${d.structure.map(v => `<li>${esc(v)}</li>`).join('')}</ul>` : ''}`;
     const instructions = `${steps.length ? `<ol>${steps.map(step => `<li><strong>${esc(step.title)}</strong> · ${esc(step.text)}</li>`).join('')}</ol>` : ''}${structure}`;
+    const backUrl = collection ? collectionUrl(collection, d.product_id) : (d.current ? 'index.html' : 'releases.html');
+    const backLabel = collection ? collection.title : (d.current ? '덱 라이브러리' : '릴리스 기록');
     const learning = `<article class="panel body-copy"><h2>학습 방법</h2>${guide ? `
       <dl class="learning-summary">
         <div><dt>이럴 때</dt><dd>${esc(guide.goal)}</dd></div>
@@ -384,7 +423,7 @@
       <details id="study-path"${location.hash === '#study-path' ? ' open' : ''}><summary>학습 순서와 수록 구성</summary>${instructions}</details>
       ${kanjiProducts.includes(d.product_id) ? '<p class="scope"><a href="index.html?subject=japanese#study-guide">일본어 학습 안내 보기</a></p>' : ''}` : `<div id="study-path">${instructions}</div>`}</article>`;
     main.innerHTML = `
-      <a class="back" href="${d.current ? 'index.html' : 'releases.html'}">${d.current ? '덱 라이브러리' : '릴리스 기록'}로 돌아가기</a>
+      <a class="back" href="${backUrl}">${esc(backLabel)}로 돌아가기</a>
       <header class="detail-header" data-subject="${esc(d.subject)}">
         <div class="detail-badges"><span class="subject">${esc(d.subject_label)}</span><span class="version">${esc(d.version)}</span>${badge(d)}${!d.current ? '<span class="badge badge-muted">이전판</span>' : ''}</div>
         <h1>${esc(d.title)}</h1><p class="detail-description">${esc(d.purpose)}</p>${countLine(d)}
@@ -433,14 +472,43 @@
         <p>${external('https://docs.ankiweb.net/stats.html', 'Anki 복습 기록·통계')} · ${external('https://docs.ankiweb.net/templates/styling.html#javascript', '카드 JavaScript')}</p>
       </section>` : ''}`;
   }
-  function releases() {
-    const current = data.decks.filter(d => d.current);
+  function collectionPage({collection, topics}) {
+    document.title = `${collection.title} · Anki 덱 라이브러리`;
+    const subject = encodeURIComponent(topics[0].deck.subject);
+    main.innerHTML = `<a class="back" href="index.html?subject=${subject}#decks">덱 라이브러리로 돌아가기</a>
+      ${title(collection.title)}
+      <div class="release-list">${topics.map(({deck, label, product_id}) => `
+        <article class="release-row collection-topic" id="${esc(product_id)}">
+          <div class="release-info">
+            <div class="release-meta"><span class="version">${esc(deck.version)}</span>${badge(deck)}</div>
+            <h2>${esc(label)}</h2>
+            <p class="topic-deck-title">${esc(deck.title)}</p>
+            <p>${esc(deck.purpose)}</p>
+          </div>
+          <div class="release-links">
+            ${hasInteractivePreview(deck) ? `<a class="button" href="${previewUrl(deck)}">미리보기</a>` : ''}
+            <a class="text-link" href="${detailUrl(deck)}">상세·파일</a>
+          </div>
+        </article>`).join('')}</div>
+      ${accessNote(topics.some(({deck}) => hasInteractivePreview(deck)))}`;
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  }
+  function releases(entries) {
     const previous = data.decks.filter(d => !d.current);
     main.innerHTML = `${title('릴리스 기록', '현재판과 이전판의 변경 기록, 카드 미리보기, 배포 파일을 확인하세요.')}
-      <nav class="section-jumps" aria-label="릴리스 구분"><a href="#current">현재판 ${current.length}건</a><a href="#previous">이전판 ${previous.length}건</a></nav>
-      <section class="section" id="current"><div class="section-heading"><h2>현재판</h2></div><div class="release-list">${current.map(releaseRow).join('')}</div></section>
+      <nav class="section-jumps" aria-label="릴리스 구분"><a href="#current">현재판 ${entries.length}개 항목</a><a href="#previous">이전판 ${previous.length}건</a></nav>
+      <section class="section" id="current"><div class="section-heading"><h2>현재판</h2></div><div class="release-list">${entries.map(entry => entry.collection ? collectionReleaseRow(entry) : releaseRow(entry.deck)).join('')}</div></section>
       <section class="section" id="previous"><div class="section-heading"><h2>이전판</h2></div><div class="release-list">${previous.map(releaseRow).join('')}</div></section>
       ${accessNote()}`;
+  }
+  function collectionReleaseRow({collection, topics}) {
+    return `<article class="release-row">
+      <div class="release-info">
+        <h3><a href="${collectionUrl(collection)}">${esc(collection.title)}</a></h3>
+        <p class="card-description">${topics.map(topic => esc(topic.label)).join(' · ')}</p>
+      </div>
+      <div class="release-links"><a class="button" href="${collectionUrl(collection)}">주제 보기</a></div>
+    </article>`;
   }
   function releaseRow(d) {
     return `<article class="release-row" data-subject="${esc(d.subject)}">
@@ -568,11 +636,17 @@
     if (!data?.decks?.length) throw new Error('덱 정보가 없습니다.');
     const filename = location.pathname.split('/').pop() || 'index.html';
     const route = {'releases.html':'releases','guide.html':'guide','qa.html':'qa','deck.html':'deck','preview.html':'preview','trial.html':'trial'}[filename] || 'catalog';
-    const id = new URLSearchParams(location.search).get('id');
+    const params = new URLSearchParams(location.search);
+    const id = params.get('id');
     const d = data.decks.find(d=>d.id===id);
-    if (route === 'catalog') catalog(); else if (route === 'releases') releases(); else if (route === 'guide') window.LibraryGuide.render(main, data.decks, esc); else if (route === 'qa') qa();
+    const current = data.decks.filter(deck => deck.current);
+    const entries = catalogEntries(current);
+    const selectedCollection = entries.find(entry => entry.collection?.id === params.get('collection'));
+    const parentCollection = entries.find(entry => entry.topics?.some(t => t.deck === d))?.collection;
+    if (route === 'catalog') catalog(current, entries); else if (route === 'releases') releases(entries); else if (route === 'guide') window.LibraryGuide.render(main, data.decks, esc); else if (route === 'qa') qa();
+    else if (route === 'deck' && selectedCollection) collectionPage(selectedCollection);
     else if (d && route === 'trial' && d.trial) window.LibraryTrial.render(main, d, esc, detailUrl(d));
-    else if (d) route === 'preview' ? preview(d) : detail(d);
+    else if (d) route === 'preview' ? preview(d) : detail(d, parentCollection);
     else main.innerHTML = '<div class="missing"><h1>덱을 찾을 수 없습니다</h1><p>덱 라이브러리에서 다시 선택해 주세요.</p><a class="button primary" href="index.html">덱 라이브러리</a></div>';
     if (d && route === 'deck') bindInstall(d);
     support.bind();

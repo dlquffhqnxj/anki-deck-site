@@ -3,7 +3,7 @@ window.ANKI_LIBRARY = {
   "site_version": "1.3.1",
   "updated_at": "2026-12-09",
   "source_repository": "dlquffhqnxj/anki-deck-project",
-  "source_commit": "229fdc5516acb47aba4360f9be594e147ab87a30",
+  "source_commit": "d53921bd7c2b84722fc0058dc3fdb15ca94b18ac",
   "decks": [
     {
       "id": "japanese-study-v2.8.4",
@@ -3679,5 +3679,33 @@ window.ANKI_LIBRARY = {
         "label": "덱 제작기 v0.10.0 · 문법 혼동 표현 표본 APKG"
       }
     ]
-  }
+  },
+  "collections": [
+    {
+      "id": "japanese-topic-practice",
+      "title": "일본어 주제별 연습",
+      "topics": [
+        {
+          "product_id": "jlpt-vocabulary-grammar-lab",
+          "label": "어휘·문법"
+        },
+        {
+          "product_id": "jlpt-confusion-context-lab",
+          "label": "혼동 표현·문맥"
+        },
+        {
+          "product_id": "japanese-verb-lab",
+          "label": "동사 활용"
+        },
+        {
+          "product_id": "business-japanese",
+          "label": "비즈니스 일본어"
+        },
+        {
+          "product_id": "jlpt-kanji-n5-pilot",
+          "label": "N5 한자"
+        }
+      ]
+    }
+  ]
 };
