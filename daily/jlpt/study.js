@@ -691,9 +691,15 @@ function quizView() {
   refreshQuiz();
 }
 
+function wrongOptionMarkup(option, reason) {
+  const quoted = `「${unRuby(option)}」`;
+  const prefix = unRuby(reason).includes(quoted) ? '' : `<span lang="ja">「${jp(option)}」</span> `;
+  return prefix + rich(reason);
+}
+
 function explanationMarkup(q, state, picked = null, passage = study.passages[q.passage]) {
   const wrong = q.wrong_reasons.flatMap((reason, index) =>
-    reason ? [`<li><strong>${index + 1}번</strong> <span>${rich(reason)}</span></li>`] : []
+    reason ? [`<li><strong>${index + 1}번</strong> <span>${wrongOptionMarkup(q.options[index], reason)}</span></li>`] : []
   );
   const problem = q.problem;
   const reading = Boolean(problem?.evidence);
@@ -1414,7 +1420,7 @@ function courseChoiceOrder(day, index) {
   return order;
 }
 
-function courseQuestionFeedback(question, order, picked) {
+function courseQuestionFeedback(question, order, picked, daily) {
   let sentence = '';
   if (question.task === 'sense') {
     sentence = '<p class="course-solution-ja">' + jp(question.prompt) + '</p><p class="hint">' + esc(question.translation) + '</p>';
@@ -1431,7 +1437,8 @@ function courseQuestionFeedback(question, order, picked) {
       ? '완성 문장에서 ' + (question.sequence.indexOf(question.options[choice]) + 1) + '번째에 놓여요. ★는 ' +
         (question.star + 1) + '번째 조각이에요.'
       : question.wrong[choice - 1];
-    return '<li><strong>' + (position + 1) + '번</strong><span>' + rich(detail) + '</span></li>';
+    const markup = daily ? wrongOptionMarkup(question.options[choice], detail) : rich(detail);
+    return '<li><strong>' + (position + 1) + '번</strong><span>' + markup + '</span></li>';
   }).join('');
   return '<div class="feedback' + (picked === 0 ? '' : ' incorrect') + '">' +
     '<b>' + (picked === 0 ? '정답' : '오답') + ' · 정답 ' + (order.indexOf(0) + 1) + '번 ' +
@@ -1455,7 +1462,7 @@ function renderCourseQuestion(lesson, index, entry) {
   const stem = question.task === 'sense'
     ? '<span lang="ja">' + rich(question.marked[0]) + '<u>' + rich(question.marked[1]) + '</u>' + rich(question.marked[2]) + '</span>'
     : jp(question.prompt || '');
-  const feedback = revealed ? courseQuestionFeedback(question, order, picked) : '';
+  const feedback = revealed ? courseQuestionFeedback(question, order, picked, Boolean(lesson.date)) : '';
   return '<fieldset class="course-question" data-course-row="' + index + '"><legend><span class="course-question-number">' +
     number(index + 1) + '.</span> ' + heading + '</legend>' +
     (hint ? '<p class="course-question-hint">' + esc(hint) + '</p>' : '') +
@@ -1668,7 +1675,9 @@ function bindGrammarCourse() {
   byId('course-find').addEventListener('input', filterCourseOutline);
   byId('course-open').addEventListener('click', () => showGrammarCourse(true));
   byId('course-exit').addEventListener('click', () => {
-    if (location.hash === '#course-panel') history.replaceState(null, '', location.href.split('#')[0]);
+    if (['#course-panel', '#daily-grammar'].includes(location.hash)) {
+      history.replaceState(null, '', location.href.split('#')[0]);
+    }
     showGrammarCourse(false);
   });
   byId('records-course').addEventListener('click', () => {
@@ -1971,7 +1980,7 @@ async function openDaily(requestedDay = null, refresh = false) {
 }
 function bindDailyGrammar() {
   try { const saved=localStorage.getItem('jlpt-daily-grammar-level'); if(dgLevels.includes(saved)) dgLevel=saved; } catch {}
-  byId('dg-open').addEventListener('click',()=>openDaily(null,true));
+  byId('dg-open').addEventListener('click', () => openDaily(dgDates.has(study.date) ? study.date : null, true));
   byId('dg-mode-daily').addEventListener('click',()=>openDaily(null,true));
   byId('dg-mode-units').addEventListener('click',()=>showGrammarCourse(true));
   byId('records-dg').addEventListener('click',()=>{records.close();openDaily(null,true);});
@@ -2426,6 +2435,10 @@ function bindPlatform() {
   new ResizeObserver(entries => document.documentElement.style.setProperty('--scroll-offset', (entries[0].contentRect.height + 16) + 'px'))
     .observe(document.querySelector('.sticky'));
 }
+function showLinkedPanel() {
+  if (location.hash === '#course-panel') showGrammarCourse(true);
+  if (location.hash === '#daily-grammar') return openDaily(dgDates.has(study.date) ? study.date : null);
+}
 async function initialize() {
   bindPlatform();
   bindGrammarCourse();
@@ -2446,8 +2459,8 @@ async function initialize() {
   const requested = new URLSearchParams(location.search).get('date');
   if (catalog.has(requested)) last = requested;
   await selectEdition(catalog.has(last) ? last : Array.from(catalog.keys()).sort().at(-1), false);
-  if (location.hash === '#course-panel') showGrammarCourse(true);
-  if (location.hash === '#daily-grammar') await openDaily(study.date);
+  await showLinkedPanel();
+  window.addEventListener('hashchange', showLinkedPanel);
 }
 await initialize();
 }
