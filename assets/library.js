@@ -110,6 +110,12 @@
   function previewPair(d, large = false) {
     return d.shots.length ? shots(d, large) : d.sample ? samplePair(d, large) : '';
   }
+  function toeicCandidatePreviewLink(d) {
+    return d.id === 'toeic-lab-v1.4.2-rc3'
+      ? external('previews/toeic-lab/v1.4.3-rc1/index.html', 'v1.4.3-RC1 미리보기·변경사항', 'button')
+      : '';
+  }
+
   function originalPreviewLink(d) {
     const asset = d.assets.find(a => a.name === d.preview_asset);
     return asset ? external(asset.url, '원본 HTML 다운로드 · 권한 필요', 'button') : '';
@@ -424,6 +430,7 @@
         <div class="detail-actions">
           ${d.trial ? `<a class="button primary" href="${trialUrl(d)}">3문항 풀기</a>` : ''}
           ${hasInteractivePreview(d) ? `<a class="button ${d.trial ? '' : 'primary'}" href="${previewUrl(d)}">${d.classification === 'platform' ? '동작 체험' : '카드 미리보기'}</a>` : ''}
+          ${toeicCandidatePreviewLink(d)}
           ${d.current && d.product_id === 'kanji-revolution' ? external(kanjiTrainingUrl, '한자 훈련 체험', 'button') : ''}
           ${apkgFiles(d).length ? '<a class="button" href="#install">설치·업데이트</a>' : ''}
           <a class="button" href="#downloads">배포 파일</a>
@@ -552,7 +559,7 @@
       ${title(d.title, d.version + ' · ' + label)}
       ${d.preview
           ? `<section class="preview-shell" aria-labelledby="preview-heading">
-            <div class="preview-toolbar"><h2 id="preview-heading">카드 미리보기</h2><div class="preview-actions">${external(d.preview, '새 탭에서 열기', 'button')}${originalPreviewLink(d)}</div></div>
+            <div class="preview-toolbar"><h2 id="preview-heading">카드 미리보기</h2><div class="preview-actions">${external(d.preview, '새 탭에서 열기', 'button')}${toeicCandidatePreviewLink(d)}${originalPreviewLink(d)}</div></div>
             <iframe class="preview-frame" src="${esc(d.preview)}" title="${esc(d.title + ' 실제 카드 미리보기')}" sandbox="allow-scripts allow-same-origin allow-downloads"></iframe>
           </section>`
           : sampleExercise(d.sample)}
