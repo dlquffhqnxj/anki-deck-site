@@ -110,9 +110,11 @@
   function previewPair(d, large = false) {
     return d.shots.length ? shots(d, large) : d.sample ? samplePair(d, large) : '';
   }
+  const toeicCandidate = 'toeic-lab-v1.4.3-rc1';
+  const toeicPreview = 'previews/toeic-lab/v1.4.3-rc1/index.html';
   function toeicCandidatePreviewLink(d) {
     return d.id === 'toeic-lab-v1.4.2-rc3'
-      ? external('previews/toeic-lab/v1.4.3-rc1/index.html', 'v1.4.3-RC1 미리보기·변경사항', 'button')
+      ? external(toeicPreview, 'v1.4.3-RC1 미리보기·변경사항', 'button')
       : '';
   }
 
@@ -290,8 +292,8 @@
   }
   function deckCard(d) {
     const guide = learningGuides[d.product_id];
-    const action = d.trial ? `<a class="button primary" href="${trialUrl(d)}">3문항 풀기</a>`
-      : hasInteractivePreview(d) ? `<a class="button" href="${previewUrl(d)}">미리보기</a>` : '';
+    const action = toeicCandidatePreviewLink(d) || (d.trial ? `<a class="button primary" href="${trialUrl(d)}">3문항 풀기</a>`
+      : hasInteractivePreview(d) ? `<a class="button" href="${previewUrl(d)}">미리보기</a>` : '');
     return `<article class="deck-card" data-subject="${esc(d.subject)}">
       <div class="card-head">
         <div class="card-top"><span class="subject">${esc(d.subject_label)}</span><span class="version">${esc(d.version)}</span></div>
@@ -518,7 +520,7 @@
         <h3><a href="${detailUrl(d)}">${esc(d.title)}</a> <span class="version">${esc(d.version)}</span></h3>
         ${support.changes(d)}
       </div>
-      <div class="release-links"><a class="button" href="${detailUrl(d)}">상세·파일</a>${hasInteractivePreview(d) ? `<a class="text-link" href="${previewUrl(d)}">미리보기</a>` : ''}</div>
+      <div class="release-links"><a class="button" href="${detailUrl(d)}">상세·파일</a>${toeicCandidatePreviewLink(d) || (hasInteractivePreview(d) ? `<a class="text-link" href="${previewUrl(d)}">미리보기</a>` : '')}</div>
     </article>`;
   }
   function deviceSummary(d) {
@@ -640,6 +642,10 @@
     const params = new URLSearchParams(location.search);
     const id = params.get('id');
     const d = data.decks.find(d=>d.id===id);
+    if (!d && id === toeicCandidate && (route === 'deck' || route === 'preview')) {
+      location.replace(`${toeicPreview}${location.hash}`);
+      return;
+    }
     const current = data.decks.filter(deck => deck.current);
     const entries = catalogEntries(current);
     const selectedCollection = entries.find(entry => entry.collection?.id === params.get('collection'));
