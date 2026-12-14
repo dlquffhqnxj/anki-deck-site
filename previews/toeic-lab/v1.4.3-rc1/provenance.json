@@ -1,0 +1,16 @@
+{
+  "version": "v1.4.3-RC1",
+  "preview_source": "공개 창작 예시와 직전판 공개 삽화",
+  "templates": [
+    "TOEIC_LAB::Vocabulary_v1",
+    "TOEIC_RC_LAB::AI_Interactive_Explanation_v2"
+  ],
+  "rc_template_css_sha256": "e9d0e9095f1ee70c31bc7682a5afe1e780ee23929a78e56f4d84e81078a4f4b9",
+  "preview_cards": 4,
+  "scope": "공개 승인된 allocate 연상 삽화와 기존 공개 창작 문항을 사용하고 Part 6 예약 변경 예시를 새로 작성했다. 통합판 카드 구성표를 포함했다.",
+  "vocabulary_illustration_sha256": [
+    "34f19b97acd87d2089768a0860b53a4b4cadf6932a1ad21c735e5a419c8bebb1",
+    "825d13a0fa21769b098e0761e5aed7c71c55ede1208add2a188bd9bd839f3aef"
+  ],
+  "preview_sha256": "8613379bc48be0aae3accd055893983c955b2c333dc9b39262197525a2039a98"
+}
