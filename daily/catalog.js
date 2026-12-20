@@ -9,7 +9,7 @@ window.DailyCatalog = (() => {
     const rows = await response.json();
     if (!Array.isArray(rows) || !rows.length || new Set(rows.map(row => row.id)).size !== rows.length ||
         rows.some(row => !/^editions\/[a-z0-9.-]+\.json$/.test(row.file) ||
-          !/^[a-f0-9]{64}$/.test(row.sha256) || !/^daily-[a-z0-9.-]+$/.test(row.release))) {
+          !/^[a-f0-9]{64}$/.test(row.sha256) || (row.release !== null && !/^daily-[a-z0-9.-]+$/.test(row.release)))) {
       throw new Error('회차 목록 형식을 확인해 주세요.');
     }
     return rows.sort((a, b) => a.id.localeCompare(b.id));
@@ -26,7 +26,7 @@ window.DailyCatalog = (() => {
   }
 
   function releaseLink(row) {
-    if (!row) return '';
+    if (!row || !row.release) return '';
     return '<a href="' + releases + row.release +
       '" target="_blank" rel="noopener noreferrer">전체 ZIP · 비공개 GitHub 릴리스</a>';
   }
