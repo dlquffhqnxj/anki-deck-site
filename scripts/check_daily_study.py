@@ -38,10 +38,15 @@ def validate():
         keys, tags = set(), set()
         for row in rows:
             key = row['id']
-            if key in keys or row['release'] in tags or not re.fullmatch(r'daily-[a-z0-9.-]+', row['release']):
+            tag = row['release']
+            web_only = room == 'jlpt' and row.get('webOnly') is True and tag is None
+            if key in keys or (not web_only and (not isinstance(tag, str) or tag in tags or not re.fullmatch(r'daily-[a-z0-9.-]+', tag))):
                 raise ValueError('Duplicate edition or invalid release tag')
+            if row.get('webOnly') is True and not web_only:
+                raise ValueError('Web-only edition must be JLPT with no release link')
             keys.add(key)
-            tags.add(row['release'])
+            if not web_only:
+                tags.add(tag)
             expected = 'editions/' + key + '-' + row['revision'] + '.json'
             if row['file'] != expected or not re.fullmatch(r'editions/[a-z0-9.-]+\.json', expected):
                 raise ValueError('Invalid edition path')
