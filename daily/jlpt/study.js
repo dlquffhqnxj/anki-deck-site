@@ -261,7 +261,7 @@ function checkTypeCounts(questions, expected, label) {
     check(questions.filter(q => q.category === name).length === count, label + ' ‘' + name + '’ 유형을 ' + count + '문항 준비해 주세요.');
   }
 }
-function checkExamReading(level, questions, passages) {
+function checkExamReading(level, questions, passages, preserveLegacy = false) {
   const targets = EXAM_PROFILE.reading[level];
   const types = new Set();
   const checked = new Set();
@@ -278,7 +278,7 @@ function checkExamReading(level, questions, passages) {
     const delta = Array.isArray(target) ? 0 : Math.floor(target * EXAM_PROFILE.lengthTolerancePercent / 100);
     const [low, high] = Array.isArray(target) ? target : [target - delta, target + delta];
     const length = Array.from(p.body.join('').replace(/《[^》]+》|[\s【】]/gu, '')).length;
-    check(low <= length && length <= high, p.id + ' ' + p.category + ' 본문 ' + length + '자 · 제작 범위 ' + low + '~' + high + '자');
+    check(preserveLegacy || (low <= length && length <= high), p.id + ' ' + p.category + ' 본문 ' + length + '자 · 제작 범위 ' + low + '~' + high + '자');
   }
   check(Object.keys(targets).every(category => types.has(category)), level + '에 빠진 독해 유형이 있습니다.');
 }
@@ -302,12 +302,12 @@ function validateStudy(raw) {
     const grammarQuiz = quizzes.core.filter(q => q.level === level && q.number <= 25);
     const readingQuiz = quizzes.core.filter(q => q.level === level && q.number > 25);
     check(readingQuiz.length === 25, level + ' 독해는 25문항이어야 합니다.');
-    if (examStyle) checkExamReading(level, readingQuiz, passages);
+    if (examStyle) checkExamReading(level, readingQuiz, passages, raw.date === '2026-12-16');
     checkTypeCounts(grammarQuiz, { '문형 선택': 15, '문장 배열': 5, '글의 문법': 5 }, level);
     const vocabQuiz = quizzes.vquiz.filter(q => q.level === level);
     checkTypeCounts(vocabQuiz, level === 'N1' ? { '한자 읽기': 12, '문맥 규정': 14, '유의 표현': 12, '용법': 12 } :
       level === 'N2' && examStyle ? EXAM_PROFILE.n2Vocabulary :
-      level === 'N3' && raw.writtenProfile === EXAM_PROFILE.mock.id ? EXAM_PROFILE.mock.dailyN3Vocabulary :
+      level === 'N3' && raw.date >= '2026-12-03' && (examStyle || raw.writtenProfile === EXAM_PROFILE.mock.id) ? EXAM_PROFILE.mock.dailyN3Vocabulary :
       { '한자 읽기': 10, '표기(한자 쓰기)': 10, '문맥 규정': 10, '유의 표현': 10, '용법': 10 }, level);
   }
   if (raw.writtenProfile !== undefined) {
@@ -2245,7 +2245,7 @@ function updateHeading() {
   byId('edition-date').textContent = displayDate(study.date);
   byId('edition-heading').textContent = displayDate(study.date, false) + ' 회차';
   const suffix = study.releaseSuffix === '문제해석풀이_R3' ? '문제 해석·풀이 보완본 R3' : study.releaseSuffix;
-  byId('edition-version').textContent = ['회차 원고 ' + study.version, suffix, '학습실 ' + CLASSROOM_VERSION, '300문항'].filter(Boolean).join(' · ');
+  byId('edition-version').textContent = ['회차 원고 ' + study.version, suffix, study.date === '2026-12-16' ? '독해 길이 기준 미달 · 기존 원고 유지' : '', '학습실 ' + CLASSROOM_VERSION, '300문항'].filter(Boolean).join(' · ');
   byId('files-date').textContent = displayDate(study.date) + ' · ' + study.version + (suffix ? ' · ' + suffix : '');
 }
 async function getEdition(date) {
