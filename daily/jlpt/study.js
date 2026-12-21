@@ -486,30 +486,44 @@ async function storeSnapshot(date, snapshot) {
 const byId = id => document.getElementById(id);
 const view = byId('view');
 const records = byId('records');
-const legacyView=new URLSearchParams(location.search).get('rev')==='r1';
+const chosenRev=new URLSearchParams(location.search).get('rev');
+const interim=new Map(), autoRev=new Map();
+const getRev=day=>['r1','r2','r3'].includes(chosenRev)?chosenRev:(autoRev.get(day)||'r3');
+function preferHistory(){
+ const exists=(day)=>Object.values(readBase(day)).some(f=>Object.keys(f).length);
+ for(const day of revisions.keys()){
+   const hasEarly=exists(day) || hasCourseProgress(baseDaily(day));
+   autoRev.set(day,exists(day+'@r3')?'r3':exists(day+'@r2')?'r2':hasCourseProgress(baseDaily(day+'@r2'))?'r3':hasEarly?'r1':'r3');
+ }
+}
+const activeRev=date=>getRev(date)==='r2'?interim.get(date):revisions.get(date);
 const revisions=new Map();
-const useNew=date=>!legacyView && revisions.has(date);
-const recordId=date=>useNew(date)?date+'@r2':date;
-const revisionEntry=raw=>({date:raw.date, study:validateStudy(raw), pack:raw.dailyGrammar, carry:raw.r2Carry||{}, files:{}});
+const useNew=date=>getRev(date)!=='r1' && revisions.has(date);
+const recordId=date=>useNew(date)?date+'@'+getRev(date):date;
+const revisionEntry=raw=>({date:raw.date, study:validateStudy(raw), pack:raw.dailyGrammar, carry:raw.r2Carry||{}, reused:new Set(raw.fromR2||[]),files:{}});
 function revBanner(){
  const day=dailyMode && !byId('course-panel').hidden?dgDay:study.date;
  const banner=byId('rev-banner');
  banner.hidden=!revisions.size;
  if(banner.hidden)return;
- const link=byId('rev-toggle'), u=new URL(location.href);
- u.searchParams.set('rev',legacyView?'r2':'r1');
+ const legacyView=getRev(day)==='r1', midView=getRev(day)==='r2'; const link=byId('rev-toggle'), u=new URL(location.href);
+ u.searchParams.set('rev',legacyView||midView?'r3':'r1');
  u.searchParams.set('date',day);
  u.hash=dailyMode&&!byId('course-panel').hidden?'daily-grammar':'';
  link.href=u.href;
- link.textContent=legacyView?'개정판 R2 열기':'이전판 R1 기록 보기';
- byId('rev-name').textContent='12월 19~21일  /  '+(legacyView?'이전판 R1':'개정판 R2 · 혼합 연습');
+ link.textContent=legacyView||midView?'최신 개정판 R3 열기':'이전판 R1 기록 보기';
+ const oldLink=byId('rev-mid');
+ oldLink.hidden=!(midView || [...revisions.keys()].some(d=>Object.values(readBase(d+'@r2')).some(f=>Object.keys(f).length)));
+ oldLink.textContent=midView?'이전판 R1 기록 보기':'중간판 R2 기록 보기';
+ u.searchParams.set('rev',midView?'r1':'r2');oldLink.href=u.href;
+ byId('rev-name').textContent='12월 19~21일  /  '+(legacyView?'이전판 R1':midView?'중간판 R2':'개정판 R3 · 혼합 연습');
  const counts=[...revisions.keys()].reduce((n,d)=>n+Object.keys(readBase(d).answers).length,0);
- byId('rev-detail').textContent=(legacyView?'이전 문제와 답안을 표시합니다.':'바뀐 문제만 다시 풀고, 그대로인 문제는 기존 답을 이어 씁니다.')+' 이전판 응답 '+counts+'건 · 두 판 모두 학습 백업에 포함됩니다.';
+ byId('rev-detail').textContent=(legacyView||midView?'이전 문제와 답안을 표시합니다.':'바뀐 문제만 다시 풀고, 그대로인 문제는 기존 답을 이어 씁니다.')+' 이전판 응답 '+counts+'건 · 모든 판의 기록이 학습 백업에 포함됩니다.';
 }
 function getDateRecords(date) {
  if(!useNew(date))return readBase(date);
  const old=readBase(date), same=emptyRecords();
- for(const [id,map] of Object.entries(revisions.get(date).carry)){
+ for(const [id,map] of Object.entries(activeRev(date).carry)){
    if(old.marks[id])same.marks[id]=old.marks[id];
    if(map.length!==4)continue;
    for(const field of ['answers','retries']){
@@ -520,16 +534,23 @@ function getDateRecords(date) {
      same[field][id]=row;
    }
  }
+ if(getRev(date)==='r3'){
+   const prev=readBase(date+'@r2'), keep=revisions.get(date).reused;
+   for(const field of ['answers','marks','retries'])for(const [id,value] of Object.entries(prev[field]))if(keep.has(id)||field==='marks'&&revisions.get(date).carry[id]?.length===0) {
+     if(!same[field][id]||value.time>=same[field][id].time)same[field][id]=value;
+   }
+ }
  return mergeRecords(same,readBase(recordId(date)));
 }
 function saveDateRecords(date,snapshot){writeBase(recordId(date),snapshot);}
-function dailyProgress(day){return baseDaily(recordId(day));}
-function persistDaily(day,state){persistBase(recordId(day),state);}
+function dailyProgress(day){return baseDaily(useNew(day)?day+'@r2':day);}
+function persistDaily(day,state){persistBase(useNew(day)?day+'@r2':day,state);}
 const rows = await DailyCatalog.open();
-await Promise.all(rows.filter(r=>r.revision==='r2' && r.previous).map(async r=>{
+await Promise.all(rows.filter(r=>r.revision==='r3' && r.previous && r.interim).map(async r=>{
  const raw=await DailyCatalog.read(r);
  check(raw.date===r.date && raw.dailyGrammar?.date===r.date,'개정 원고와 회차의 날짜가 다릅니다.');
  revisions.set(r.date,revisionEntry(raw));
+ interim.set(r.date,revisionEntry(await DailyCatalog.read({...r,...r.interim})));
  Object.assign(r,r.previous);
 }));
 const offered = new Map(rows.map(row => [row.date, row]));
@@ -541,13 +562,13 @@ async function readStudyFile(path) {
   if (!response.ok) throw new Error('학습 자료를 읽지 못했습니다. ' + path);
   return response.json();
 }
-let active = useNew(seed.date)?revisions.get(seed.date):seed;
+let active = useNew(seed.date)?activeRev(seed.date):seed;
 let study = active.study;
 let allQuestions = [...study.quizzes.core, ...study.quizzes.vquiz];
 let questionsById = new Map(allQuestions.map(q => [q.id, q]));
 const recordMemory = new Map();
 let recordStorageAvailable = true;
-const storageKey = date => 'jlpt-study:' + date.slice(0,10) + (date.endsWith('@r2')?':records:r2:1':':records:1');
+const storageKey = date => 'jlpt-study:' + date.slice(0,10) + (date.endsWith('@r3')?':records:r3:1':date.endsWith('@r2')?':records:r2:1':':records:1');
 let data = emptyRecords();
 
 function emptyRecords() {
@@ -2006,7 +2027,7 @@ async function openDaily(requestedDay = null, refresh = false) {
     check(validDate(day) && dgDates.has(day),'등록된 날짜를 선택하세요.');
     if(useNew(day)){
       dgPack=validateDailyPack(revisions.get(day).pack,day);dgDay=day;dgView='practice';
-      renderDailyFrame();dailyStatus('개정 R2 · 이전판과 별도로 채점합니다.');return;
+      renderDailyFrame();dailyStatus('개정 문법 · R2와 R3의 문법 진도는 함께 저장됩니다.');return;
     }
     const stored = await loadGrammarPack(day);
     let pack = stored || (day === dgFeed.latest.date ? dgFeed.latest : dgFeed.archive?.[day]);
@@ -2139,7 +2160,8 @@ async function entriesFromBackup(zip) {
     dailyItems.push({pack:validateDailyPack(item.pack, day), progress:cleanDailyProgress(item.progress)});
   }
   const extra=zip.file('dec-r2.json')?parseJson(await zipEntryText(zip.file('dec-r2.json'),3*1024*1024),'개정 백업을 읽을 수 없습니다.'):[]; 
-  check(Array.isArray(extra)&&extra.length<=3 && extra.every(e=>revisions.get(e?.date)?.study.version===e?.version && e?.version==='v1.3.1'),'개정판의 날짜 또는 버전을 확인하세요.');
+  if(zip.file('dec-r3.json'))extra.push(...parseJson(await zipEntryText(zip.file('dec-r3.json'),3*1024*1024),'개정 기록 오류'));
+  check(Array.isArray(extra)&&extra.length<=6 && extra.every(e=>revisions.has(e?.date)&&['v1.3.1','v1.3.2'].includes(e.version)),'개정판의 날짜 또는 버전을 확인하세요.');
   return { entries, dailyItems, extra, grammarCourse: header.grammarCourse, previousGrammarCourse: header.previousGrammarCourse };
 }
 async function readFile(file) {
@@ -2156,10 +2178,10 @@ async function readFile(file) {
 }
 async function receiveEntries(entries, dailyItems = [],extra=[]) {
   entries=entries.filter(entry=>{
-    const r=revisions.get(entry.date);
+    const r=entry.study.version==='v1.3.1'?interim.get(entry.date):revisions.get(entry.date);
     if(!r||entry.study.version!==r.study.version)return true;
     check(compatibleStudy(r.study,entry.study),'개정판과 문항 구성이 다릅니다.');
-    extra.push({date:entry.date,records:entry.importedRecord});return false;
+    extra.push({date:entry.date,version:r.study.version,records:entry.importedRecord});return false;
   });
   const updated = [];
   const imported = [];
@@ -2194,10 +2216,11 @@ async function receiveEntries(entries, dailyItems = [],extra=[]) {
     if (Object.values(merged).some(field => Object.keys(field).length)) writeBase(entry.date, merged);
   }
   for(const e of extra){
-    const id=e.date+'@r2';
-    if(e.records)writeBase(id,cleanRecords(mergeRecords(readBase(id),e.records),revisions.get(e.date).study));
-    if(e.progress)restoreDailyProgress(id,cleanDailyProgress(e.progress));
+    const second=e.version==='v1.3.1',id=e.date+(second?'@r2':'@r3');
+    if(e.records)writeBase(id,cleanRecords(mergeRecords(readBase(id),e.records),(second?interim:revisions).get(e.date).study));
+    if(e.progress)restoreDailyProgress(e.date+'@r2',cleanDailyProgress(e.progress));
   }
+  preferHistory();
   for (const entry of updated) catalog.set(entry.date, dateSummary(entry));
   return [...new Set([...updated,...extra].map(entry=>entry.date))];
 }
@@ -2258,9 +2281,10 @@ async function exportBackup() {
       check(edition, date + ' 회차를 다시 열어 확인해 주세요.');
       zip.file('editions/' + date + '.json', JSON.stringify({ study: edition.study, records: cleanRecords(readBase(date), edition.study) }));
     }
-    zip.file('dec-r2.json',JSON.stringify([...revisions].map(([date,r])=>({date,version:r.study.version,records:cleanRecords(readBase(date+'@r2'),r.study),progress:baseDaily(date+'@r2')}))));
+    zip.file('dec-r3.json',JSON.stringify([...revisions].map(([date,r])=>({date,version:r.study.version,records:cleanRecords(readBase(date+'@r3'),r.study)}))));
+    zip.file('dec-r2.json',JSON.stringify([...interim].map(([date,r])=>({date,version:r.study.version,records:cleanRecords(readBase(date+'@r2'),r.study),progress:baseDaily(date+'@r2')}))));
     const blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE' });
-    download('JLPT_Daily_Backup_v1.10.0_' + todayISO() + '.zip', blob);
+    download('JLPT_Daily_Backup_v1.10.1_' + todayISO() + '.zip', blob);
     status.textContent = dates.length + '개 회차와 데일리 문법 ' + grammarDays.length + '회차의 문제·기록을 백업했습니다.';
   } catch (error) {
     status.textContent = '백업 저장 실패 · ' + (error.message || '회차를 다시 확인해 주세요.');
@@ -2342,7 +2366,7 @@ let selection = 0;
 async function selectEdition(date, reset = true) {
   const request = ++selection;
   let edition;
-  try { edition = useNew(date)?revisions.get(date):await getEdition(date); }
+  try { edition = useNew(date)?activeRev(date):await getEdition(date); }
   catch { showStorageStatus(); notice('회차를 읽을 수 없습니다.'); return; }
   if (request !== selection) return;
   if (!edition) { notice('파일을 다시 등록해 주세요.'); return; }
@@ -2525,7 +2549,7 @@ async function initialize() {
   let last;
   try { last = localStorage.getItem('jlpt-daily-recent-date'); } catch { recordStorageAvailable = false; }
   const requested = new URLSearchParams(location.search).get('date');
-  if (catalog.has(requested)) last = requested;
+  preferHistory(); if (catalog.has(requested)) last = requested;
   await selectEdition(catalog.has(last) ? last : Array.from(catalog.keys()).sort().at(-1), false);
   await showLinkedPanel();
   window.addEventListener('hashchange', showLinkedPanel);
