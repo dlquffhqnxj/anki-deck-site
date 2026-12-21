@@ -486,7 +486,52 @@ async function storeSnapshot(date, snapshot) {
 const byId = id => document.getElementById(id);
 const view = byId('view');
 const records = byId('records');
+const legacyView=new URLSearchParams(location.search).get('rev')==='r1';
+const revisions=new Map();
+const useNew=date=>!legacyView && revisions.has(date);
+const recordId=date=>useNew(date)?date+'@r2':date;
+const revisionEntry=raw=>({date:raw.date, study:validateStudy(raw), pack:raw.dailyGrammar, carry:raw.r2Carry||{}, files:{}});
+function revBanner(){
+ const day=dailyMode && !byId('course-panel').hidden?dgDay:study.date;
+ const banner=byId('rev-banner');
+ banner.hidden=!revisions.size;
+ if(banner.hidden)return;
+ const link=byId('rev-toggle'), u=new URL(location.href);
+ u.searchParams.set('rev',legacyView?'r2':'r1');
+ u.searchParams.set('date',day);
+ u.hash=dailyMode&&!byId('course-panel').hidden?'daily-grammar':'';
+ link.href=u.href;
+ link.textContent=legacyView?'개정판 R2 열기':'이전판 R1 기록 보기';
+ byId('rev-name').textContent='12월 19~21일  /  '+(legacyView?'이전판 R1':'개정판 R2 · 혼합 연습');
+ const counts=[...revisions.keys()].reduce((n,d)=>n+Object.keys(readBase(d).answers).length,0);
+ byId('rev-detail').textContent=(legacyView?'이전 문제와 답안을 표시합니다.':'바뀐 문제만 다시 풀고, 그대로인 문제는 기존 답을 이어 씁니다.')+' 이전판 응답 '+counts+'건 · 두 판 모두 학습 백업에 포함됩니다.';
+}
+function getDateRecords(date) {
+ if(!useNew(date))return readBase(date);
+ const old=readBase(date), same=emptyRecords();
+ for(const [id,map] of Object.entries(revisions.get(date).carry)){
+   if(old.marks[id])same.marks[id]=old.marks[id];
+   if(map.length!==4)continue;
+   for(const field of ['answers','retries']){
+     const value=old[field][id];
+     if(!value)continue;
+     const row={...value};
+     for(const name of ['choice','firstChoice'])if(validPick(row[name]))row[name]=map[row[name]];
+     same[field][id]=row;
+   }
+ }
+ return mergeRecords(same,readBase(recordId(date)));
+}
+function saveDateRecords(date,snapshot){writeBase(recordId(date),snapshot);}
+function dailyProgress(day){return baseDaily(recordId(day));}
+function persistDaily(day,state){persistBase(recordId(day),state);}
 const rows = await DailyCatalog.open();
+await Promise.all(rows.filter(r=>r.revision==='r2' && r.previous).map(async r=>{
+ const raw=await DailyCatalog.read(r);
+ check(raw.date===r.date && raw.dailyGrammar?.date===r.date,'개정 원고와 회차의 날짜가 다릅니다.');
+ revisions.set(r.date,revisionEntry(raw));
+ Object.assign(r,r.previous);
+}));
 const offered = new Map(rows.map(row => [row.date, row]));
 const latest = rows.at(-1);
 const seed = {date:latest.date, study:validateStudy(await DailyCatalog.read(latest)), files:{}, publishedHash:latest.sha256};
@@ -496,13 +541,13 @@ async function readStudyFile(path) {
   if (!response.ok) throw new Error('학습 자료를 읽지 못했습니다. ' + path);
   return response.json();
 }
-let active = seed;
-let study = seed.study;
+let active = useNew(seed.date)?revisions.get(seed.date):seed;
+let study = active.study;
 let allQuestions = [...study.quizzes.core, ...study.quizzes.vquiz];
 let questionsById = new Map(allQuestions.map(q => [q.id, q]));
 const recordMemory = new Map();
 let recordStorageAvailable = true;
-const storageKey = date => 'jlpt-study:' + date + ':records:1';
+const storageKey = date => 'jlpt-study:' + date.slice(0,10) + (date.endsWith('@r2')?':records:r2:1':':records:1');
 let data = emptyRecords();
 
 function emptyRecords() {
@@ -530,13 +575,13 @@ function mergeRecords(...snapshots) {
   }
   return result;
 }
-function getDateRecords(date) {
+function readBase(date) {
   let saved = {};
   try { saved = parseRecords(localStorage.getItem(storageKey(date))); }
   catch { recordStorageAvailable = false; }
   return mergeRecords(saved, recordMemory.get(date));
 }
-function saveDateRecords(date, snapshot) {
+function writeBase(date, snapshot) {
   recordMemory.set(date, snapshot);
   try {
     localStorage.setItem(storageKey(date), JSON.stringify(snapshot));
@@ -971,9 +1016,9 @@ function previewCard() {
 }
 window.addEventListener('storage', event => {
   if (event.key === 'jlpt-daily-recent-date') return;
-  if (event.key !== storageKey(study.date)) return;
+  if (event.key !== storageKey(recordId(study.date))) return;
   data = cleanRecords(mergeRecords(data, parseRecords(event.newValue)), study);
-  recordMemory.set(study.date, data);
+  recordMemory.set(recordId(study.date), data);
   updateProgress();
   if (screen.mode === 'words' || screen.mode === 'grammar') reviewRows();
   else if (screen.mode !== 'anki') refreshQuiz();
@@ -1260,6 +1305,9 @@ function bindMock() {
 const outline = JSON.parse(byId('course-outline').textContent);
 const lessonGroups = await Promise.all(outline.units.map(unit => readStudyFile('grammar/' + unit.level + '-v1.8.0.json')));
 const course = {...outline, lessons:lessonGroups.flat()};
+const unitUpdates={"N1-16":{"passages":[{"prompt":"濁流にのみ込まれる危険〔1〕、橋守は最後の車を呼び止めた。 しかし彼の制止〔2〕、運転手は歩いて川の様子を見に行こうとした。","translation":"다리 관리인은 급류에 휩쓸릴 위험을 무릅쓰고 마지막 차를 불러 세웠다. 그러나 그가 말리는 것도 아랑곳없이 운전자는 걸어서 강 상황을 보러 가려 했다.","indices":[16,17]},{"prompt":"若手奏者は長らく下積みの待遇〔1〕、客の来ない日も腕を磨いた。 初の独演では、古いピアノの不調〔2〕長い曲を弾き切った。","translation":"젊은 연주자는 오래도록 말단 대우를 감수하며 관객이 없는 날에도 기량을 갈고닦았다. 첫 독주회에서는 낡은 피아노의 이상도 거뜬히 이겨 내며 긴 곡을 끝까지 연주했다.","indices":[18,19]}]},"N1-19":{"points":[{"form":"にかたくない","rule":"想像·推察 등 이해·추론을 뜻하는 명사 뒤","gloss":"사정이나 심정을 어렵지 않게 헤아림","usage":"정황을 고려하면 당사자의 마음이나 당시 상황을 쉽게 상상할 수 있다는 뜻이에요.","example":"帰途を知らされぬまま港を離れた船員の心細さは、想像にかたくない。","translation":"돌아갈 길도 듣지 못한 채 항구를 떠난 선원들의 불안은 어렵지 않게 짐작할 수 있다."},{"form":"に相違ない","rule":"명사·보통형 뒤","gloss":"화자의 강한 확신","usage":"여러 단서를 토대로 화자가 틀림없다고 단정할 때 쓰는 격식 있는 말이에요.","example":"この絶妙な線の震えは何十回も見た。まさしく恩師の筆に相違ない。","translation":"이 절묘하게 떨리는 선을 수십 번이나 봤다. 틀림없이 은사의 필치다."},{"form":"とみられる","rule":"명사＋とみられる（原因とみられる） 또는 보통형＋とみられる. 판단을 문장으로 인용할 때는 명사·な형용사＋だとみられる（原因だとみられる／困難だとみられる）.","gloss":"근거를 둔 잠정적 추정","usage":"보도·분석에서 관찰 근거가 지시하는 판단을 거리를 두어 전해요.","example":"土器の重なり方から、この穴は廃棄場として使われたとみられる。","translation":"토기가 겹친 모양으로 보아 이 구덩이는 폐기장으로 쓰였던 것으로 추정된다."},{"form":"やもしれない","rule":"동사·형용사의 보통형 뒤","gloss":"어쩌면 그럴 가능성","usage":"가능성을 조심스럽게 남기는 다소 예스러운 표현으로 확정된 사실에는 어울리지 않아요.","example":"誰も開けなかった箱に、唯一の索引が眠っているやもしれない。","translation":"아무도 열지 않은 상자에 유일한 색인이 잠들어 있을지도 모른다."}]},"N1-23":{"points":[{"form":"に忍びない","rule":"동사 기본형 뒤","gloss":"마음이 아파 차마 하지 못함","usage":"능력이 부족한 것이 아니라 정서적 저항 때문에 보고 듣거나 어떤 행동을 하기 어렵다고 해요.","example":"祝いの花束についた妻の手書きの札を、捨てるに忍びない。","translation":"축하 꽃다발에 달린 아내의 손글씨 쪽지를 차마 버릴 수 없다."},{"form":"てやまない","rule":"기원·존경 등을 나타내는 Vて＋やまない（願ってやまない／尊敬してやまない）","gloss":"간절한 바람·애정이 지속됨","usage":"기원이나 존경처럼 오래가는 적극적 감정을 격식 있게 나타내요. 동사에 따라 でやまない도 써요.","example":"被災した映画館に、笑い声が再び響く日を願ってやまない。","translation":"재해를 입은 영화관에 웃음소리가 다시 울리는 날을 간절히 바란다."},{"form":"てはばからない","rule":"발언·주장을 나타내는 Vて＋はばからない（公言してはばからない）","gloss":"거리낌 없이 공개적으로 말함","usage":"남의 눈치를 보지 않고 대담하게 단언하거나 행동한다는 평가예요.","example":"彼は、売れた作品が最良の作品だと公言してはばからない。","translation":"그는 팔린 작품이 최고의 작품이라고 거리낌 없이 공언한다."},{"form":"てならない","rule":"Vて＋ならない, い형용사 어간＋くてならない, な형용사 어간＋でならない（気になって／寂しくて／心配で＋ならない）","gloss":"저절로 드는 심정을 억누르기 어려움","usage":"의도해서 품은 소망보다 저절로 일어나 가라앉지 않는 감정이나 인상에 써요.","example":"空になった鳥かごを見ると、昨夜のことが思い出されてならない。","translation":"빈 새장을 보면 어젯밤 일이 자꾸 떠올라 견딜 수가 없다."}]}};
+const amendedExamples={"N1-10#9":{"kind":"form","options":["を条件に","を皮切りに","をよそに","を余儀なくされ"],"wrong":["첫 행사를 시작으로 뒤따르는 일련의 활동이 있어야 하는데, 여기서는 수락의 조건을 밝힌다.","타인의 기대나 우려를 아랑곳하지 않는다는 뜻이다. 주최 측은 요구를 받아들였다.","어쩔 수 없이 떠밀린 상황과 달리 장인이 직접 요구를 내걸었다."],"focus":"を条件に","gloss":"상대에게 요구하는 명시적 조건","explanation":"「なら」로 내건 요구를 상대가 수락했다. 동사구를 こと로 명사화하고 「を条件に」를 붙여 강사직을 맡기 위한 구체적인 조건을 나타낸다.","translation":"“참가비를 재료비만큼만 받는다면 맡겠습니다.” 주최 측이 이 요구를 받아들여 장인은 참가비를 재료비로 한정하는 조건으로 체험 수업 강사를 맡았다.","prompt":"「参加費を材料費だけにするなら引き受けます」。主催者がこの要求を受け入れたので、職人は参加費を材料費だけにすること（　）、体験会の講師を引き受けた。","hint":"재료비만 받는다는 조건으로 장인은 어린이 체험 수업을 맡았다."},"N1-19#6":{"kind":"form","options":["に相違ない","とは限らない","とは考えにくい","かもしれない"],"wrong":["반례가 있을 여지를 남기면 의심할 여지가 없다는 바로 앞의 단언과 충돌한다.","같은 도장일 가능성이 낮다는 방향으로 추론을 뒤집는다.","가능성을 열어 두는 데 그쳐 감정인의 단정적인 태도를 살리지 못한다."],"focus":"に相違ない","gloss":"화자의 강한 확신","explanation":"명사 「印章」 뒤에서 확신을 나타낸다. 「断言した」와 「疑う余地はない」는 판단의 강도가 단순한 추측을 넘어섰음을 보여 준다.","translation":"감정인은 두 인영을 겹쳐 보고 단언했다. “가장자리의 작은 흠까지 일치한다. 의심할 여지가 없다. 두 통을 봉할 때 쓴 것은 분명 같은 도장이다.”","prompt":"鑑定人は二つの印影を重ね、断言した。「縁の小さな欠けまで一致する。疑う余地はない。二通の封に使われたのは同じ印章（　）。」","hint":"봉인 자국은 가장자리의 작은 흠까지 일치한다. 두 편지를 봉할 때 같은 도장이 쓰인 게 틀림없다."},"N1-20#10":{"kind":"form","options":["ともっぱらの評判だ","という触れ込みだ","と言われて久しい","とは到底思えない"],"wrong":["가게 등이 미리 내세운 홍보 문구를 뜻한다. 홍보를 전혀 하지 않았다는 첫 문장과 어긋난다.","그렇게 불린 지 오래되었다는 뜻이어서 개업한 지 일주일이라는 정보에 맞지 않는다.","화자가 맛을 강하게 의심하는 말이다. 손님들 사이에서 퍼진 평가를 전달하는 흐름이 끊긴다."],"focus":"ともっぱらの評判だ","gloss":"널리 퍼진 평판","explanation":"보통형 「うまい」에 인용의 と가 이어진다. 손님들이 자발적으로 같은 평가를 내리고 그 평이 동네에 퍼졌다.","translation":"지난주 문을 연 식당은 홍보를 전혀 하지 않았다. 그런데 처음 방문한 손님들이 입을 모아 칭찬해 동네에서는 벌써 그 집 콩 요리가 기막히게 맛있다고 소문이 자자하다.","prompt":"先週開店した食堂は宣伝を一切していない。ところが、初めて訪れた客が口をそろえて褒め、近所ではもう、あの店は豆料理が抜群にうまい（　）。","hint":"이달부터 급식을 맡는 요리사는 콩 요리를 기막히게 잘한다고 평판이 자자하다."}};
+for(const m of course.lessons)if(unitUpdates[m.key])Object.assign(m,unitUpdates[m.key]);
 const courseSize = course.lessons.length;
 const courseCounts = course.lessons.map(lesson => lesson.quiz.length);
 const previousLessons = course.lessons.filter(lesson => lesson.legacyNumber)
@@ -1449,6 +1497,8 @@ function courseQuestionFeedback(question, order, picked, daily) {
 
 function renderCourseQuestion(lesson, index, entry) {
   const question = lesson.quiz[index];
+  const revised=lesson.date?null:amendedExamples[lesson.key+'#'+index];
+  const editorialNote=!revised?'':'<div class="hint" style="border-left:3px solid #cf9338;padding:8px 12px">이전 문항에는 다른 해석도 가능합니다. 기존 단원 기록은 유지되며 아래 교재 문항으로 다시 확인할 수 있습니다.<details><summary>교재 v2.9.0 연습</summary><p>'+jp(revised.prompt)+'</p><p>'+[2,0,3,1].map(i=>jp(revised.options[i])).join('　/　')+'</p><details><summary>정답과 해설</summary>'+jp(revised.options[0])+' · '+esc(revised.explanation)+'</details></details></div>';
   const shuffleId = lesson.date ? lesson.number : (lesson.legacyNumber || previousLessons.length + (lesson.priorNumber || priorCourseLessons.length + lesson.number));
   const order = courseChoiceOrder(shuffleId, index);
   const picked = entry.choices[index];
@@ -1463,7 +1513,7 @@ function renderCourseQuestion(lesson, index, entry) {
     ? '<span lang="ja">' + rich(question.marked[0]) + '<u>' + rich(question.marked[1]) + '</u>' + rich(question.marked[2]) + '</span>'
     : jp(question.prompt || '');
   const feedback = revealed ? courseQuestionFeedback(question, order, picked, Boolean(lesson.date)) : '';
-  return '<fieldset class="course-question" data-course-row="' + index + '"><legend><span class="course-question-number">' +
+  return editorialNote+'<fieldset class="course-question" data-course-row="' + index + '"><legend><span class="course-question-number">' +
     number(index + 1) + '.</span> ' + heading + '</legend>' +
     (hint ? '<p class="course-question-hint">' + esc(hint) + '</p>' : '') +
     (question.prompt ? '<p class="course-prompt">' + stem + '</p>' : '') +
@@ -1615,7 +1665,7 @@ function showGrammarCourse(show, focus = true, daily = false) {
   if (!dailyMode) dgTicket++;
   updateGrammarMode();
   const panel = byId('course-panel');
-  panel.hidden = !show;
+  panel.hidden = !show; revBanner();
   byId('daily-classroom').hidden = show;
   byId('course-open').hidden = show;
   byId('course-exit').hidden = !show;
@@ -1781,7 +1831,7 @@ let dgLevel = 'N5';
 let dgView = 'practice';
 let dgTicket = 0;
 let dailyMode = false;
-const dgProgressKey = day => 'jlpt-daily-grammar-progress:' + day;
+const dgProgressKey = day => (day.endsWith('@r2')?'jlpt-daily-grammar-r2-progress:':'jlpt-daily-grammar-progress:') + day.slice(0,10);
 
 function validateDailyPack(pack, day) {
   const label = '데일리 문법 원고의 날짜·문형·선지를 확인하세요.';
@@ -1826,23 +1876,23 @@ function validateDailyPack(pack, day) {
 }
 
 const cleanDailyProgress = snapshot => cleanCourseProgress(snapshot, 1, dgCounts);
-function dailyProgress(day) {
+function baseDaily(day) {
   let state = dgHistory.get(day);
   if (!state) { state = emptyCourseProgress(1); dgHistory.set(day, state); }
   try { mergeCourseProgress(state, cleanDailyProgress(parseRecords(localStorage.getItem(dgProgressKey(day))))); }
   catch { courseStorageAvailable = false; }
   return state;
 }
-function persistDaily(day, state) {
+function persistBase(day, state) {
   dgHistory.set(day,state);
   try { localStorage.setItem(dgProgressKey(day),JSON.stringify(state)); }
   catch { courseStorageAvailable = false; }
   byId('course-storage-warning').hidden = courseStorageAvailable && editionStorageAvailable;
 }
 function restoreDailyProgress(day, incoming) {
-  const state = dailyProgress(day);
+  const state = baseDaily(day);
   mergeCourseProgress(state,incoming);
-  persistDaily(day,state);
+  persistBase(day,state);
 }
 function dailyLesson() {
   const index = dgLevels.indexOf(dgLevel);
@@ -1864,7 +1914,7 @@ function dailyIdentity(pack) {
     [q.kind,q.focus,q.prompt||'',q.options,q.sequence||[]])]));
 }
 async function checkDailyReplacement(pack) {
-  if (!hasCourseProgress(dailyProgress(pack.date))) return;
+  if (!hasCourseProgress(baseDaily(pack.date))) return;
   const old = await loadGrammarPack(pack.date) || (pack.date === dgFeed.latest.date ? dgFeed.latest : null);
   check(!old || dailyIdentity(old) === dailyIdentity(pack),
     pack.date + ' 데일리 문법에 풀이 기록이 있어 문제나 보기 순서가 다른 원고를 등록할 수 없습니다.');
@@ -1928,7 +1978,7 @@ function renderDailyLesson() {
     (dgView==='practice' ? renderCourseQuiz(l,e) : renderDailyNotes(l));
   updateCourseQuiz(l,e);
 }
-function renderDailyFrame() {
+function renderDailyFrame() { revBanner();
   const ordered=[...dgDates].sort().reverse();
   byId('dg-date').innerHTML=ordered.map(d=>'<option value="'+d+'"'+(d===dgDay?' selected':'')+'>'+esc(displayDate(d))+'</option>').join('');
   byId('course-storage-warning').hidden=courseStorageAvailable && editionStorageAvailable;
@@ -1954,6 +2004,10 @@ async function openDaily(requestedDay = null, refresh = false) {
     if(ticket!==dgTicket) return;
     const day=requestedDay || [...dgDates].sort().at(-1);
     check(validDate(day) && dgDates.has(day),'등록된 날짜를 선택하세요.');
+    if(useNew(day)){
+      dgPack=validateDailyPack(revisions.get(day).pack,day);dgDay=day;dgView='practice';
+      renderDailyFrame();dailyStatus('개정 R2 · 이전판과 별도로 채점합니다.');return;
+    }
     const stored = await loadGrammarPack(day);
     let pack = stored || (day === dgFeed.latest.date ? dgFeed.latest : dgFeed.archive?.[day]);
     if (dgWebDates.has(day)) {
@@ -2084,7 +2138,9 @@ async function entriesFromBackup(zip) {
     const item = parseJson(await zipEntryText(zip.file('daily-grammar/' + day + '.json'), 2 * 1024 * 1024), '데일리 문법 백업을 읽을 수 없습니다.');
     dailyItems.push({pack:validateDailyPack(item.pack, day), progress:cleanDailyProgress(item.progress)});
   }
-  return { entries, dailyItems, grammarCourse: header.grammarCourse, previousGrammarCourse: header.previousGrammarCourse };
+  const extra=zip.file('dec-r2.json')?parseJson(await zipEntryText(zip.file('dec-r2.json'),3*1024*1024),'개정 백업을 읽을 수 없습니다.'):[]; 
+  check(Array.isArray(extra)&&extra.length<=3 && extra.every(e=>revisions.get(e?.date)?.study.version===e?.version && e?.version==='v1.3.1'),'개정판의 날짜 또는 버전을 확인하세요.');
+  return { entries, dailyItems, extra, grammarCourse: header.grammarCourse, previousGrammarCourse: header.previousGrammarCourse };
 }
 async function readFile(file) {
   if (/\.html?$/i.test(file.name)) {
@@ -2098,14 +2154,20 @@ async function readFile(file) {
   check(file.size <= MAX_EDITION_BYTES, '회차 ZIP이 너무 큽니다.');
   return { entries: [editionFromHtml(await zipEntryText(packedHtml(zip)), file, true)] };
 }
-async function receiveEntries(entries, dailyItems = []) {
+async function receiveEntries(entries, dailyItems = [],extra=[]) {
+  entries=entries.filter(entry=>{
+    const r=revisions.get(entry.date);
+    if(!r||entry.study.version!==r.study.version)return true;
+    check(compatibleStudy(r.study,entry.study),'개정판과 문항 구성이 다릅니다.');
+    extra.push({date:entry.date,records:entry.importedRecord});return false;
+  });
   const updated = [];
   const imported = [];
   for (const entry of entries) {
     const { importedRecord, dailyPack, ...edition } = entry;
     if (dailyPack) dailyItems.push({pack:dailyPack});
     const previous = await getEdition(edition.date);
-    const history = getDateRecords(edition.date);
+    const history = readBase(edition.date);
     if (previous) {
       const answers = Object.keys(history.answers);
       const marks = Object.keys(history.marks);
@@ -2128,11 +2190,16 @@ async function receiveEntries(entries, dailyItems = []) {
     if (item.progress) restoreDailyProgress(item.pack.date, item.progress);
   }
   for (const entry of imported) {
-    const merged = cleanRecords(mergeRecords(getDateRecords(entry.date), entry.record), entry.study);
-    if (Object.values(merged).some(field => Object.keys(field).length)) saveDateRecords(entry.date, merged);
+    const merged = cleanRecords(mergeRecords(readBase(entry.date), entry.record), entry.study);
+    if (Object.values(merged).some(field => Object.keys(field).length)) writeBase(entry.date, merged);
+  }
+  for(const e of extra){
+    const id=e.date+'@r2';
+    if(e.records)writeBase(id,cleanRecords(mergeRecords(readBase(id),e.records),revisions.get(e.date).study));
+    if(e.progress)restoreDailyProgress(id,cleanDailyProgress(e.progress));
   }
   for (const entry of updated) catalog.set(entry.date, dateSummary(entry));
-  return updated.map(entry => entry.date);
+  return [...new Set([...updated,...extra].map(entry=>entry.date))];
 }
 let adding = false;
 async function addFiles(files) {
@@ -2149,9 +2216,9 @@ async function addFiles(files) {
     row.textContent = file.name + ' 확인 중…';
     list.append(row);
     try {
-      const { entries, dailyItems = [], grammarCourse, previousGrammarCourse } = await readFile(file);
+      const { entries, dailyItems = [], extra=[], grammarCourse, previousGrammarCourse } = await readFile(file);
       const perform = async () => {
-        const dates = await receiveEntries(entries, dailyItems);
+        const dates = await receiveEntries(entries, dailyItems, extra);
         return { dates, restoredCourse: restoreCourseProgress(grammarCourse, previousGrammarCourse) };
       };
       const { dates, restoredCourse } = navigator.locks
@@ -2179,20 +2246,21 @@ async function exportBackup() {
     const dates = Array.from(catalog.keys()).sort();
     const zip = new JSZip();
     const grammarRecords = courseBackupData();
-    const grammarDays = [...new Set([dgFeed.latest.date, ...await storedGrammarDates()])].sort();
+    const grammarDays = [...new Set([...dgFeed.dates, ...await storedGrammarDates()])].sort();
     for (const day of grammarDays) {
-      const pack = await loadGrammarPack(day) || (day === dgFeed.latest.date ? dgFeed.latest : null);
+      const pack = await loadGrammarPack(day) || (day === dgFeed.latest.date ? dgFeed.latest : dgFeed.archive?.[day]) || await readStudyFile('assets/daily-grammar/'+day+'.json');
       check(pack, day + ' 데일리 문법 자료를 읽을 수 없습니다.');
-      zip.file('daily-grammar/' + day + '.json', JSON.stringify({pack, progress:dailyProgress(day)}));
+      zip.file('daily-grammar/' + day + '.json', JSON.stringify({pack, progress:baseDaily(day)}));
     }
     zip.file(BACKUP_INDEX, JSON.stringify({ format: 'jlpt-daily-study', version: GUARD_VERSION, dates, dailyGrammarDates:grammarDays, ...grammarRecords }));
     for (const date of dates) {
       const edition = await getEdition(date);
       check(edition, date + ' 회차를 다시 열어 확인해 주세요.');
-      zip.file('editions/' + date + '.json', JSON.stringify({ study: edition.study, records: cleanRecords(getDateRecords(date), edition.study) }));
+      zip.file('editions/' + date + '.json', JSON.stringify({ study: edition.study, records: cleanRecords(readBase(date), edition.study) }));
     }
+    zip.file('dec-r2.json',JSON.stringify([...revisions].map(([date,r])=>({date,version:r.study.version,records:cleanRecords(readBase(date+'@r2'),r.study),progress:baseDaily(date+'@r2')}))));
     const blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE' });
-    download('JLPT_Daily_Backup_' + todayISO() + '.zip', blob);
+    download('JLPT_Daily_Backup_v1.10.0_' + todayISO() + '.zip', blob);
     status.textContent = dates.length + '개 회차와 데일리 문법 ' + grammarDays.length + '회차의 문제·기록을 백업했습니다.';
   } catch (error) {
     status.textContent = '백업 저장 실패 · ' + (error.message || '회차를 다시 확인해 주세요.');
@@ -2240,7 +2308,7 @@ function updateProgress() {
   const counter = byId('dates').querySelector('[aria-current="date"] small');
   if (counter) counter.textContent = total + '/300';
 }
-function updateHeading() {
+function updateHeading() { revBanner();
   byId('edition-date').dateTime = study.date;
   byId('edition-date').textContent = displayDate(study.date);
   byId('edition-heading').textContent = displayDate(study.date, false) + ' 회차';
@@ -2255,7 +2323,7 @@ async function getEdition(date) {
   const edition = date === seed.date ? seed :
     {date, study:validateStudy(await DailyCatalog.read(row)), files:{}, publishedHash:row.sha256};
   if (stored) {
-    const records = getDateRecords(date);
+    const records = readBase(date);
     if (Object.values(records).some(entries => Object.keys(entries).length) &&
         !compatibleStudy(stored.study, edition.study)) {
       notice('기존 답안과 공개 수정본의 문제가 달라 저장된 회차를 열었습니다.');
@@ -2274,7 +2342,7 @@ let selection = 0;
 async function selectEdition(date, reset = true) {
   const request = ++selection;
   let edition;
-  try { edition = await getEdition(date); }
+  try { edition = useNew(date)?revisions.get(date):await getEdition(date); }
   catch { showStorageStatus(); notice('회차를 읽을 수 없습니다.'); return; }
   if (request !== selection) return;
   if (!edition) { notice('파일을 다시 등록해 주세요.'); return; }
