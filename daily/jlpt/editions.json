@@ -193,34 +193,52 @@
   {
     "id": "2026-12-19",
     "date": "2026-12-19",
-    "version": "v1.3.0",
-    "revision": "r1",
-    "file": "editions/2026-12-19-r1.json",
-    "sha256": "05089d566cc766f4b1cef8265ec1c3a5cbd301fd475654b629350408ab808fdc",
+    "version": "v1.3.1",
+    "revision": "r2",
+    "file": "editions/2026-12-19-r2.json",
+    "sha256": "3fe6bda4f407fd350cd7aec3a1eb29c7e5629ba3ab1988f782aab022078cc9cf",
     "questions": 300,
     "release": null,
-    "webOnly": true
+    "webOnly": true,
+    "previous": {
+      "file": "editions/2026-12-19-r1.json",
+      "revision": "r1",
+      "sha256": "05089d566cc766f4b1cef8265ec1c3a5cbd301fd475654b629350408ab808fdc",
+      "version": "v1.3.0"
+    }
   },
   {
     "id": "2026-12-20",
     "date": "2026-12-20",
-    "version": "v1.3.0",
-    "revision": "r1",
-    "file": "editions/2026-12-20-r1.json",
-    "sha256": "a709934f6f349a907ff20d0a58d1372154da99e675d7565f4d8e65801677a93e",
+    "version": "v1.3.1",
+    "revision": "r2",
+    "file": "editions/2026-12-20-r2.json",
+    "sha256": "0faebf3403166539420ab342b446239c9e61894ec539422c7ac83b884bd58823",
     "questions": 300,
     "release": null,
-    "webOnly": true
+    "webOnly": true,
+    "previous": {
+      "file": "editions/2026-12-20-r1.json",
+      "revision": "r1",
+      "sha256": "a709934f6f349a907ff20d0a58d1372154da99e675d7565f4d8e65801677a93e",
+      "version": "v1.3.0"
+    }
   },
   {
     "id": "2026-12-21",
     "date": "2026-12-21",
-    "version": "v1.3.0",
-    "revision": "r1",
-    "file": "editions/2026-12-21-r1.json",
-    "sha256": "62eec4542e6c12007e12075aa51d4584dce9dc8a5d3b4d247841f3c4faf4dcc1",
+    "version": "v1.3.1",
+    "revision": "r2",
+    "file": "editions/2026-12-21-r2.json",
+    "sha256": "f2262eaa0034f7ba3591d3a45be0884c786d4275edb98f4ba83b5d74f18dc9aa",
     "questions": 300,
     "release": null,
-    "webOnly": true
+    "webOnly": true,
+    "previous": {
+      "file": "editions/2026-12-21-r1.json",
+      "revision": "r1",
+      "sha256": "62eec4542e6c12007e12075aa51d4584dce9dc8a5d3b4d247841f3c4faf4dcc1",
+      "version": "v1.3.0"
+    }
   }
 ]
