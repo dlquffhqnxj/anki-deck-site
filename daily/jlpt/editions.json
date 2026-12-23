@@ -276,5 +276,27 @@
       "sha256": "9f09b366ab3ecfeb88e92756dbb141d3da528e5e1dc89d387c4bd238fede282b",
       "version": "v1.3.2"
     }
+  },
+  {
+    "id": "2026-12-22",
+    "date": "2026-12-22",
+    "version": "v1.6.0",
+    "revision": "r2",
+    "file": "editions/2026-12-22-r2.json",
+    "sha256": "d595e39a98ad0c6f7e729fb0669b36bb6e87a893b7f1e104afd85f78416bc794",
+    "questions": 300,
+    "release": null,
+    "webOnly": true
+  },
+  {
+    "id": "2026-12-23",
+    "date": "2026-12-23",
+    "version": "v1.6.0",
+    "revision": "r1",
+    "file": "editions/2026-12-23-r1.json",
+    "sha256": "3893b0de2c02178277f6edb02b1e5b969a0d4db21891fbe33b18977bf1d5ee66",
+    "questions": 300,
+    "release": null,
+    "webOnly": true
   }
 ]
