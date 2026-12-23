@@ -1,5 +1,5 @@
 /* Original questions for the browser-based study experience. */
-const toeicDeck = {id: 'toeic-lab-v1.4.2-rc3', name: 'TOEIC LAB 통합'};
+const toeicDeck = {id: 'toeic-lab-v1.4.3-rc1', name: 'TOEIC LAB 통합'};
 
 window.STUDY_COURSES = [
   {
