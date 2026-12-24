@@ -1,6 +1,6 @@
 /* Localhost Chromium smoke test — isolated synthetic records only. */
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
-const {chromium}=require('playwright');
+const {chromium,devices}=require('playwright');
 const root=path.resolve(__dirname,'..');
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8'};
 const server=http.createServer((req,res)=>{try{const rel=decodeURIComponent(new URL(req.url,'http://localhost').pathname).slice(1),p=path.resolve(root,rel);
@@ -20,7 +20,7 @@ const server=http.createServer((req,res)=>{try{const rel=decodeURIComponent(new 
  const fixed={version:4,last:{day:1,time},days:{1:{choices:Array(20).fill(0),graded:true,best:20,time}}};
  const prior={answers:{'N1-gquiz-01':{choice:2,graded:true,time}},marks:{},retries:{},exams:{}};
  await context.addInitScript(({oldData,legacyR2,daily,fixed,prior})=>{if(!sessionStorage.getItem('v24-seeded')){localStorage.setItem('jlpt-study:2026-12-24:records:1',JSON.stringify(oldData));localStorage.setItem('jlpt-study:2026-12-24:records:r2-20261224:1',JSON.stringify(legacyR2));localStorage.setItem('jlpt-daily-grammar-progress:2026-12-24',JSON.stringify(daily));localStorage.setItem('jlpt-grammar-course:4',JSON.stringify(fixed));localStorage.setItem('jlpt-study:2026-12-23:records:1',JSON.stringify(prior));sessionStorage.setItem('v24-seeded','1');}},{oldData,legacyR2,daily,fixed,prior});
- await context.addInitScript(()=>{if(!sessionStorage.getItem('v26-seeded')){const time=Date.now();for(let n=1;n<=22;n++){const day='2026-12-'+String(n).padStart(2,'0'),key='jlpt-study:'+day+(n>=19?':records:r4:1':':records:1');localStorage.setItem(key,JSON.stringify({answers:{'N1-gquiz-01':{choice:n%4,graded:true,time}},marks:{'N1-gquiz-01':{checked:true,time}},retries:{'N1-gquiz-01':{choice:n%4,count:2,time}},exams:{}}));}sessionStorage.setItem('v26-seeded','1');}});
+ await context.addInitScript(()=>{if(!sessionStorage.getItem('v26-seeded')){const time=Date.now();for(let n=1;n<=22;n++){const day='2026-12-'+String(n).padStart(2,'0'),key='jlpt-study:'+day+(n>=19&&n<=21?':records:r4:1':':records:1');localStorage.setItem(key,JSON.stringify({answers:{'N1-gquiz-01':{choice:n%4,graded:true,time}},marks:{'N1-gquiz-01':{checked:true,time}},retries:{'N1-gquiz-01':{choice:n%4,count:2,time}},exams:{}}));}sessionStorage.setItem('v26-seeded','1');}});
  const t=Date.now();await page.goto(url);await page.locator('#rev-name').filter({hasText:'R2 개정판'}).waitFor({timeout:60000});
  await page.locator('#v24-dashboard').waitFor();await page.locator('[data-level=N1]').click();await page.locator('[data-view=core]').click();
  const q=id=>page.locator('[data-question="'+id+'"]');
@@ -84,15 +84,21 @@ const server=http.createServer((req,res)=>{try{const rel=decodeURIComponent(new 
  assert.equal(restored.r1.exams.N1.phase,'done');assert.equal(restored.r2.exams.N2.phase,'done');assert(!restored.r2.exams.N1);
  const extras=await other.evaluate(()=>({daily:JSON.parse(localStorage.getItem('jlpt-daily-grammar-progress:2026-12-24')),fixed:JSON.parse(localStorage.getItem('jlpt-grammar-course:4')),prior:JSON.parse(localStorage.getItem('jlpt-study:2026-12-23:records:1'))}));
  assert.equal(extras.daily.days[1].best,30);assert.equal(extras.fixed.days[1].best,20);assert.equal(extras.prior.answers['N1-gquiz-01'].choice,2);
- const restoredRows=await other.evaluate(()=>Array.from({length:22},(_,i)=>{const n=i+1,day='2026-12-'+String(n).padStart(2,'0'),key='jlpt-study:'+day+(n>=19?':records:r4:1':':records:1');return JSON.parse(localStorage.getItem(key)||'null')}));
- for(let i=0;i<22;i++){const r=restoredRows[i];assert.equal(r.answers['N1-gquiz-01'].choice,(i+1)%4,'date '+(i+1));assert.equal(r.marks['N1-gquiz-01'].checked,true);assert.equal(r.retries['N1-gquiz-01'].count,2);}
+ const restoredRows=await other.evaluate(()=>Array.from({length:22},(_,i)=>{const n=i+1,day='2026-12-'+String(n).padStart(2,'0'),key='jlpt-study:'+day+(n>=19&&n<=21?':records:r4:1':':records:1');return JSON.parse(localStorage.getItem(key)||'null')}));
+ for(let i=0;i<22;i++){const r=restoredRows[i];assert(r,'missing record date '+(i+1));assert.equal(r.answers['N1-gquiz-01'].choice,(i+1)%4,'date '+(i+1));assert.equal(r.marks['N1-gquiz-01'].checked,true);assert.equal(r.retries['N1-gquiz-01'].count,2);}
  results.all24='PASS';results.v25_to_v26='PASS';
 
  results.prior='PASS';results.retry_mark='PASS';results.mock='PASS';results.daily='PASS';results.fixed='PASS';
 
  const restoredBridge=await other.evaluate(()=>JSON.parse(localStorage.getItem('jlpt-v25-anki-snapshot:1')));assert.equal(Object.values(restoredBridge)[0].reps,3);results.analysis='PASS';results.expression='PASS';results.bridge='PASS';results.r1='PASS';
+ const touch=[];for(const name of ['iPhone 13','iPad Mini']){
+  const ctx=await browser.newContext({...devices[name]}),p=await ctx.newPage();await p.goto(url);await p.locator('#rev-name').filter({hasText:'R2 개정판'}).waitFor({timeout:60000});await p.locator('#course-open').tap();await p.locator('.v26-grammar-qa').waitFor({timeout:30000});const overflow=await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);assert(!overflow,name+' touch viewport overflows');touch.push({device:name,engine:'Chromium emulation',overflow});await ctx.close();
+ }
+ results.touch=touch;
  const benchmark=[];for(const version of ['25','26','26','25','25','26']){
-  const ctx=await browser.newContext({viewport:{width:1440,height:900}}),p=await ctx.newPage();const start=Date.now();
+  const ctx=await browser.newContext({viewport:{width:1440,height:900}}),p=await ctx.newPage();
+  await ctx.addInitScript(()=>{if(!sessionStorage.getItem('bench-seeded')){const time=Date.now();for(let n=1;n<=23;n++){const day='2026-12-'+String(n).padStart(2,'0'),key='jlpt-study:'+day+(n>=19&&n<=21?':records:r4:1':':records:1');localStorage.setItem(key,JSON.stringify({answers:{'N1-gquiz-01':{choice:n%4,graded:true,time}},marks:{},retries:{},exams:{}}));}sessionStorage.setItem('bench-seeded','1');}});
+  const start=Date.now();
   await p.goto(url.replace('index-v26.html','index-v'+version+'.html'));await p.locator('#rev-name').filter({hasText:'R2 개정판'}).waitFor({timeout:60000});await p.locator('#v25-analysis-open').waitFor();
   const boot=Date.now()-start,ts=Date.now();await p.locator('#v25-analysis-open').click();await p.locator('#v25-summary').filter({hasText:'7200'}).waitFor({timeout:30000});
   const scan=Date.now()-ts;benchmark.push({version,boot_ms:boot,scan_ms:scan});await ctx.close();
