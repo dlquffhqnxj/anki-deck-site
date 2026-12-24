@@ -13,3 +13,10 @@
 - V2.4 legacy route remains; V2.5 opt-in page only. No automatic daily generation/scheduling changes. Public text asset allowlist adds 3 files; no private APKG/ZIP/PDF/index/registry or user records.
 - Chromium automation: see publish workflow and qa-v24/qa-v25 reports; initial commit requires successful run to claim browser validation.
 - Real offline HTML rendering and physical iPhone/iPad, user personal backup/AnkiWeb: not verified in this environment. Use existing V2.4 fallback and export a backup before changing devices or offline file paths.
+
+## First browser evidence (GitHub 51485543139, quality job 159108357573)
+- V2.4 Chromium PASS: R1/R2, backup, 375/768/1440px overflow 0, test elapsed 4,671ms (includes test steps, not page load).
+- V2.5 Chromium PASS: R1 page, cumulative filter, local fixture expression search, imported snapshot, old/new backup round trip, 375/768/1440px overflow 0, test elapsed 5,345ms. Synthetic data only.
+- Original publish job cancelled by concurrent Deck Maker merge 21c2f2e303f956998d9a6e1ed6eb1a29c962a6f3; use the newer combined-head publish result, never revert unrelated Deck Maker work.
+- Additional rollback/restore test seeds prior date, actual revision-specific mock sessions, retry and flags, daily grammar and fixed grammar course; final status is recorded after the next GitHub run.
+- Bridge actual three source APKG collection-copy tests: each modified one note and matched remaining 719, skipped 1, SHA256 unchanged; duplicate GUID registry rejected.
