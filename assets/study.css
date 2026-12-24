@@ -326,3 +326,16 @@
   .review-row { grid-template-columns: 1fr; }
   .review-actions > * { flex: 1 1 100%; }
 }
+
+/* 44px project touch-target goal for study actions (not a WCAG conformance claim). */
+.study-page .lab-text-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 6px;
+}
+.study-page :is(.lab-icon-button,.lab-subjects a,.lab-tabs button,.period-controls button,.confidence button,.lab-button,.answer-option,.concept-confidence label) { min-width: 44px; }
+.study-page :is(.evidence-picker summary,.anki-review-help summary,.concept-answer summary,.review-choice) { min-height: 44px; min-width: 44px; }
+.study-page .question-tools { align-items: center; }
