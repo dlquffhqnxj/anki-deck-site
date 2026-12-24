@@ -2,6 +2,12 @@
 
 [제작기 열기](https://dlquffhqnxj.github.io/anki-deck-site/deck-maker/)
 
+## v1.2.0 · 2026-12-24
+
+- Add seven subject-specific authoring variants: TOEIC vocabulary and RC, JLPT vocabulary, grammar recall and choice, electrical concepts/formulas and CBT. New identity namespaces; old schemas remain unchanged.
+- Add local PNG/JPEG/WebP and MP3/WAV/OGG files, reference and signature validation, offline preview, APKG media map, and per-file SHA-256 in MASTER, QA, RUN and manifest. Caps: 8 MiB each / 16 MiB total. Rights, semantic quality and physical-device checks remain separate.
+- Reuse validated prior-candidate media during updates. Do not migrate existing external note types, overwrite existing decks or include private source cards in public fixtures.
+
 ## v1.1.0 · 2026-12-24
 
 - Apply the first three producer improvements: targeted RULE-05/06/07 checks, card QA ledger, and explicit workbook-sheet audit with source row records. Existing renderer baseline remains RULE-06 v1.3.0; latest common policy is partially implemented.
