@@ -112,7 +112,8 @@ const {chromium}=require('playwright');
    assert.match(await audio.getAttribute('src'),/^data:audio\/wav;base64,/);
    assert.deepEqual(errors,[]);
    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);
-   if(overflow)console.log('Overflow elements',await page.evaluate(()=>[...document.querySelectorAll('*')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,15).map(e=>[e.tagName,e.id,String(e.className),Math.round(e.getBoundingClientRect().right)])));\n   assert.equal(overflow,false,'Professional model horizontal overflow '+width);
+   if(overflow)console.log('Overflow elements',await page.evaluate(()=>[...document.querySelectorAll('*')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,15).map(e=>[e.tagName,e.id,String(e.className),Math.round(e.getBoundingClientRect().right)])));
+   assert.equal(overflow,false,'Professional model horizontal overflow '+width);
    results.push({sample:'maker-subject-media-'+width,offline:true,widths:[{width,overflow}],image_decode:'PASS',audio_element:'PASS'});
    await context.close();
   }
