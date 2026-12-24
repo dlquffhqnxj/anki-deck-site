@@ -34,6 +34,11 @@ jobs:
           cp -R "$RUNNER_TEMP/deck-maker-release/rule-06/." deck-maker/rule-06/
           python3 munkyeol/stage-dictionaries.py munkyeol/furigana
           python3 scripts/stage_pages.py "$RUNNER_TEMP/pages-dist" --report "$RUNNER_TEMP/pages-manifest.json"
+      - name: Retain reviewed public staging manifest
+        uses: actions/upload-artifact@v6
+        with:
+          name: public-preflight-manifest
+          path: ${{ runner.temp }}/pages-manifest.json
   publish:
     if: github.event_name != 'pull_request'
     permissions:
@@ -82,6 +87,11 @@ jobs:
         run: |
           python3 scripts/test_stage_pages.py
           python3 scripts/stage_pages.py "$RUNNER_TEMP/pages-dist" --report "$RUNNER_TEMP/pages-manifest.json"
+      - name: Retain deployed public staging manifest
+        uses: actions/upload-artifact@v6
+        with:
+          name: public-pages-manifest
+          path: ${{ runner.temp }}/pages-manifest.json
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
