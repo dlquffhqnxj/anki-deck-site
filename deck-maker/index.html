@@ -629,11 +629,11 @@ html.anki-guide body>.layout,html.anki-guide body>.skip-link{display:none}
     <main id="main" class="main" tabindex="-1">
       <header class="topbar">
         <div class="location"><span>워크스페이스</span><span aria-hidden="true">/</span><strong id="current-location">덱 제작</strong></div>
-        <div class="ug-entry-links"><a class="button secondary compact" href="?guide=anki" target="_blank" rel="noopener">Anki 사용법</a><a id="portable-link" class="button secondary compact" href="./index.html" download="Anki_Deck_Operations_v0.14.0.html">오프라인 실행본</a></div>
+        <div class="ug-entry-links"><a class="button secondary compact" href="?guide=anki" target="_blank" rel="noopener">Anki 사용법</a><a id="portable-link" class="button secondary compact" href="./index.html" download="Anki_Deck_Operations_v1.1.0.html">오프라인 실행본</a></div>
       </header>
       <div class="content">
         <section id="view-decks" class="view">
-          <div class="hero work-hero"><div><div class="hero-title"><h1>내 덱</h1><span class="version">v0.14.0</span></div><p>덱을 골라 오늘 작성한 노트를 더하고 누적된 카드로 Anki 덱을 만드세요.</p></div>
+          <div class="hero work-hero"><div><div class="hero-title"><h1>내 덱</h1><span class="version">v1.1.0</span></div><p>덱을 골라 오늘 작성한 노트를 더하고 누적된 카드로 Anki 덱을 만드세요.</p></div>
             <div class="desk-actions"><button type="button" id="desk-new" class="button primary">새 덱 만들기</button><button type="button" id="desk-contrast-sample" class="button secondary">혼동 표현 10쌍 열기</button><button type="button" id="desk-import" class="button secondary">백업 복원</button><input type="file" id="desk-backup-file" accept=".zip" hidden></div></div>
           <p id="desk-status" class="desk-status" role="status" aria-live="polite"></p>
           <form id="desk-create" class="panel" hidden><div class="panel-head"><h2>새 덱 만들기</h2></div><div class="form-body">
@@ -718,7 +718,7 @@ html.anki-guide body>.layout,html.anki-guide body>.skip-link{display:none}
         <section id="view-work" class="view" hidden>
           <div class="hero work-hero">
             <div>
-              <div class="hero-title"><h1>Anki 덱 운영 플랫폼</h1><span class="version">v0.14.0</span></div>
+              <div class="hero-title"><h1>Anki 덱 운영 플랫폼</h1><span class="version">v1.1.0</span></div>
               <p>제작 모델을 고르고, 학습할 내용을 입력해 나만의 Anki 덱을 만드세요.</p>
             </div>
             <a class="button secondary" href="#design">기존 APKG 디자인 편집</a>
@@ -784,7 +784,15 @@ html.anki-guide body>.layout,html.anki-guide body>.skip-link{display:none}
                     <span class="file-check" aria-hidden="true">✓</span>
                     <div><strong id="source-name"></strong><small id="source-note"></small></div>
                   </div>
-                  <button id="load-sample" class="button text-button sample-button" type="button">N5 표본 불러오기</button>
+                  <details id="master-audit" hidden open><summary>MASTER 시트 감사 및 매핑</summary>
+                    <p id="master-summary" role="status"></p><label for="master-sheet">제작할 원장 시트</label>
+                    <select id="master-sheet" name="sheetSelection"></select>
+                    <p class="form-hint">한 번에 한 카드 모델·시트만 선택합니다. 기존 외부 GUID는 참고값이며 신규 후보만 허용합니다. 기존 덱의 변경은 원래 제작 경로를 사용하세요.</p>
+                    <ul id="master-sheets" style="max-height:16rem;overflow:auto;overflow-wrap:anywhere"></ul></details>
+                    <details id="card-quality-center" hidden open><summary>카드별 품질 검수</summary>
+                    <p id="card-quality-summary" role="status"></p><ul id="card-quality-items" style="max-height:18rem;overflow:auto;overflow-wrap:anywhere"></ul>
+                    <button id="card-quality-download" class="button secondary" type="button">전체 검수 결과 JSON</button></details>
+                    <button id="load-sample" class="button text-button sample-button" type="button">N5 표본 불러오기</button>
                   <div id="prior-block" class="prior-block" hidden>
                     <label for="prior-file">이전 후보 ZIP</label>
                     <input type="file" id="prior-file" accept=".zip">
@@ -998,7 +1006,7 @@ html.anki-guide body>.layout,html.anki-guide body>.skip-link{display:none}
               <p><a href="https://github.com/dlquffhqnxj/anki-deck-project/blob/main/20_shared/anki-platform/RULE-06_Anki_Operating_Platform_Common_UI_v1.7.0.md">RULE-06 화면·동작 기준</a> · <a href="https://github.com/dlquffhqnxj/anki-deck-project/blob/main/20_shared/anki-platform/RULE-07_Anki_Production_and_Textbook_Standard_v1.3.0.md">RULE-07 제작·이관 기준</a></p>
             </section>
             <section class="panel rule-panel"><h2>웹 제작 모델의 적용 기준</h2>
-              <p>웹 제작기의 등록된 카드 템플릿에는 2026-11-19의 RULE-06 v1.3.0을 적용합니다. 후보 ZIP의 RUN.json과 manifest.json에 실제 적용한 기준, 모델, 카드 템플릿, 기능 기본값과 검수 결과를 기록합니다.</p>
+              <p>현행 운영 기준 RULE-05 v1.3.0 · RULE-06 v1.7.0 · RULE-07 v1.3.0의 입력 감사·카드별 QA·식별자 보존·후보 배포 규칙을 1차 적용합니다. 기존 카드 렌더러는 RULE-06 v1.3.0 기준을 유지하며, 신규 모델과 실제 기기 검수는 별도입니다. 후보 ZIP의 RUN.json과 manifest.json에 실제 적용한 기준, 모델, 카드 템플릿, 기능 기본값과 검수 결과를 기록합니다.</p>
               <p><a href="https://chatgpt.com/library?file_id=libfile_fde3_f-6784c1c2338c8191a946cfcea8580c3f_17fbaae948688191b4639cf7c25daad8&amp;account_id=personal" target="_blank" rel="noopener noreferrer">운영 기준 원문</a></p>
               <p>2.3절 운영 부록 v1.0.0(2026-12-03)에 따라 전체 덱과 이번 적용 수량, 카드 하단 업데이트 노트를 함께 기록합니다.</p>
               <p><a href="https://github.com/dlquffhqnxj/anki-deck-site/blob/main/deck-maker/RULE-06-RELEASE-REPORTING.md">12월 3일 보완 기준 전문</a></p>
@@ -1017,7 +1025,7 @@ html.anki-guide body>.layout,html.anki-guide body>.skip-link{display:none}
                 <p>원음 200트랙에서 표기·읽기 2,145쌍에 발췌 파일 2,144개를 연결했습니다. 52쌍은 추가 확인 대상입니다.</p>
               </details>
             </section>
-            <section class="panel rule-panel"><h2>제작기 변경 이력</h2><p><b>v0.14.0 · 2026-12-10</b> 공통 플랫폼과 운영 기준, TOEIC RC 체험과 덱 이관 안내를 연결했습니다.</p><p><b>v0.13.0 · 2026-12-03</b> 카드 하단과 별도 HTML에서 이전판과 현재판의 전체·급수별 수량과 필드 변경을 비교합니다.</p><p><b>v0.12.0 · 2026-11-27</b> 정답 위치 이동, Anki 플래그, 개념 연결, 복습 프리셋, 반복 실패 노트 검수, 일본어 발음과 형제 카드 설정 안내를 추가했습니다.</p><p><b>v0.11.0 · 2026-11-27</b> 운영 기준, 검수 근거와 파트별 수량을 기록하고 APKG와 미리보기의 표본 앞뒷면을 대조합니다.</p><p><b>v0.10.1 · 2026-11-26</b> 이전 버전에서 만든 덱의 학습 설정을 불러올 때 발생한 오류를 수정했습니다. Anki 사용법 미리보기를 추가했습니다.</p><p><b>v0.10.0 · 2026-11-26</b> 내 덱에서 공부하고 오답·찍어서 맞힌 답·보기 도움을 세 장씩 복습합니다. 반복한 오답으로 같은 덱에 새 문제를 만들 수 있습니다.</p><p><b>v0.9.0 · 2026-11-26</b> 작성 중인 카드의 앞·뒷면, 누적 후 수량, 초안 이어쓰기와 내 덱에서 APKG 받기를 추가했습니다.</p><p><b>v0.8.0 · 2026-11-26</b> 반복 오답에서 대조 문항을 만들고, 읽기·활용은 보기를 열기 전에 직접 씁니다. 학습 기록을 가져오면 덱 버전별 응답과 오답 보기를 비교할 수 있습니다.</p><p><b>v0.7.0 · 2026-11-26</b> 찍어서 맞힌 문제 복습, 반복된 오답 보기 비교, 원문항과 7일 변형 문항 연결을 추가했습니다. 내 덱에서 누적 수량과 다음 제작 작업을 구분해 표시합니다.</p><p><b>v0.6.0 · 2026-11-26</b> 내 덱, 오늘 분량 비교·누적, 덱 전체 백업·복원, 오답 복습 미션을 추가했습니다.</p><p>v0.5.0 · 2026-11-24　Kanji LAB v1.9.2형과 한자혁명 v1.10.0형 제작 모델을 추가했습니다.</p><p>제작기 버전과 각 덱의 버전은 별도로 기록합니다.</p></section>
+            <section class="panel rule-panel"><h2>제작기 변경 이력</h2><p><b>v1.1.0 · 2026-12-24</b> 현행 운영 기준 연결, 객관식 정답 일치와 카드별 QA, MASTER 시트 감사·선택 및 출처 행 추적. 기존 제작 버전은 그대로 보존합니다.</p><p><b>v0.14.0 · 2026-12-10</b> 공통 플랫폼과 운영 기준, TOEIC RC 체험과 덱 이관 안내를 연결했습니다.</p><p><b>v0.13.0 · 2026-12-03</b> 카드 하단과 별도 HTML에서 이전판과 현재판의 전체·급수별 수량과 필드 변경을 비교합니다.</p><p><b>v0.12.0 · 2026-11-27</b> 정답 위치 이동, Anki 플래그, 개념 연결, 복습 프리셋, 반복 실패 노트 검수, 일본어 발음과 형제 카드 설정 안내를 추가했습니다.</p><p><b>v0.11.0 · 2026-11-27</b> 운영 기준, 검수 근거와 파트별 수량을 기록하고 APKG와 미리보기의 표본 앞뒷면을 대조합니다.</p><p><b>v0.10.1 · 2026-11-26</b> 이전 버전에서 만든 덱의 학습 설정을 불러올 때 발생한 오류를 수정했습니다. Anki 사용법 미리보기를 추가했습니다.</p><p><b>v0.10.0 · 2026-11-26</b> 내 덱에서 공부하고 오답·찍어서 맞힌 답·보기 도움을 세 장씩 복습합니다. 반복한 오답으로 같은 덱에 새 문제를 만들 수 있습니다.</p><p><b>v0.9.0 · 2026-11-26</b> 작성 중인 카드의 앞·뒷면, 누적 후 수량, 초안 이어쓰기와 내 덱에서 APKG 받기를 추가했습니다.</p><p><b>v0.8.0 · 2026-11-26</b> 반복 오답에서 대조 문항을 만들고, 읽기·활용은 보기를 열기 전에 직접 씁니다. 학습 기록을 가져오면 덱 버전별 응답과 오답 보기를 비교할 수 있습니다.</p><p><b>v0.7.0 · 2026-11-26</b> 찍어서 맞힌 문제 복습, 반복된 오답 보기 비교, 원문항과 7일 변형 문항 연결을 추가했습니다. 내 덱에서 누적 수량과 다음 제작 작업을 구분해 표시합니다.</p><p><b>v0.6.0 · 2026-11-26</b> 내 덱, 오늘 분량 비교·누적, 덱 전체 백업·복원, 오답 복습 미션을 추가했습니다.</p><p>v0.5.0 · 2026-11-24　Kanji LAB v1.9.2형과 한자혁명 v1.10.0형 제작 모델을 추가했습니다.</p><p>제작기 버전과 각 덱의 버전은 별도로 기록합니다.</p></section>
             <section class="panel rule-panel"><h2>원본과 모델</h2>
               <p>웹에서 카드 내용을 작성하거나 Excel 표를 붙여넣으면 NoteID를 발급합니다. 기존 NoteID가 있는 자료를 가져올 때는 그 값을 사용합니다. JLPT 한자 모델은 한자 인식·쓰기·대표어 읽기 카드 3장을 만들고, 객관식과 기본 회상은 노트당 1장을 만듭니다.</p>
               <p>기존 한자 MASTER는 핵심 필드를 읽어 신규 덱으로 제작합니다. N2·N3 일일 문항의 TSV 형식도 객관식 모델에서 읽을 수 있습니다.</p>
@@ -4099,7 +4107,19 @@ else if (typeof exports === 'object'){
 })(globalThis, function (Card, Zip, Excel, initSql, sqlBinary) {
   "use strict";
 
-  const VERSION = "0.14.0";
+  const VERSION = "1.1.0";
+  // Reference policy is deliberately separate from the actual renderer baseline.
+  const POLICY = Object.freeze({
+    target:{"RULE-05":"1.3.0","RULE-06":"1.7.0","RULE-07":"1.3.0"},
+    applied:["explicit-source-sheet","source-row-audit","answer-consistency","card-quality-ledger","identity-and-candidate-gates"],
+    deferred:["new-subject-models","media-pipeline","native-import-and-device-evidence"],
+    status:"PARTIAL", rendererBaseline:"1.3.0",
+  });
+  function nextProducerVersion(version) {
+    const [major,minor] = String(version).replace(/^v/,"").split(".").map(Number);
+    if (!Number.isInteger(major) || !Number.isInteger(minor) || major < 0 || minor < 0) throw Error("Invalid producer version");
+    return minor >= 9 ? (major+1)+".1.0" : major+"."+(minor+1)+".0";
+  }
   const Profiles = Card.Profiles;
   const SCHEMA = 1;
   const RULE06 = Object.freeze({
@@ -4430,15 +4450,20 @@ else if (typeof exports === 'object'){
     return { count:rows.length,text:[...header,...rows.map(row => row.map(tsvCell).join("\t"))].join("\n") + "\n" };
   }
 
-  function recordsFromTable(table, model, sourceLabel, allowNewIds = false) {
+  function recordsFromTable(table, model, sourceLabel, allowNewIds = false, workbookMode = false) {
     if (!table.length) throw new Error("원본에서 열 이름을 찾을 수 없습니다.");
     const [header, ...entries] = table;
     const seen = new Set();
-    const map = new Map();
+    const map = new Map(), duplicateHeaders=[];
     header.row.forEach((label, index) => {
       const normalized = normalizeHeader(label);
       if (!normalized) return;
-      if (seen.has(normalized)) throw new Error("원본에 중복 열 이름이 있습니다. " + label);
+      if (seen.has(normalized)) {
+        const old=map.get(normalized);
+        if (!workbookMode || entries.some(({row})=>String(row[old]??"").trim()!==String(row[index]??"").trim()))
+          throw new Error("원본에 충돌 또는 중복 열 이름이 있습니다. "+label);
+        duplicateHeaders.push(label);return;
+      }
       seen.add(normalized);
       map.set(normalized, index);
     });
@@ -4447,8 +4472,9 @@ else if (typeof exports === 'object'){
       answer:profile.kind === "kanji" ? ["KoreanKeyword","KoreanMeaningReading"] : ["CorrectAnswer","MeaningKO"], word:["Expression"],
       reading:["AnswerReading"], prompt:["Question","QuestionText"], optionA:["ChoiceA","Choice1"],optionB:["ChoiceB","Choice2"],
       optionC:["ChoiceC","Choice3"],optionD:["ChoiceD","Choice4"],correct:["CorrectChoice","CorrectNumber","CorrectIndex"] } : {};
+    const legacyAliases = { category:["Domain","QuestionType","PartOfSpeech"], id:["LegacyNoteKey"], prompt:["Pattern","PromptJP","PromptRuby","PromptKO"], answer:["MeaningKO","TypeAnswer","AnswerJP","CorrectAnswer","AnswerHTML"], explanation:["CorrectReason","CoreRule"], example:["ExampleJP"], translation:["ExampleKO"], source:["SourceRef","ReferenceLinks","MeaningSource"], tags:["AnkiTags"], correct:["CorrectIndex"], optionA:["Choice1"],optionB:["Choice2"],optionC:["Choice3"],optionD:["Choice4"] };
     const values = (profile ? allColumns : COLUMNS).map(([key, ...labels]) => [
-      key, [...labels,...(aliases[key] || []),...(profile ? [labelFor(model,key)] : [])].map(normalizeHeader).filter(label => map.has(label)).map(label => map.get(label)),
+      key, [...labels,...(aliases[key] || []),...(legacyAliases[key] || []),...(profile ? [labelFor(model,key)] : [])].map(normalizeHeader).filter(label => map.has(label)).map(label => map.get(label)),
     ]);
     const required = profile ? ["id",...profile.required.filter(id => id !== "correct")] : model === "kanji"
       ? ["id", "kanji", "answer", "word", "reading"]
@@ -4457,6 +4483,8 @@ else if (typeof exports === 'object'){
     for (const key of required) {
       if (allowNewIds) continue;
       const entry = values.find(row => row[0] === key);
+      if (workbookMode && /^option[A-D]$/.test(key) && map.has("choices")) continue;
+      if (workbookMode && key==="distractors" && (map.has("choicereasons") || ["reason1","reason2","reason3","reason4"].every(k=>map.has(k)))) continue;
       if (!entry[1].length && !(key === "answer" && model === "kanji" && map.has("koreankeyword"))) {
         throw new Error("필수 열이 없습니다. " + labelFor(model,key));
       }
@@ -4465,11 +4493,32 @@ else if (typeof exports === 'object'){
     const workbookIsLegacy = model === "kanji" && map.has("koreankeyword");
     return {
       form: workbookIsLegacy ? "기존 한자 MASTER · 신규 제작용 매핑" : sourceLabel,
-      mappedLegacy: workbookIsLegacy, columnKeys:values.filter(([,indexes])=>indexes.length).map(([key])=>key),
+      mappedLegacy: workbookIsLegacy, duplicateHeaders,
+      columnKeys:values.filter(([,indexes])=>indexes.length).map(([key])=>key),
+      unmappedHeaders:header.row.filter((label,i)=>label && !values.some(([,indexes])=>indexes.includes(i)) && !["choices","choicereasons","reason1","reason2","reason3","reason4"].includes(normalizeHeader(label))),
+      combinedChoices:workbookMode && map.has("choices"),
       rows: entries.filter(({ row }) => row.some(cell => String(cell ?? "").trim())).map(({ row, line }) => {
         const item = { line };
         const str = index => String(row[index] ?? "").replace(/\r\n?/g, "\n").trim();
+        const get = label => map.has(normalizeHeader(label)) ? str(map.get(normalizeHeader(label))) : "";
+        // Preserve source information separately; never claim that a copied GUID is a Studio GUID.
+        item._origin = { verification:get("VerificationStatus"), contentOrigin:get("ContentOrigin"),
+          sourceRef:get("SourceRef") || get("ReferenceLinks") || get("SourceFile"),
+          guid:get("AnkiGUID"), noteTypeId:get("NoteTypeID"), legacyNoteId:get("LegacyNoteID") };
         for (const [name, indexes] of values) item[name] = indexes.map(str).find(Boolean) ?? "";
+        if (workbookMode && (model==="quiz" || profile?.kind==="quiz")) {
+          if (map.has("choices")) {
+            const choices=get("Choices").split("||").map(v=>v.trim());
+            if(choices.length!==4 || choices.some(v=>!v)) item._mappingError="Choices는 빈칸 없는 4개 항목( || 구분)이어야 합니다.";
+            else for(let i=0;i<4;i++) {
+              const field="option"+"ABCD"[i];
+              if(item[field] && normalized(item[field])!==normalized(choices[i]))item._mappingError="선택지 열과 합본 Choices가 충돌합니다.";
+              else item[field]=choices[i];
+            }
+          }
+          const reasons=map.has("choicereasons")?get("ChoiceReasons").split("||").map(v=>v.trim()):["Reason1","Reason2","Reason3","Reason4"].map(get);
+          if(!item.distractors && reasons.length===4 && reasons.every(Boolean))item.distractors=reasons.map((v,i)=>"ABCD"[i]+". "+v).join("\n");
+        }
         if (workbookIsLegacy) item.answer = str(map.get("koreankeyword")) || item.answer;
         if (model === "kanji" && !item.category) item.category = "한자";
         return item;
@@ -4498,24 +4547,58 @@ else if (typeof exports === 'object'){
     return compress(zip);
   }
 
-  async function parseSource(input, name, model, allowNewIds = false) {
+  async function workbookTables(input, model) {
+    const workbook = new Excel.Workbook();
+    try { await workbook.xlsx.load(await excelBytes(input)); }
+    catch { throw new Error("XLSX 통합문서를 읽을 수 없습니다. 암호가 없는 Excel 통합문서로 저장하거나 TSV로 내보내세요."); }
+    return workbook.worksheets.map(sheet => {
+      const table = [];
+      sheet.eachRow((row,line) => {
+        const cells = [];
+        row.eachCell((cell,col) => { cells[col-1] = cell.text; });
+        if (cells.some(v => String(v ?? "").trim())) table.push({row:Array.from(cells,v=>v??""),line});
+      });
+      const candidate = table.slice(0,20).findIndex(({row}) => row.some(v=>["noteid","legacynotekey","questionid","wordkey"].includes(normalizeHeader(v))));
+      const descriptive=table.slice(0,20).findIndex(({row})=>row.filter(v=>String(v??"").trim()).length>=3);
+      const headerIndex = candidate >= 0 ? candidate : descriptive >= 0 ? descriptive : 0;
+      const entries = table.slice(headerIndex);
+      let parsed, problem="";
+      // Audit-only sheets cannot be mistaken for card data, even if they contain NoteID.
+      if (/^(README|IDENTITY_MAP|DUPLICATE_MAP|CORRECTION_LOG|CARD_PLAN|FIELD_RULES|DECK_MAP|SOURCE_MAP|LEVEL_BASIS|QA|CHANGELOG|MEDIA_INDEX|VOCAB_STATUS|SOURCE_ITEMS|CARD_QUALITY|LEARNING|RELEASE_NOTES|FIELD_CHANGES|MASTER_AUDIT)$/i.test(sheet.name)) problem="관리·검수 전용 시트";
+      else if ((model!=="quiz" && Profiles.models[model]?.kind!=="quiz") && entries[0]?.row?.some(v=>["choices","correctindex","correctchoice","optiona","choice1"].includes(normalizeHeader(v)))) problem="객관식 시트를 회상형으로 자동 변환하지 않습니다.";
+      else {
+        try { parsed = recordsFromTable(entries,model,"Excel · "+sheet.name+" 시트",false,true); }
+        catch(e) { problem=e.message; }
+      }
+      const headers=entries[0]?.row ?? [];
+      const externalIdentity = headers.some(v=>["ankiguid","notetypeid","ankinoteid","legacynoteid","ankicardid"].includes(normalizeHeader(v)));
+      return {sheet:sheet.name,headerRow:entries[0]?.line ?? 0,rows: Math.max(0,entries.length-1),
+        headers, compatible:!!parsed, problem, externalIdentity, parsed, entries};
+    });
+  }
+  function sheetAudit(tables) {
+    return tables.map(({parsed,entries,...info})=>({...info,mapped:parsed?.columnKeys ?? [], unmapped:parsed?.unmappedHeaders??[], duplicateHeaders:parsed?.duplicateHeaders??[], combinedChoices:!!parsed?.combinedChoices}));
+  }
+  async function auditWorkbook(input, model) {
+    if (!input || bytes(input).byteLength>MAX_INPUT) throw Error("원본은 24 MB 이하로 불러오세요.");
+    return sheetAudit(await workbookTables(input,model));
+  }
+  async function parseSource(input, name, model, allowNewIds = false, selectedSheet = "") {
     if (!input || !bytes(input).length) throw new Error("원본 파일을 먼저 선택하세요.");
     if (bytes(input).length > MAX_INPUT) throw new Error("원본은 24 MB 이하로 나눠서 불러오세요.");
     if (name.toLowerCase().endsWith(".xlsx")) {
-      const workbook = new Excel.Workbook();
-      try { await workbook.xlsx.load(await excelBytes(input)); }
-      catch { throw new Error("XLSX 통합문서를 읽을 수 없습니다. 암호가 없는 Excel 통합문서로 저장하거나 TSV로 내보내세요."); }
-      const prioritized = ["notes", "문항", "문제", "data", "master"];
-      const sheet = prioritized.map(key => workbook.worksheets.find(ws => ws.name.toLowerCase() === key))
-        .find(Boolean) ?? workbook.worksheets[0];
-      if (!sheet) throw new Error("엑셀에 읽을 수 있는 시트가 없습니다.");
-      const table = [];
-      sheet.eachRow((row, line) => {
-        const cells = [];
-        row.eachCell((cell, col) => { cells[col - 1] = cell.text; });
-        table.push({ row: Array.from(cells, s => s ?? ""), line });
-      });
-      return recordsFromTable(table, model, `Excel · ${sheet.name} 시트`,allowNewIds);
+      const tables = await workbookTables(input,model);
+      const prioritized = ["notes","문항","문제","data","master"];
+      const sheet = selectedSheet ? tables.find(v=>v.sheet === selectedSheet)
+        : (tables.filter(v=>v.compatible).length===1 ? prioritized.map(key=>tables.find(v=>v.sheet.toLowerCase()===key && v.compatible)).find(Boolean) : null)
+          ?? (tables.length===1 ? tables[0] : null);
+      if (!sheet) throw Error("MASTER 시트 감사에서 제작할 시트를 명시적으로 선택하세요.");
+      if (sheet.externalIdentity && allowNewIds) throw Error("외부 MASTER의 기존 식별자는 누적 덱에 자동 병합할 수 없습니다.");
+      if (!sheet.compatible && !allowNewIds) throw Error(sheet.sheet+" · "+sheet.problem);
+      const parsed = sheet.parsed ?? recordsFromTable(sheet.entries,model,"Excel · "+sheet.sheet+" 시트",allowNewIds,true);
+      parsed.sheet=sheet.sheet; parsed.externalIdentity=sheet.externalIdentity; parsed.audit=sheetAudit(tables);
+      for (const row of parsed.rows) row._sourceSheet=sheet.sheet;
+      return parsed;
     }
     const suffix = name.split(".").at(-1).toLowerCase();
     if (!["tsv", "csv", "txt"].includes(suffix)) throw new Error("XLSX, TSV, CSV 원본을 선택하세요.");
@@ -4552,6 +4635,7 @@ else if (typeof exports === 'object'){
       expected: String(raw.expected ?? "").trim(),
       level: String(raw.level ?? "").trim().toUpperCase(),
       sample: raw.sample === true,
+      ...(raw.sheetSelection ? {sheetSelection:String(raw.sheetSelection)} : {}),
     };
     if (!job.name || job.name.length > 90 || /[\u0000-\u001f]/.test(job.name) || job.name.includes("::")) {
       throw new Error("덱 이름은 1~90자이며, 줄바꿈이나 하위 덱 구분(::)을 쓸 수 없습니다.");
@@ -4568,16 +4652,24 @@ else if (typeof exports === 'object'){
     return job;
   }
 
+  function choiceLabel(value) {
+    const match = /^([1-4A-D])(?:[.)．、:：])?$/i.exec(Card.plain(value ?? "").trim().normalize("NFKC"));
+    return match ? ("1234".includes(match[1]) ? "ABCD"[Number(match[1])-1] : match[1].toUpperCase()) : "";
+  }
   function correctChoice(input, answer, options) {
-    for (const value of [input, answer]) {
-      const clean = Card.plain(value).trim().normalize("NFKC");
-      const match = /^([1-4A-D])(?:[\s.)．、:：]|$)/i.exec(clean);
-      if (match) return "1234".includes(match[1]) ? "ABCD"[Number(match[1]) - 1] : match[1].toUpperCase();
-      const matches = options.map((option, index) => normalized(option) === normalized(value) ? index : -1);
-      const index = matches.find(x => x >= 0);
-      if (clean && index !== undefined) return "ABCD"[index];
+    const matchText=v=>{const hits=options.map((x,i)=>normalized(x)&&normalized(x)===normalized(v)?i:-1).filter(i=>i>=0);return hits.length===1?"ABCD"[hits[0]]:"";};
+    return input ? choiceLabel(input) || matchText(input) : matchText(answer) || choiceLabel(answer);
+  }
+  function consistentAnswer(row, options, issue) {
+    const chosen = correctChoice(row.correct,row.answer,options);
+    if (!chosen || !options["ABCD".indexOf(chosen)]) { issue("정답 번호·텍스트를 확인하세요.", "ANSWER_INDEX","correct"); return; }
+    const target=options["ABCD".indexOf(chosen)];
+    // If answer already equals any option it is content, not a label.
+    const isOption=options.some(v=>normalized(v)&&normalized(v)===normalized(row.answer));
+    if (normalized(row.answer) && normalized(row.answer)!==normalized(target) && (isOption || choiceLabel(row.answer)!==chosen)) {
+      issue("정답 번호와 정답 텍스트가 일치하지 않습니다.", "ANSWER_MISMATCH","answer"); return;
     }
-    return "";
+    row.correct=chosen; row.answer=target;
   }
 
   function normalized(input) {
@@ -4654,22 +4746,28 @@ else if (typeof exports === 'object'){
   }
   function inspectRows(parsed, job, fileName) {
     const issues = [];
-    const add = (type, line, message) => issues.push({ type, line, message });
+    let errors=0;
+    const add = (type,line,message,code="INPUT",field="",row=null) => {
+      if (type==="error") errors++;
+      issues.push({type,line,message,code,field,noteId:row?.id ?? "",sheet:row?._sourceSheet ?? parsed.sheet ?? ""});
+    };
     const allRows = parsed.rows;
     const rows = allRows.filter(row => !job.level || row.level.toUpperCase() === job.level);
     const seenIds = new Set();
     const seenContent = new Set();
     const distribution = new Map();
-    const errorCount = () => issues.filter(issue => issue.type === "error").length;
+    const errorCount = () => errors;
     if (!rows.length) add("error", 0, "선택한 범위에 제작할 노트가 없습니다.");
     if (rows.length > MAX_NOTES) add("error", 0, `노트 수가 한도 ${MAX_NOTES.toLocaleString()}개를 초과합니다.`);
     if (job.expected && rows.length !== Number(job.expected)) add("error", 0, `목표 ${job.expected}개와 실제 ${rows.length}개가 다릅니다.`);
     for (const [rowIndex,row] of rows.entries()) {
-      const before = errorCount();
       row.level = row.level.toUpperCase();
-      const issue = message => add("error", row.line, message);
+      const issue = (message,code="INPUT",field="") => add("error",row.line,message,code,field,row);
+      const review = (message,code,field) => add("review",row.line,message,code,field,row);
+      if(row._mappingError)issue(row._mappingError,"MAPPING_CONFLICT","Choices");
+      if(/review[ _-]?required|review[ _-]?pending|correction[ _-]?candidate/i.test(row._origin?.verification??""))review("원본 내용 검토 필요 상태가 유지됩니다.","SOURCE_CONTENT_REVIEW","VerificationStatus");
       if (!/^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$/.test(row.id)) issue("NoteID는 영문·숫자·마침표·밑줄·하이픈으로 입력하세요.");
-      if (seenIds.has(row.id)) issue("중복 NoteID " + row.id);
+      if (seenIds.has(row.id)) issue("중복 NoteID " + row.id,"DUPLICATE_NOTE","id");
       seenIds.add(row.id);
       if ((job.model !== "recall" && !/^N[1-5]$/.test(row.level)) || (row.level && !/^N[1-5]$/.test(row.level))) {
         issue("급수는 N5~N1이어야 합니다. 기본 회상 모델은 생략할 수 있습니다.");
@@ -4689,7 +4787,7 @@ else if (typeof exports === 'object'){
       }
       const required = profile ? profile.required.filter(id => id !== "correct") : job.model === "kanji" ? ["kanji","answer","word","reading"] : ["prompt","answer"];
       if (job.model === "quiz") required.push("optionA","optionB","optionC","optionD","explanation","distractors");
-      for (const key of required) if (!normalized(row[key])) issue("필수 값 누락 · " + labelFor(job.model,key));
+      for (const key of required) if (!normalized(row[key])) issue("필수 값 누락 · " + labelFor(job.model,key),"REQUIRED",key);
       for (const [key, value] of Object.entries(row)) {
         if (typeof value !== "string") continue;
         if (/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(value)) issue("제어문자가 포함된 필드 · " + key);
@@ -4705,17 +4803,14 @@ else if (typeof exports === 'object'){
           const min = job.model === "lab-quiz" ? 4 : 2;
           if (options.length < min || all.slice(0,options.length).some(value => !value)) issue("보기는 A부터 빈칸 없이 " + min + (min === 4 ? "개" : "~4개") + " 입력하세요.");
           if (new Set(options.map(normalized)).size !== options.length) issue("각 보기의 내용이 달라야 합니다.");
-          row.correct = correctChoice(row.correct,row.answer,options);
-          if (!row.correct || !all["ABCD".indexOf(row.correct)]) issue("입력한 보기 중 정답 번호를 고르세요.");
-          else row.answer ||= row["option" + row.correct];
+          consistentAnswer(row,all,issue);
         } else if (job.model === "lab-quiz" || row.correct || !row.answer) issue("회상형은 보기·정답 번호를 비우고 정답을 입력하세요.");
         if (row.studyRole && options.length < 2) issue("진단·보충·변형 재시험용 문항에는 보기가 필요합니다.");
       }
       if (job.model === "quiz") {
         const options = [row.optionA, row.optionB, row.optionC, row.optionD];
         if (new Set(options.map(normalized)).size !== 4) issue("선택지는 서로 달라야 합니다.");
-        row.correct = correctChoice(row.correct, row.answer, options);
-        if (!row.correct) issue("정답 번호(A~D 또는 1~4)나 정답 텍스트를 확인하세요.");
+        consistentAnswer(row,options,issue);
       }
       const content = profile?.kind === "word" ? row.word + "|" + row.reading
         : profile?.kind === "quiz" ? row.prompt + "|" + row.passage + "|" + row.part + "|" + [row.optionA,row.optionB,row.optionC,row.optionD].map(normalized).sort().join("|") + "|" + normalized(row.answer)
@@ -4723,12 +4818,17 @@ else if (typeof exports === 'object'){
         : job.model === "quiz" ? row.prompt + "|" + [row.optionA,row.optionB,row.optionC,row.optionD].map(normalized).sort().join("|")
         : row.prompt + "|" + row.answer;
       const key = row.level + "|" + normalized(content);
-      if (seenContent.has(key)) issue("내용 중복 · " + row.id);
+      if (seenContent.has(key)) issue("내용 중복 · " + row.id,"DUPLICATE_CONTENT","prompt");
       seenContent.add(key);
-      row.source ||= `${fileName} / ${row.line}행`;
+      if (!row.source && !row._origin?.sourceRef) review("출처·검증 근거 미기록 — 입력 위치는 출처 검증이 아님","SOURCE_MISSING","source");
+      if (/needs.?review|unverified|excluded|미검수|보류|제외/i.test(row._origin?.verification ?? "")) issue("원본 검수 보류·제외 상태: 정정 후 다시 검사하세요.","SOURCE_REVIEW","VerificationStatus");
+      const isQuiz=job.model==="quiz" || profile?.kind==="quiz";
+      if (isQuiz && !normalized(row.distractors)) review("오답 근거 확인 필요","DISTRACTOR_REVIEW","distractors");
+      if (row.example && !row.translation) review("예문 번역 확인 필요","TRANSLATION_REVIEW","translation");
+      if (row.prompt && row.answer && normalized(row.answer).length>=4 && normalized(row.prompt).includes(normalized(row.answer))) review("앞면 정답 노출 가능성 — 문맥과 회상 목표를 직접 확인","ANSWER_LEAK_REVIEW","prompt");
+      row.source ||= row._origin?.sourceRef || "";
       const label = groupLabel(row,job.model);
       distribution.set(label, (distribution.get(label) ?? 0) + 1);
-      if (errorCount() > before && issues.length > 500) break;
     }
     if (parsed.mappedLegacy) add("notice", 0, "기존 한자 MASTER의 핵심 학습 필드를 Studio의 신규 노트 유형에 매핑합니다.");
     if (job.level && rows.length !== allRows.length) add("notice", 0, `선택 급수 밖 ${allRows.length - rows.length}개 노트를 범위에서 제외했습니다.`);
@@ -4741,7 +4841,10 @@ else if (typeof exports === 'object'){
     }
     if (!errorCount() && job.learning.included.firstRecall) Card.Practice.prepare(rows,job,Card.plain);
     const bank = learningBank(rows,job,add);
-    return { rows, bank, issues, distribution: [...distribution].map(([label, notes]) => ({
+    const quality={status:errors?"FAIL":issues.some(i=>i.type==="review")?"PARTIAL":"STATIC_PASS",
+      inspected:rows.length, errors, review:issues.filter(i=>i.type==="review").length, semantic:"NOT_TESTED",
+      action:"정적 오류는 후보 제작 차단. 검토 항목과 정답·번역·출처의 사실 검증은 출시 전에 별도 승인."};
+    return { rows, bank, issues, quality, distribution: [...distribution].map(([label, notes]) => ({
       label, notes, cards: notes * Card.MODELS[job.model].types.length,
     })), total: allRows.length, errors: errorCount() };
   }
@@ -5165,6 +5268,7 @@ CREATE INDEX ix_revlog_cid ON revlog(cid);`;
       }
       for (const item of [["운영 기준","RULE-06 v" + run.operatingStandard.version],["실행 ID",run.id],
         ["원본 항목",source.rows],["제작 범위 밖",source.outOfScope]]) info.addRow(item);
+      info.addRow(["품질 상태",run.quality?.status??"NOT_TESTED"]);
       info.addRow(["출처·이용 범위","노트별 출처는 SOURCE_ITEMS에 기록합니다. 별도 확인 결과는 QA.json에 기록하세요."]);
       sheet("README",[["항목",24],["내용",84]],[
         ["편집 원본","NOTES 시트에서 NoteID를 유지하며 자료를 수정합니다."],
@@ -5172,7 +5276,9 @@ CREATE INDEX ix_revlog_cid ON revlog(cid);`;
         ["제작 기준","RULE-06 v" + run.operatingStandard.version],
         ["검수","QA 시트는 생성 시 자동 검사입니다. 브라우저·Anki·실기기 검수는 후보의 QA.json을 확인하세요."],
       ]);
-      sheet("SOURCE_ITEMS",[["NoteID",30],["입력 행",14],["출처",72]],rows.map(row => [row.id,row.line,row.source]));
+      sheet("SOURCE_ITEMS",[["NoteID",30],["입력 시트",25],["입력 행",14],["출처",72],["원본 검증상태",30],["원본 GUID (참고)",24],["원본 NoteTypeID (참고)",25],["원본 NoteID (참고)",25]],rows.map(row => [row.id,row._sourceSheet??"",row.line,row.source,row._origin?.verification??"",row._origin?.guid??"",row._origin?.noteTypeId??"",row._origin?.legacyNoteId??""]));
+      sheet("MASTER_AUDIT",[["시트",30],["헤더 행",14],["행 수",14],["매핑 가능",15],["선택",14],["사유",80],["매핑 필드",70],["미매핑 원본 열",70],["동일 중복 헤더",40]],(source.sheetAudit??[]).map(v=>[v.sheet,v.headerRow,v.rows,v.compatible?"YES":"NO",v.sheet===source.sheet?"YES":"NO",v.problem||"",v.mapped.join(", "),v.unmapped.join(", "),v.duplicateHeaders.join(", ")]));
+      sheet("CARD_QUALITY",[["NoteID",30],["시트",25],["행",14],["상태",16],["검사",26],["필드",26],["내용",80]],(run._qualityIssues??[]).map(v=>[v.noteId,v.sheet,v.line,v.type,v.code,v.field,v.message]));
       sheet("CORRECTION_LOG",[["NoteID",32],["변경 항목",34],["정정 근거",72]],[]);
       sheet("MEDIA_INDEX",[["파일명",40],["형식",24],["출처",72]],[]);
       sheet("QA",[["자동 검사",28],["결과",16],["근거",85]],run.verification.automated.map(gate => [gate.id,gate.status,gate.evidence]));
@@ -6075,7 +6181,7 @@ copy of the Program in return for a fee.
     }));
     if (questionModel(job.model)) modules.push({ id:"quiz.level_bank",version:"1.0.0",included:true });
     return {
-      ...RULE06, releaseReporting:RELEASE_REPORTING,
+      ...RULE06, policy:POLICY, releaseReporting:RELEASE_REPORTING,
       model:{...model, variant:job.model, referenceRelease:family?.release ?? null},
       cardUI:{ id:"shared_learning_shell",version:"1.0.0",referenceUi:family?.ui ?? null,
         template:shape.template,templateSHA256:shape.schemaHash },
@@ -6114,7 +6220,9 @@ copy of the Program in return for a fee.
 
   async function inspect({ input, name, job: raw }) {
     const job = validateJob(raw);
-    const parsed = await parseSource(input, name, job.model);
+    const parsed = await parseSource(input, name, job.model,false,raw.sheetSelection ?? "");
+    if (parsed.externalIdentity && job.mode==="update") throw Error("외부 제작기의 Anki GUID·Note Type이 감지되었습니다. 기존 덱 업데이트 금지: 원래 제작기/원장과 승인된 identity 이관 절차를 사용하세요.");
+    if (parsed.externalIdentity && !raw.sheetSelection) throw Error("외부 식별자가 있는 MASTER는 시트 감사에서 직접 선택한 후 신규 후보로만 검사하세요.");
     const result = inspectRows(parsed,job,name);
     if (Profiles.models[job.model]) {
       job.noteTotal = result.rows.length;
@@ -6226,7 +6334,7 @@ copy of the Program in return for a fee.
     const previous = previousIdentities(prior,job,mapping,rows);
     const { identities, groups, perGroup } = await makeIdentities(rows,mapping,mapping.scope,previous,createdAt,job.model);
     const source = { name, size:bytes(input).byteLength, sha256:await digest(input), form:parsed.form,
-      rows:scan.total, selected:rows.length, outOfScope:scan.total - rows.length };
+      rows:scan.total, selected:rows.length, outOfScope:scan.total - rows.length, sheet:parsed.sheet ?? null, sheetAudit:parsed.audit ?? [], externalIdentity:!!parsed.externalIdentity };
     const id = "RUN-" + (await digest(asJSON({ job, source, prior:prior?.digest, createdAt }))).slice(0,12).toUpperCase();
     const dataset = { notes:rows.length, cards:rows.length*mapping.cards.length,
       distribution:distribution.map(part => ({ ...part, ...perGroup.get(part.label) })), ...groups };
@@ -6242,7 +6350,7 @@ copy of the Program in return for a fee.
     const apkgName = stem + ".apkg";
     const gates = stageGates(job,evidence);
     const result = {
-      runId:id, packageSHA256:await digest(apkg), source, dataset, issues,
+      runId:id, packageSHA256:await digest(apkg), source, dataset, issues, quality:scan.quality,
       automated:[
         { id:"INPUT", status:"PASS", evidence:"필수 값·지원 범위·목표 수량·중복 검사" },
         { id:"STATIC", status:"PASS", evidence:"APKG ZIP CRC, SQLite 무결성, 미디어 목록, 전 노트 필드·태그·GUID, 카드 ID·순서 대조" },
@@ -6254,15 +6362,15 @@ copy of the Program in return for a fee.
       ],
       gates,
     };
-    const verification = { automated:result.automated, gates };
+    const verification = { automated:result.automated, gates, quality:scan.quality };
     const run = {
       id, studioVersion:VERSION, createdAt:stamp, job, source, dataset,
-      operatingStandard:standard, releaseNotes:job.releaseNotes, verification,
+      operatingStandard:standard, releaseNotes:job.releaseNotes, verification, quality:scan.quality,
       prior:prior ? { version:prior.manifest.job.version, sha256:prior.digest,
         operatingStandard:prior.manifest.operatingStandard?.version ?? null } : null,
       completed:"CANDIDATE_READY",
     };
-    const master = await worksheetFor(rows,job,source,createdAt,run);
+    const master = await worksheetFor(rows,job,source,createdAt,{...run,_qualityIssues:issues});
     progress("archive");
     const files = {
       [apkgName]:apkg,
@@ -6281,7 +6389,7 @@ copy of the Program in return for a fee.
     };
     const manifest = {
       kind:"anki-ops-release", schema:SCHEMA, studioVersion:VERSION,
-      id, job, shape, clock, source, dataset, prior:run.prior, operatingStandard:standard, releaseNotes:job.releaseNotes, verification,
+      id, job, shape, clock, source, dataset, prior:run.prior, operatingStandard:standard, releaseNotes:job.releaseNotes, verification, quality:scan.quality,
       identities:identities.map(({ checksum, ...info }) => info),
     };
     const archive = await archiveFiles(files,manifest,stamp);
@@ -6313,7 +6421,7 @@ copy of the Program in return for a fee.
     }
     const manifest = JSON.parse(files["manifest.json"]);
     if (run.operatingStandard) {
-      run.verification = manifest.verification = { automated:result.automated, gates:result.gates };
+      run.verification = manifest.verification = { ...run.verification, automated:result.automated, gates:result.gates };
       files["RUN.json"] = asJSON(run);
     }
     if (files["UPDATE_NOTES.txt"] && run.job.releaseNotes) files["UPDATE_NOTES.txt"] = releaseTXT(run.job,run.dataset,result.gates);
@@ -6323,7 +6431,7 @@ copy of the Program in return for a fee.
     return { ...build, run, files, result, archive };
   }
 
-  return { VERSION,RULE06,draftCard,GATES,GATE_LABELS,MAX_INPUT,MAX_NOTES,digest,build,inspect,stageGates,
+  return { VERSION,RULE06,POLICY,nextProducerVersion,auditWorkbook,draftCard,GATES,GATE_LABELS,MAX_INPUT,MAX_NOTES,digest,build,inspect,stageGates,
     validateJob,templateWorkbook,previousRelease,updateEvidence,authorFields,pastedNotes,parseSource,authorSource,columnInfo:columnsFor,pairProblem,studyRole,compareReleases:(a,b)=>compareVersion(versionKey(a),versionKey(b)),
     restoreTags,pasteFields:model => (Profiles.models[model]?.paste || PASTE_FIELDS[model]).map(key => labelFor(model,key)) };
 
@@ -8889,7 +8997,7 @@ globalThis.AnkiOpsSampleFor = function (model, Card = globalThis.AnkiOpsCard, Fa
   const authorFilename = "웹에서_작성한_카드.tsv";
   const author = Author.editor({
     canImport:() => Boolean(state.input && state.file !== authorFilename),
-    sourceNotes:async () => (await Factory.parseSource(state.input,state.file,$("model").value)).rows,
+    sourceNotes:async () => { const scan=await Factory.inspect({input:state.input,name:state.file,job:jobFromForm()}); if(scan.errors || scan.parsed.externalIdentity) throw Error("기존 식별자가 있는 원장은 직접 작성으로 변환하지 말고 원본 시트에서 검수하세요."); return scan.rows; },
     changed() {
       state.staged = null;
       clearResult();
@@ -9170,11 +9278,51 @@ globalThis.AnkiOpsSampleFor = function (model, Card = globalThis.AnkiOpsCard, Fa
     $("result-area").hidden = true;
   }
 
+  let masterCache=null, currentQuality=null;
+  async function refreshMaster(tick) {
+    const panel=$("master-audit"), select=$("master-sheet");
+    if (!state.input || !/\.xlsx$/i.test(state.file ?? "")) {
+      panel.hidden=true;select.replaceChildren();masterCache=null;return;
+    }
+    panel.hidden=false;
+    const model=$("model").value;
+    if (masterCache?.input!==state.input || masterCache?.model!==model) {
+      const data=state.input, previous=select.value;
+      $("master-summary").textContent="시트를 확인하고 있습니다.";
+      const audit=await Factory.auditWorkbook(data,model);
+      if(tick!==state.scan || state.input!==data)return;
+      masterCache={input:data,model,audit};
+      select.replaceChildren();
+      const placeholder=element("option","시트를 선택하세요");placeholder.value="";select.append(placeholder);
+      for (const item of audit) {
+        const option=element("option",item.sheet+" · "+number(item.rows)+"행"+(item.compatible?"":" · 매핑 불가"));
+        option.value=item.sheet;option.disabled=!item.compatible;select.append(option);
+      }
+      if (audit.some(v=>v.sheet===previous&&v.compatible)) select.value=previous;
+      else if(audit.filter(v=>v.compatible).length===1 && !audit.find(v=>v.compatible).externalIdentity) select.value=audit.find(v=>v.compatible).sheet;
+      $("master-summary").textContent=audit.length+"개 시트 · "+audit.filter(v=>v.compatible).length+"개 매핑 가능";
+      const list=$("master-sheets");list.replaceChildren();
+      for(const v of audit) {
+        const entry=element("li",v.sheet+" · 헤더 "+v.headerRow+"행 · "+number(v.rows)+"행 · "+
+          (v.compatible?"매핑: "+v.mapped.join(", ")+(v.combinedChoices?" · 합본 선택지 4개 분리":"")+(v.unmapped.length?" · 미매핑 "+v.unmapped.join(", "):"")+(v.duplicateHeaders.length?" · 값이 같은 중복 열 "+v.duplicateHeaders.join(", "):""):v.problem)+(v.externalIdentity?" · 외부 식별자: 신규 후보만":""));
+        list.append(entry);
+      }
+    }
+  }
+  function qualityCenter(scan) {
+    currentQuality=scan;
+    const panel=$("card-quality-center"),list=$("card-quality-items");panel.hidden=false;list.replaceChildren();
+    $("card-quality-summary").textContent=number(scan.quality.inspected)+"노트 전수 정적 검사 · 오류 "+number(scan.quality.errors)+"건 · 확인 필요 "+number(scan.quality.review)+"건 · 내용 사실 검수 미실시";
+    for(const issue of scan.issues.slice(0,100)) list.append(element("li",[issue.type==="error"?"오류":issue.type==="review"?"확인 필요":"안내",issue.sheet,issue.line?issue.line+"행":"",issue.noteId,issue.field,issue.message].filter(Boolean).join(" · ")));
+    if(scan.issues.length>100)list.append(element("li","전체 "+number(scan.issues.length)+"건은 검수 결과 JSON에서 확인하세요."));
+  }
   async function refreshInput(showDetails = false) {
     updateModel();
     const tick = ++state.scan;
     if (state.busy) return;
     hideError();
+    $("card-quality-center").hidden=true;currentQuality=null;
+    if (!state.file || !/\.xlsx$/i.test(state.file)) { $("master-audit").hidden=true; $("master-sheet").replaceChildren(); masterCache=null; }
     workflow(state.file ? "verify" : "source");
     if (author.pending()) {
       const message = "작성한 카드를 제작 원본으로 적용하세요.";
@@ -9190,8 +9338,11 @@ globalThis.AnkiOpsSampleFor = function (model, Card = globalThis.AnkiOpsCard, Fa
     }
     setStatus("제작 준비","원본을 확인하고 있습니다.");
     try {
+      await refreshMaster(tick);
+      if(tick!==state.scan)return;
       const result = await Factory.inspect({ input:state.input, name:state.file, job:jobFromForm() });
       if (tick !== state.scan || state.busy) return;
+      qualityCenter(result);
       const cards = result.rows.length * Card.MODELS[result.job.model].types.length;
       const count = number(result.rows.length) + "노트 · " + number(cards) + "카드";
       $("source-note").textContent = (state.sample ? "제작 표본" : result.parsed.form) + " · " + number(result.total) + "노트";
@@ -9201,7 +9352,7 @@ globalThis.AnkiOpsSampleFor = function (model, Card = globalThis.AnkiOpsCard, Fa
         if (showDetails) showError(Object.assign(new Error(message),{ issues:result.issues }),true);
         return;
       }
-      if (showDetails) setStatus("원본 검증 통과",count);
+      if (showDetails) setStatus(result.quality.review?"정적 검사 통과 · 내용 확인 필요":"원본 정적 검증 통과",count);
       else setStatus(count,"카드 앞뒷면을 확인하거나 배포 후보를 만들 수 있습니다.");
       return result;
     } catch (error) {
@@ -9278,6 +9429,7 @@ globalThis.AnkiOpsSampleFor = function (model, Card = globalThis.AnkiOpsCard, Fa
       const wasSample = state.sample;
       state.file = file.name;
       state.input = data;
+      $("master-sheet").replaceChildren();masterCache=null;
       state.sample = wasSample && $("mode").value === "update";
       state.staged = null;
       clearResult();
@@ -9420,6 +9572,8 @@ globalThis.AnkiOpsSampleFor = function (model, Card = globalThis.AnkiOpsCard, Fa
     const standard = build.run.operatingStandard;
     $("run-standard").textContent = standard ? "RULE-06 v" + standard.version + " · " + standard.effectiveDate +
       " · " + Card.MODELS[build.run.job.model].name : "이전 제작본 · 운영 기준 버전 미기록";
+    if (standard?.policy) $("run-standard").textContent += " · 현행 기준 RULE-05 v"+standard.policy.target["RULE-05"]+" / RULE-06 v"+standard.policy.target["RULE-06"]+" / RULE-07 v"+standard.policy.target["RULE-07"]+" · 부분 적용";
+    if (build.result.quality) auto.append(element("p","카드별 검사: "+build.result.quality.status+" · 확인 필요 "+build.result.quality.review+"건. 내용 검증 및 실기기 QA 별도. MASTER.xlsx의 CARD_QUALITY / QA.json 참조."));
     const labels = { INPUT:"원본 필수 값·수량", STATIC:"APKG·SQLite 구조", PREVIEW_PARITY:"APKG·HTML 앞뒷면 대조",
       PART_COUNTS:"파트별 수량 대조", IDENTITY:"업데이트 식별자" };
     for (const gate of build.result.automated) {
@@ -11553,6 +11707,7 @@ globalThis.AnkiOpsSampleFor = function (model, Card = globalThis.AnkiOpsCard, Fa
   });
   $("choose-source").addEventListener("click",() => $("source-file").click());
   $("source-file").addEventListener("change",event => sourceChange(event.target.files[0]));
+  $("card-quality-download").addEventListener("click",()=>{if(currentQuality)download(JSON.stringify({quality:currentQuality.quality,issues:currentQuality.issues,sourceSheet:currentQuality.parsed.sheet??null},null,2),"CARD_QUALITY.json","application/json");});
   $("prior-file").addEventListener("change",event => priorChange(event.target.files[0]));
   $("build-form").addEventListener("input",event => {
     if (event.target.hasAttribute("data-model-family") || event.target.id === "model") {
