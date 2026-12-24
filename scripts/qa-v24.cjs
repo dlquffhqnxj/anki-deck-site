@@ -1,5 +1,5 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path'),crypto=require('node:crypto');
-const d=__dirname,read=p=>fs.readFileSync(path.join(d,p),'utf8');
+const d=path.join(__dirname,'../daily/jlpt'),read=p=>fs.readFileSync(path.join(d,p),'utf8');
 const a=JSON.parse(read('editions/2026-12-24-r1.json'));
 const p1=read('r2-part1.json'),p2=read('r2-part2.json');
 const hash=x=>crypto.createHash('sha256').update(x).digest('hex');

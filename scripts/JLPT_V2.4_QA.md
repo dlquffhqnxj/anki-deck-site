@@ -19,4 +19,6 @@ Storage: original `jlpt-study:DATE:records:1` for R1 and older dates; 24 R1 lega
 
 The full backup keeps the original index and edition/daily grammar/history members, with an additive `v24-records.json` supplement, identity check, and revision isolation. Previous backup reader will not restore new-only supplement. No actual user history was accessed. Back up before first usage.
 
-Run from checkout: `node daily/jlpt/qa-v24.cjs`. Real browser + ZIP round trip + Pages deployment verification are independent gates. No daily scheduled generator is restarted.
+Run from checkout: `node scripts/qa-v24.cjs`. Real browser + ZIP round trip + Pages deployment verification are independent gates. No daily scheduled generator is restarted.
+
+Publishing: validation runs the new regression and adds exactly five text paths to the explicit Pages allowlist. QA documentation and test code stay outside the public distribution tree (scripts/).

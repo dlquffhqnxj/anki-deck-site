@@ -66,4 +66,6 @@ const {chromium}=require('playwright');
  console.log('Browser coverage: '+JSON.stringify({subjects:3,layout_checks:60,overflow_findings:findings.length,core_target_findings:coreFindings.length,small_target_cases:results.flatMap(r=>r.layout||[]).filter(x=>x.targets_below_44px).length,results:results.map(r=>({subject:r.subject||r.sample,keyboard:r.keyboard_focus,text200:r.text_200_percent_no_overflow,initial_ms:r.initial_ms,overflow:(r.layout||r.widths||[]).filter(x=>x.overflow).length}))}));
  assert.equal(findings.length,0,'Responsive overflow');
  assert.equal(coreFindings.length,0,'Primary study touch targets below 44px: '+JSON.stringify(coreFindings.slice(0,10)));
+ require('node:child_process').execFileSync(process.execPath,[path.join(__dirname,'qa-v24-browser.cjs'),path.join(out,'jlpt-v24-report.json')],{stdio:'inherit'});
 })().catch(e=>{console.error(e);process.exitCode=1;});
+

@@ -5,6 +5,7 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
+import subprocess
 
 SITE = Path(__file__).resolve().parents[1]
 DAILY = SITE / 'daily'
@@ -92,6 +93,15 @@ def validate():
         lessons.extend(group)
         allowed.add(file.relative_to(DAILY).as_posix())
     assert len(lessons) == len({lesson['key'] for lesson in lessons}) == 188
+    # V2.4 opt-in only: individually reviewed text assets. The existing public boundary is unchanged.
+    v24 = DAILY / 'jlpt'
+    v24_files = ['index-v24.html', 'study-v24.js', 'style-v24.css', 'r2-part1.json', 'r2-part2.json']
+    for name in v24_files:
+        allowed.add('jlpt/' + name)
+    parser = Page()
+    parser.directory = v24
+    parser.feed((v24 / 'index-v24.html').read_text())
+    subprocess.run(['node', str(SITE / 'scripts' / 'qa-v24.cjs')], check=True)
     for f in DAILY.rglob('*'):
         if f.is_file() and (f.relative_to(DAILY).as_posix() not in allowed or EMBEDDED.search(f.read_bytes())):
             raise ValueError('Unexpected public file or embedded download: ' + str(f))
@@ -118,3 +128,4 @@ def validate():
 
 if __name__ == '__main__':
     validate()
+
