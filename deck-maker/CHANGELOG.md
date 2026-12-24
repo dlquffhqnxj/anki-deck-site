@@ -2,6 +2,13 @@
 
 [제작기 열기](https://dlquffhqnxj.github.io/anki-deck-site/deck-maker/)
 
+## v1.1.0 · 2026-12-24
+
+- Apply the first three producer improvements: targeted RULE-05/06/07 checks, card QA ledger, and explicit workbook-sheet audit with source row records. Existing renderer baseline remains RULE-06 v1.3.0; latest common policy is partially implemented.
+- Block answer-index/text mismatches, explicit unresolved source status and unsafe external-identity updates. Record review findings separately from static errors; human and native/device validation remain separate.
+- Audit all sheets, identify title rows and card headers, select one compatible sheet, record unselected/unsupported sheets and source-row metadata. No existing deck, review history, or published release is modified.
+- Adopt single-digit producer minor numbering: v0.14.0 → v1.1.0; v1.9.0 → v2.1.0. Historical versions remain unchanged.
+
 ## v0.14.0 · 2026-12-10
 
 - 운영 기준 탭에서 공통 제작 플랫폼 v1.7.0-RC1, RULE-06 v1.7.0과 RULE-07 v1.3.0을 열 수 있습니다.

@@ -425,3 +425,67 @@ test("release notes compare actual fields, retain per-grade card counts and keep
     assert.ok(repeated.rows.every(item => !item._releaseChanges));
   } finally { rmSync(temp,{recursive:true,force:true}); }
 });
+
+test("all quiz models reject answer-number/text conflicts and normalize explicit index answers", async ()=>{
+  for(const model of ["quiz","lab-quiz","kr-quiz"]){
+    const job={name:"QA",product:"qa-quiz",version:"1.0.0-RC1",model,level:"N3"};
+    const row={id:"qa1",level:"N3",prompt:"Choose the right value.",optionA:"alpha",optionB:"beta",optionC:"gamma",optionD:"delta",correct:"A",answer:"beta",explanation:"Synthetic reason",distractors:"Synthetic explanations",source:"Synthetic QA"};
+    const scan=async v=>factory.inspect({job,input:factory.authorSource([v],model),name:"qa.tsv"});
+    const bad=await scan(row);
+    assert.equal(bad.quality.status,"FAIL");assert.ok(bad.issues.some(i=>i.code==="ANSWER_MISMATCH"&&i.noteId==="qa1"));
+    const good=await scan({...row,answer:"1"});assert.equal(good.errors,0);assert.equal(good.rows[0].answer,"alpha");
+    const textAnswer=await scan({...row,correct:"",answer:"beta"});assert.equal(textAnswer.errors,0);assert.equal(textAnswer.rows[0].correct,"B");
+    const a=await scan({...row,optionA:"beta",optionB:"A word",answer:"A word",correct:"B"});assert.equal(a.errors,0);assert.equal(a.rows[0].correct,"B");
+  }
+});
+
+test("card QA audits beyond 500 issues, and source/answer-leak warnings never claim semantic PASS", async ()=>{
+  const job={name:"QA",product:"qa-recall",version:"1.0.0-RC1",model:"recall"};
+  const rows=Array.from({length:650},(_,i)=>({id:"qa"+i,prompt:"Original answer visible "+i,answer:"Original answer",explanation:"synthetic"}));
+  rows[0].id="bad id";rows[649].id="bad id";
+  const scan=await factory.inspect({job,input:factory.authorSource(rows,"recall"),name:"qa.tsv"});
+  assert.equal(scan.quality.inspected,650);assert.ok(scan.issues.length>500);assert.ok(scan.issues.some(i=>i.line===651&&i.type==="error"));assert.equal(scan.quality.semantic,"NOT_TESTED");
+  assert.ok(scan.issues.some(i=>i.code==="ANSWER_LEAK_REVIEW"));assert.ok(scan.issues.some(i=>i.code==="SOURCE_MISSING"));
+});
+
+test("multi-sheet workbook audits header row 6, maps compact choices, preserves source IDs and blocks external identity updates", async ()=>{
+  const temp=mkdtempSync(join(tmpdir(),"deck-master-audit-"));
+  try{
+    const {factory:b}=loadBuilder(temp);
+    const Excel=require(join(temp,"vendor/exceljs.min.js"));
+    const book=new Excel.Workbook();
+    const admin=book.addWorksheet("IDENTITY_MAP");admin.addRow(["NoteID","AnkiGUID","NoteTypeID"]);admin.addRow(["x","old","42"]);
+    const sheet=book.addWorksheet("MCQ_NOTES");sheet.getCell("A2").value="Synthetic fixture title";sheet.getCell("A4").value="Only test data";
+    sheet.getRow(6).values=["NoteID","JLPT","PromptJP","Choices","CorrectIndex","CorrectAnswer","CorrectReason","ChoiceReasons","VerificationStatus","SourceRef","AnkiGUID","NoteTypeID"];
+    sheet.addRow(["m-1","N3","Choose.", "alpha||beta||gamma||delta",2,"beta","synthetic","a||b||c||d","InternalRuleReviewPending","synthetic source","old-guid",123]);
+    const other=book.addWorksheet("VOCAB_MCQ");
+    other.addRow(["NoteID","JLPT","PromptJP","Choice1","Choice2","Choice3","Choice4","CorrectIndex","CorrectAnswer","CorrectReason"]);
+    other.addRow(["m-2","N3","Another question.","a","b","c","d",1,"a","synthetic"]);
+    const input=await book.xlsx.writeBuffer(); const job={name:"QA",product:"qa-master",model:"lab-quiz",version:"1.0.0-RC1",mode:"new"};
+    const audit=await b.auditWorkbook(input,"lab-quiz");
+    assert.equal(audit.length,3);assert.equal(audit.find(x=>x.sheet==="MCQ_NOTES").headerRow,6);assert.ok(audit.find(x=>x.sheet==="MCQ_NOTES").combinedChoices);assert.equal(audit[0].compatible,false);
+    await assert.rejects(b.inspect({job,input,name:"master.xlsx"}),/시트/);
+    const select={...job,sheetSelection:"MCQ_NOTES"};
+    const scan=await b.inspect({job:select,input,name:"master.xlsx"});assert.equal(scan.errors,0);assert.equal(scan.rows[0].line,7);assert.equal(scan.rows[0].id,"m-1");assert.equal(scan.rows[0].answer,"beta");assert.equal(scan.quality.status,"PARTIAL");
+    await assert.rejects(b.inspect({job:{...select,mode:"update"},input,name:"master.xlsx"}),/기존 덱 업데이트 금지/);
+    const build=await b.build({job:select,input,name:"master.xlsx",createdAt:Date.UTC(2026,11,24)});
+    const run=JSON.parse(build.files["RUN.json"]),manifest=JSON.parse(build.files["manifest.json"]);
+    assert.deepEqual(run.operatingStandard.policy,manifest.operatingStandard.policy);
+    assert.equal(run.operatingStandard.policy.rendererBaseline,"1.3.0");assert.equal(run.operatingStandard.policy.status,"PARTIAL");
+    assert.equal(run.source.sheet,"MCQ_NOTES");assert.equal(run.source.sheetAudit.length,3);
+    const output=new Excel.Workbook();await output.xlsx.load(build.files["MASTER.xlsx"]);
+    assert.equal(output.getWorksheet("SOURCE_ITEMS").getCell("A2").value,"m-1");
+    assert.equal(output.getWorksheet("SOURCE_ITEMS").getCell("B2").value,"MCQ_NOTES");
+    assert.equal(output.getWorksheet("SOURCE_ITEMS").getCell("F2").value,"old-guid");
+    assert.ok(output.getWorksheet("CARD_QUALITY").rowCount>1);
+    assert.ok(output.getWorksheet("MASTER_AUDIT").rowCount===4);
+    assert.notEqual(manifest.identities[0].guid,"old-guid");
+  }finally{rmSync(temp,{recursive:true,force:true});}
+});
+
+test("producer minor rolls into the next major without rewriting product release versions",()=>{
+ assert.equal(factory.nextProducerVersion("0.14.0"),"1.1.0");
+ assert.equal(factory.nextProducerVersion("1.1.0"),"1.2.0");
+ assert.equal(factory.nextProducerVersion("1.9.0"),"2.1.0");
+ assert.equal(factory.compareReleases("1.10.0","1.9.0"),1);
+});
