@@ -4,17 +4,43 @@ name: Publish approved static library
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
-  actions: read
-  pages: write
-  id-token: write
 concurrency:
-  group: pages
+  group: pages-${{ github.event_name == 'pull_request' && github.ref || 'publish' }}
   cancel-in-progress: true
 jobs:
+  preflight:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check public candidate and study links
+        run: |
+          python3 scripts/check_catalog.py
+          python3 scripts/check_daily_study.py
+          node --test scripts/check_study.cjs
+          node --test scripts/check_deck_maker.cjs
+          python3 scripts/test_stage_pages.py
+      - name: Build approved generated samples (no publishing)
+        run: |
+          node scripts/deck_maker_release.cjs "$RUNNER_TEMP/deck-maker-release"
+          mkdir -p deck-maker/contrast deck-maker/rule-06
+          cp "$RUNNER_TEMP/deck-maker-release/JLPT_Grammar_Contrast_10_Preview.html" deck-maker/contrast/index.html
+          cp -R "$RUNNER_TEMP/deck-maker-release/rule-06/." deck-maker/rule-06/
+          python3 munkyeol/stage-dictionaries.py munkyeol/furigana
+          python3 scripts/stage_pages.py "$RUNNER_TEMP/pages-dist" --report "$RUNNER_TEMP/pages-manifest.json"
   publish:
+    if: github.event_name != 'pull_request'
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
     runs-on: ubuntu-latest
     env:
       PAGES_ARTIFACT_NAME: github-pages-${{ github.run_attempt }}
@@ -52,10 +78,14 @@ jobs:
           cp -R "$RUNNER_TEMP/deck-maker-release/rule-06/." deck-maker/rule-06/
       - name: Stage verified Munkyeol furigana dictionaries
         run: python3 munkyeol/stage-dictionaries.py munkyeol/furigana
+      - name: Stage approved public distribution and verify hashes
+        run: |
+          python3 scripts/test_stage_pages.py
+          python3 scripts/stage_pages.py "$RUNNER_TEMP/pages-dist" --report "$RUNNER_TEMP/pages-manifest.json"
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: '.'
+          path: ${{ runner.temp }}/pages-dist
           name: ${{ env.PAGES_ARTIFACT_NAME }}
       - name: Wait for the Pages artifact
         timeout-minutes: 1
