@@ -38,8 +38,9 @@ const {chromium}=require('playwright');
      for(const view of ['practice','progress']){
       await page.locator('[data-view='+view+']').first().click();
       const m=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,width:innerWidth,
-       small:[...document.querySelectorAll('button,a,input,select,summary')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&r.height&&(r.width<44||r.height<44)}).length}));
-      layout.push({theme,width,view,overflow:m.scroll>m.width+1,targets_below_44px:m.small});
+       small:[...document.querySelectorAll('button,a,input,select,summary')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&r.height&&(r.width<44||r.height<44)}).length,
+       coreSmall:[...document.querySelectorAll('.lab-text-button,.lab-icon-button,.lab-subjects a,.lab-tabs button,.period-controls button,.confidence button,.lab-button,.answer-option,.concept-confidence label,.evidence-picker summary,.anki-review-help summary,.concept-answer summary,.review-choice')].filter(e=>{const r=e.getBoundingClientRect();return e.checkVisibility()&&r.width>1&&r.height>1&&(r.width<43.5||r.height<43.5)}).map(e=>({tag:e.tagName,class:e.className,text:e.textContent.trim().slice(0,40)}))}));
+      layout.push({theme,width,view,overflow:m.scroll>m.width+1,targets_below_44px:m.small,core_targets_below_44px:m.coreSmall});
      }
     }
    }
@@ -59,8 +60,10 @@ const {chromium}=require('playwright');
    assert.deepEqual(errors,[]);results.push({sample:name,offline:true,widths});await context.close();
   }
  }finally{await browser.close();}
+ const coreFindings=results.flatMap(r=>(r.layout||[]).flatMap(x=>x.core_targets_below_44px||[]));
  const findings=results.flatMap(r=>(r.layout||r.widths||[]).filter(x=>x.overflow));
- fs.writeFileSync(path.join(out,'browser-report.json'),JSON.stringify({scope:'headless Chromium only, synthetic records; no real device or performance benchmark',status:findings.length?'NeedsReview':'PASS',overflow_findings:findings.length,results},null,2));
- console.log('Browser coverage: '+JSON.stringify({subjects:3,layout_checks:60,overflow_findings:findings.length,small_target_cases:results.flatMap(r=>r.layout||[]).filter(x=>x.targets_below_44px).length,results:results.map(r=>({subject:r.subject||r.sample,keyboard:r.keyboard_focus,text200:r.text_200_percent_no_overflow,initial_ms:r.initial_ms,overflow:(r.layout||r.widths||[]).filter(x=>x.overflow).length}))}));
- if(findings.length) console.log('::warning::Responsive overflow detected; review report before user-facing release.');
+ fs.writeFileSync(path.join(out,'browser-report.json'),JSON.stringify({scope:'headless Chromium only, synthetic records; no real device or performance benchmark',status:findings.length?'NeedsReview':'PASS',overflow_findings:findings.length,core_target_findings:coreFindings,results},null,2));
+ console.log('Browser coverage: '+JSON.stringify({subjects:3,layout_checks:60,overflow_findings:findings.length,core_target_findings:coreFindings.length,small_target_cases:results.flatMap(r=>r.layout||[]).filter(x=>x.targets_below_44px).length,results:results.map(r=>({subject:r.subject||r.sample,keyboard:r.keyboard_focus,text200:r.text_200_percent_no_overflow,initial_ms:r.initial_ms,overflow:(r.layout||r.widths||[]).filter(x=>x.overflow).length}))}));
+ assert.equal(findings.length,0,'Responsive overflow');
+ assert.equal(coreFindings.length,0,'Primary study touch targets below 44px: '+JSON.stringify(coreFindings.slice(0,10)));
 })().catch(e=>{console.error(e);process.exitCode=1;});
