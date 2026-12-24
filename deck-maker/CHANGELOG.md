@@ -8,6 +8,8 @@
 - Add local PNG/JPEG/WebP and MP3/WAV/OGG files, reference and signature validation, offline preview, APKG media map, and per-file SHA-256 in MASTER, QA, RUN and manifest. Caps: 8 MiB each / 16 MiB total. Rights, semantic quality and physical-device checks remain separate.
 - Reuse validated prior-candidate media during updates; reject changing bytes under a prior filename (rename the new asset). Do not migrate existing external note types, overwrite existing decks or include private source cards in public fixtures.
 
+- Media is deliberately one local file per designated field; legacy multi-image/embedded SVG/audio widgets must be explicitly adapted, never silently flattened. Existing deck audio and images stay in their approved releases.
+
 ## v1.1.0 · 2026-12-24
 
 - Apply the first three producer improvements: targeted RULE-05/06/07 checks, card QA ledger, and explicit workbook-sheet audit with source row records. Existing renderer baseline remains RULE-06 v1.3.0; latest common policy is partially implemented.
