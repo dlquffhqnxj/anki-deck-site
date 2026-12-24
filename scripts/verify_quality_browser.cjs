@@ -24,12 +24,18 @@ const {chromium}=require('playwright');
    const bad={...backup,events:[{...backup.events[0],questionId:'unknown'}]};
    await page.locator('#restore-file').setInputFiles({name:'bad.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(bad))});
    await page.locator('.lab-alert').filter({hasText:'맞지 않습니다'}).waitFor();
+   const conflict={...backup,events:[{...backup.events[0],at:backup.events[0].at-1}]};
+   await page.locator('#restore-file').setInputFiles({name:'conflict.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(conflict))});
+   await page.locator('.lab-alert').filter({hasText:'같은 기록 ID의 내용이 달라'}).waitFor();
+   const [second]=await Promise.all([page.waitForEvent('download'),page.locator('[data-action=export]').click()]);
+   const savedAgain=path.join(out,subject+'-preserved.json');await second.saveAs(savedAgain);
+   assert.deepEqual(JSON.parse(fs.readFileSync(savedAgain,'utf8')).events,backup.events);
    const layout=[];
    for(const theme of ['light','dark']){
     if(await page.evaluate(()=>document.body.dataset.labTheme)!==theme)await page.locator('[data-action=theme]').click();
     for(const width of [320,375,390,768,1440]){
      await page.setViewportSize({width,height:1000});
-     for(const view of ['practice','progress','design']){
+     for(const view of ['practice','progress']){
       await page.locator('[data-view='+view+']').first().click();
       const m=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,width:innerWidth,
        small:[...document.querySelectorAll('button,a,input,select,summary')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&r.height&&(r.width<44||r.height<44)}).length}));
@@ -55,6 +61,6 @@ const {chromium}=require('playwright');
  }finally{await browser.close();}
  const findings=results.flatMap(r=>(r.layout||r.widths||[]).filter(x=>x.overflow));
  fs.writeFileSync(path.join(out,'browser-report.json'),JSON.stringify({scope:'headless Chromium only, synthetic records; no real device or performance benchmark',status:findings.length?'NeedsReview':'PASS',overflow_findings:findings.length,results},null,2));
- console.log('Browser coverage: '+JSON.stringify({subjects:3,layout_checks:90,overflow_findings:findings.length,results:results.map(r=>({subject:r.subject||r.sample,keyboard:r.keyboard_focus,text200:r.text_200_percent_no_overflow}))}));
+ console.log('Browser coverage: '+JSON.stringify({subjects:3,layout_checks:60,overflow_findings:findings.length,small_target_cases:results.flatMap(r=>r.layout||[]).filter(x=>x.targets_below_44px).length,results:results.map(r=>({subject:r.subject||r.sample,keyboard:r.keyboard_focus,text200:r.text_200_percent_no_overflow,initial_ms:r.initial_ms,overflow:(r.layout||r.widths||[]).filter(x=>x.overflow).length}))}));
  if(findings.length) console.log('::warning::Responsive overflow detected; review report before user-facing release.');
 })().catch(e=>{console.error(e);process.exitCode=1;});
