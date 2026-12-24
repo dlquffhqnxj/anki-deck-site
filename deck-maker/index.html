@@ -603,6 +603,7 @@ html.anki-guide body>.layout,html.anki-guide body>.skip-link{display:none}
 @media(max-width:780px){.ug-grid{grid-template-columns:1fr}.ug-steps a{padding:8px 5px;gap:5px;font-size:.86rem}.ug-steps span{width:20px;height:20px}.ug-heading{padding-top:20px}.ug-preview{padding:12px}.usage button{min-height:42px}.ug-mobile-jump{display:inline-block;margin:0 0 12px;text-underline-offset:3px}.ug-reviewbar{position:sticky;bottom:0;background:white;padding:8px 0 max(8px,env(safe-area-inset-bottom));z-index:2}}
 @media(max-width:410px){.usage{padding:12px}.ug-steps{gap:4px}.ug-steps a{flex-direction:column;text-align:center;justify-content:center;min-height:57px}.ug-inputs{gap:6px}.ug-preview-head{align-items:start}}
 
+#media-block{min-width:0;max-width:100%;overflow-wrap:anywhere}#media-file{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;margin:6px 0}#card-mount>div[data-model^="toeic-"],#card-mount>div[data-model^="jlpt-"],#card-mount>div[data-model^="electrical-"]{min-width:0;max-width:100%}
 </style>
 </head>
 <body>
@@ -629,11 +630,11 @@ html.anki-guide body>.layout,html.anki-guide body>.skip-link{display:none}
     <main id="main" class="main" tabindex="-1">
       <header class="topbar">
         <div class="location"><span>워크스페이스</span><span aria-hidden="true">/</span><strong id="current-location">덱 제작</strong></div>
-        <div class="ug-entry-links"><a class="button secondary compact" href="?guide=anki" target="_blank" rel="noopener">Anki 사용법</a><a id="portable-link" class="button secondary compact" href="./index.html" download="Anki_Deck_Operations_v1.1.0.html">오프라인 실행본</a></div>
+        <div class="ug-entry-links"><a class="button secondary compact" href="?guide=anki" target="_blank" rel="noopener">Anki 사용법</a><a id="portable-link" class="button secondary compact" href="./index.html" download="Anki_Deck_Operations_v1.2.0.html">오프라인 실행본</a></div>
       </header>
       <div class="content">
         <section id="view-decks" class="view">
-          <div class="hero work-hero"><div><div class="hero-title"><h1>내 덱</h1><span class="version">v1.1.0</span></div><p>덱을 골라 오늘 작성한 노트를 더하고 누적된 카드로 Anki 덱을 만드세요.</p></div>
+          <div class="hero work-hero"><div><div class="hero-title"><h1>내 덱</h1><span class="version">v1.2.0</span></div><p>덱을 골라 오늘 작성한 노트를 더하고 누적된 카드로 Anki 덱을 만드세요.</p></div>
             <div class="desk-actions"><button type="button" id="desk-new" class="button primary">새 덱 만들기</button><button type="button" id="desk-contrast-sample" class="button secondary">혼동 표현 10쌍 열기</button><button type="button" id="desk-import" class="button secondary">백업 복원</button><input type="file" id="desk-backup-file" accept=".zip" hidden></div></div>
           <p id="desk-status" class="desk-status" role="status" aria-live="polite"></p>
           <form id="desk-create" class="panel" hidden><div class="panel-head"><h2>새 덱 만들기</h2></div><div class="form-body">
@@ -718,7 +719,7 @@ html.anki-guide body>.layout,html.anki-guide body>.skip-link{display:none}
         <section id="view-work" class="view" hidden>
           <div class="hero work-hero">
             <div>
-              <div class="hero-title"><h1>Anki 덱 운영 플랫폼</h1><span class="version">v1.1.0</span></div>
+              <div class="hero-title"><h1>Anki 덱 운영 플랫폼</h1><span class="version">v1.2.0</span></div>
               <p>제작 모델을 고르고, 학습할 내용을 입력해 나만의 Anki 덱을 만드세요.</p>
             </div>
             <a class="button secondary" href="#design">기존 APKG 디자인 편집</a>
@@ -734,6 +735,7 @@ html.anki-guide body>.layout,html.anki-guide body>.skip-link{display:none}
               <div class="model-choices">
                 <label><input type="radio" data-model-family name="family" value="lab" checked><span><strong>Kanji LAB v1.9.2형</strong><small>한자 인식·쓰기 · 대표어 · JLPT 실전</small></span></label>
                 <label><input type="radio" data-model-family name="family" value="kr"><span><strong>한자혁명 v1.10.0형</strong><small>한자·단어 읽기 · 필기 비교 · 5파트 실전</small></span></label>
+                <label><input type="radio" data-model-family name="family" value="subject"><span><strong>과목별 전문 모델</strong><small>TOEIC · JLPT 어휘/문법 · 전기기사 개념/CBT</small></span></label>
                 <label><input type="radio" data-model-family name="family" value="studio"><span><strong>기본형</strong><small>기존 JLPT 한자 · 객관식 · 단순 회상</small></span></label>
               </div>
             </fieldset>
@@ -784,6 +786,7 @@ html.anki-guide body>.layout,html.anki-guide body>.skip-link{display:none}
                     <span class="file-check" aria-hidden="true">✓</span>
                     <div><strong id="source-name"></strong><small id="source-note"></small></div>
                   </div>
+                  <section id="media-block" hidden><h3>이미지·음원 첨부</h3><p class="form-hint">전문 모델의 Image·Diagram·SourceCrop·Audio 열에 실제 파일명을 입력하세요. PNG/JPG/WebP·MP3/WAV/OGG, 파일당 8MB·총 16MB. 외부 URL 금지. 음원 출처 AudioOrigin 필수. 기존 후보 업데이트 시 같은 이름의 파일은 이전 후보에서 재사용합니다. 권리·내용은 별도 검수하세요.</p><label for="media-file">로컬 미디어 파일</label><input type="file" id="media-file" multiple accept=".png,.jpg,.jpeg,.webp,.mp3,.wav,.ogg"><button type="button" class="button secondary compact" id="media-clear">첨부 해제</button><p class="form-hint" role="status" id="media-status">첨부 없음</p></section>
                   <details id="master-audit" hidden open><summary>MASTER 시트 감사 및 매핑</summary>
                     <p id="master-summary" role="status"></p><label for="master-sheet">제작할 원장 시트</label>
                     <select id="master-sheet" name="sheetSelection"></select>
@@ -1025,7 +1028,7 @@ html.anki-guide body>.layout,html.anki-guide body>.skip-link{display:none}
                 <p>원음 200트랙에서 표기·읽기 2,145쌍에 발췌 파일 2,144개를 연결했습니다. 52쌍은 추가 확인 대상입니다.</p>
               </details>
             </section>
-            <section class="panel rule-panel"><h2>제작기 변경 이력</h2><p><b>v1.1.0 · 2026-12-24</b> 현행 운영 기준 연결, 객관식 정답 일치와 카드별 QA, MASTER 시트 감사·선택 및 출처 행 추적. 기존 제작 버전은 그대로 보존합니다.</p><p><b>v0.14.0 · 2026-12-10</b> 공통 플랫폼과 운영 기준, TOEIC RC 체험과 덱 이관 안내를 연결했습니다.</p><p><b>v0.13.0 · 2026-12-03</b> 카드 하단과 별도 HTML에서 이전판과 현재판의 전체·급수별 수량과 필드 변경을 비교합니다.</p><p><b>v0.12.0 · 2026-11-27</b> 정답 위치 이동, Anki 플래그, 개념 연결, 복습 프리셋, 반복 실패 노트 검수, 일본어 발음과 형제 카드 설정 안내를 추가했습니다.</p><p><b>v0.11.0 · 2026-11-27</b> 운영 기준, 검수 근거와 파트별 수량을 기록하고 APKG와 미리보기의 표본 앞뒷면을 대조합니다.</p><p><b>v0.10.1 · 2026-11-26</b> 이전 버전에서 만든 덱의 학습 설정을 불러올 때 발생한 오류를 수정했습니다. Anki 사용법 미리보기를 추가했습니다.</p><p><b>v0.10.0 · 2026-11-26</b> 내 덱에서 공부하고 오답·찍어서 맞힌 답·보기 도움을 세 장씩 복습합니다. 반복한 오답으로 같은 덱에 새 문제를 만들 수 있습니다.</p><p><b>v0.9.0 · 2026-11-26</b> 작성 중인 카드의 앞·뒷면, 누적 후 수량, 초안 이어쓰기와 내 덱에서 APKG 받기를 추가했습니다.</p><p><b>v0.8.0 · 2026-11-26</b> 반복 오답에서 대조 문항을 만들고, 읽기·활용은 보기를 열기 전에 직접 씁니다. 학습 기록을 가져오면 덱 버전별 응답과 오답 보기를 비교할 수 있습니다.</p><p><b>v0.7.0 · 2026-11-26</b> 찍어서 맞힌 문제 복습, 반복된 오답 보기 비교, 원문항과 7일 변형 문항 연결을 추가했습니다. 내 덱에서 누적 수량과 다음 제작 작업을 구분해 표시합니다.</p><p><b>v0.6.0 · 2026-11-26</b> 내 덱, 오늘 분량 비교·누적, 덱 전체 백업·복원, 오답 복습 미션을 추가했습니다.</p><p>v0.5.0 · 2026-11-24　Kanji LAB v1.9.2형과 한자혁명 v1.10.0형 제작 모델을 추가했습니다.</p><p>제작기 버전과 각 덱의 버전은 별도로 기록합니다.</p></section>
+            <section class="panel rule-panel"><h2>제작기 변경 이력</h2><p><b>v1.2.0 · 2026-12-24</b> TOEIC·JLPT·전기기사 전문 모델 7종 및 로컬 이미지·음원 관리, 미디어 해시·참조 검수.</p><p><b>v1.1.0 · 2026-12-24</b> 현행 운영 기준 연결, 객관식 정답 일치와 카드별 QA, MASTER 시트 감사·선택 및 출처 행 추적. 기존 제작 버전은 그대로 보존합니다.</p><p><b>v0.14.0 · 2026-12-10</b> 공통 플랫폼과 운영 기준, TOEIC RC 체험과 덱 이관 안내를 연결했습니다.</p><p><b>v0.13.0 · 2026-12-03</b> 카드 하단과 별도 HTML에서 이전판과 현재판의 전체·급수별 수량과 필드 변경을 비교합니다.</p><p><b>v0.12.0 · 2026-11-27</b> 정답 위치 이동, Anki 플래그, 개념 연결, 복습 프리셋, 반복 실패 노트 검수, 일본어 발음과 형제 카드 설정 안내를 추가했습니다.</p><p><b>v0.11.0 · 2026-11-27</b> 운영 기준, 검수 근거와 파트별 수량을 기록하고 APKG와 미리보기의 표본 앞뒷면을 대조합니다.</p><p><b>v0.10.1 · 2026-11-26</b> 이전 버전에서 만든 덱의 학습 설정을 불러올 때 발생한 오류를 수정했습니다. Anki 사용법 미리보기를 추가했습니다.</p><p><b>v0.10.0 · 2026-11-26</b> 내 덱에서 공부하고 오답·찍어서 맞힌 답·보기 도움을 세 장씩 복습합니다. 반복한 오답으로 같은 덱에 새 문제를 만들 수 있습니다.</p><p><b>v0.9.0 · 2026-11-26</b> 작성 중인 카드의 앞·뒷면, 누적 후 수량, 초안 이어쓰기와 내 덱에서 APKG 받기를 추가했습니다.</p><p><b>v0.8.0 · 2026-11-26</b> 반복 오답에서 대조 문항을 만들고, 읽기·활용은 보기를 열기 전에 직접 씁니다. 학습 기록을 가져오면 덱 버전별 응답과 오답 보기를 비교할 수 있습니다.</p><p><b>v0.7.0 · 2026-11-26</b> 찍어서 맞힌 문제 복습, 반복된 오답 보기 비교, 원문항과 7일 변형 문항 연결을 추가했습니다. 내 덱에서 누적 수량과 다음 제작 작업을 구분해 표시합니다.</p><p><b>v0.6.0 · 2026-11-26</b> 내 덱, 오늘 분량 비교·누적, 덱 전체 백업·복원, 오답 복습 미션을 추가했습니다.</p><p>v0.5.0 · 2026-11-24　Kanji LAB v1.9.2형과 한자혁명 v1.10.0형 제작 모델을 추가했습니다.</p><p>제작기 버전과 각 덱의 버전은 별도로 기록합니다.</p></section>
             <section class="panel rule-panel"><h2>원본과 모델</h2>
               <p>웹에서 카드 내용을 작성하거나 Excel 표를 붙여넣으면 NoteID를 발급합니다. 기존 NoteID가 있는 자료를 가져올 때는 그 값을 사용합니다. JLPT 한자 모델은 한자 인식·쓰기·대표어 읽기 카드 3장을 만들고, 객관식과 기본 회상은 노트당 1장을 만듭니다.</p>
               <p>기존 한자 MASTER는 핵심 필드를 읽어 신규 덱으로 제작합니다. N2·N3 일일 문항의 TSV 형식도 객관식 모델에서 읽을 수 있습니다.</p>
@@ -1430,6 +1433,7 @@ else if (typeof exports === 'object'){
 })(globalThis, function createReleaseProfiles(styles, palettes) {
   "use strict";
   const families = {
+    subject:{name:"과목별 전문 모델",release:"TOEIC LAB · JLPT VG LAB · 전기기사 원장 구조",ui:"subject-1.2.0"},
     lab:{ name:"Kanji LAB v1.9.2형", release:"JLPT Kanji LAB 2136 v1.9.2-RC1", ui:"2.3.2" },
     kr:{ name:"한자혁명 v1.10.0형", release:"한자혁명 v1.10.0-RC1", ui:"KR-1.7.1-RC2" },
   };
@@ -1443,11 +1447,33 @@ else if (typeof exports === 'object'){
     ["hint","Hint","문제 힌트","FrontExtra"],["comparison","Comparison","비교 근거"],["trap","Trap","혼동 주의"],
     ["targetForm","TargetForm","목표 활용형"],["verbGroup","VerbGroup","동사 그룹"],
   ];
+  const subjectColumns = [
+    ["pos","PartOfSpeech","품사"],["usage","TOEICUsage","활용 표현","Collocation","Usage","TOEICExpression","UsageNote","PositionRule"],["formation","Formation","접속·형태"],
+    ["register","Register","격식"],["taskFocus","TaskFocus","회상 목표","QuestionType"],["promptKO","PromptKO","문제 번역","QuestionKO"],
+    ["formula","Formula","공식","KeyFormula"],["variables","Variables","변수"],["units","Units","단위"],["conditions","Conditions","성립 조건"],
+    ["steps","ExplanationSteps","단계별 풀이"],["image","Image","연상 이미지","ImageFile"],["diagram","Diagram","문제 도식","QuestionImage"],
+    ["sourceCrop","SourceCrop","원본 이미지"],["audio","Audio","음원","AudioFile"],["audioOrigin","AudioOrigin","음원 출처"],["evidence","Evidence","정답 근거 원문","EvidenceEN"],["evidenceKO","EvidenceKO","근거 해석"],["passageKO","PassageKO","지문 전체 해석","PassageKOHTML"],
+  ];
+  const mediaFields=["image","diagram","sourceCrop","audio","audioOrigin"];
+  const subjectMeta=["category","part","taskFocus","concept","linkedConcept","source","tags","id",...mediaFields];
+  const subject = (name,kind,main,extra,required,labels={},levelRequired=false) => ({
+    family:"subject",kind,style:kind==="quiz"?"labQ":"labW",name,types:[name],frontFields:["Prompt"],
+    main,extra:[...new Set([...extra,...subjectMeta].filter(v=>!main.includes(v)))],
+    paste:kind==="quiz"?["prompt","optionA","optionB","optionC","optionD","correct","explanation"]:["prompt","answer"],
+    required:[...required,"source",...(levelRequired?["level"]:[])],labels,levelRequired,subject:true,
+  });
   const shared = ["source","tags","id"];
   const quizOptions = ["optionA","optionB","optionC","optionD","correct"];
   const support = ["concept","studyRole","retestFor","contrast","linkedConcept"];
   const details = ["onReading","kunReading","radical","strokeCount"];
   const models = {
+    "toeic-vocab":subject("TOEIC 어휘·숙어·부사","recall",["prompt","pos","answer","example","translation","usage","memoryHint"],["explanation","trap"],["prompt","pos","answer","example","translation","usage","memoryHint"],{prompt:"표제어·표현"}),
+    "toeic-rc":subject("TOEIC RC 실전","quiz",["instruction","passage","prompt","optionA","optionB","optionC","optionD","correct","answer","explanation","distractors"],["translation","usage","trap","steps","promptKO","passageKO","evidence","evidenceKO"],["prompt","optionA","optionB","optionC","optionD","correct","explanation","distractors"]),
+    "jlpt-vocab":subject("JLPT 어휘·문맥","recall",["prompt","reading","pos","answer","example","translation","level"],["usage","explanation","trap"],["prompt","reading","answer","example","translation"],{},true),
+    "jlpt-grammar":subject("JLPT 문법·직접 회상","recall",["prompt","answer","formation","explanation","example","translation","level"],["register","promptKO","comparison","trap","reading"],["prompt","answer","formation","explanation","example","translation"],{},true),
+    "jlpt-choice":subject("JLPT 문법·어휘 실전","quiz",["instruction","passage","prompt","promptKO","optionA","optionB","optionC","optionD","correct","answer","explanation","distractors","level"],["formation","register","translation","trap","comparison"],["prompt","optionA","optionB","optionC","optionD","correct","explanation","distractors"],{},true),
+    "electrical-concept":subject("전기기사 개념·공식","recall",["prompt","answer","explanation","formula","variables","units","conditions"],["memoryHint","trap","steps","example"],["prompt","answer","explanation"]),
+    "electrical-cbt":subject("전기기사 CBT","quiz",["prompt","optionA","optionB","optionC","optionD","correct","answer","explanation","distractors","steps"],["formula","variables","units","conditions","trap"],["prompt","optionA","optionB","optionC","optionD","correct","explanation","distractors","steps"]),
     "lab-kanji":{
       family:"lab", kind:"kanji", style:"labK", name:"한자 인식·쓰기·대표어", types:["한자 인식","한자 쓰기","대표어 읽기"], frontFields:["Kanji","Answer","Word"],
       main:["kanji","answer","word","reading","level","strokeSvg"], extra:["wordMeaning","indexKey","school","core",...details,"explanation","readingNotes","similar","example","translation","concept",...shared],
@@ -1490,6 +1516,7 @@ else if (typeof exports === 'object'){
   function supports(model, feature) {
     const spec = models[model];
     if (!spec) return undefined;
+    if (spec.subject && ["voice","nativeTts","writing","strokes","immediate","firstRecall"].includes(feature)) return false;
     switch (feature) {
       case "immediate": case "diagnosis": case "practice": case "retest": return spec.kind === "quiz";
       case "voice": return spec.kind !== "quiz";
@@ -1539,7 +1566,7 @@ else if (typeof exports === 'object'){
   function cssFor(model, palette) {
     const spec = models[model];
     const swatch = palettes.find(p => p.id === palette);
-    return (styles[spec.style] || "") + "\n" + extraCSS + "\n.op-card .kf-panel[data-basic-info]:empty{display:none}" + (swatch ? '\n.op-card[data-palette]:not([data-theme="dark"]){' +
+    return (styles[spec.style] || "") + "\n" + extraCSS + (spec.subject ? "\n.op-card img{display:block;max-width:100%;height:auto;margin:8px auto}.op-card audio{display:block;width:min(100%,260px);max-width:100%;min-width:0}.op-card,.op-host,.op-card section,.op-card details,.op-card .kf-panel,.op-card .kf-front{min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}.op-card .pq-question{overflow-wrap:anywhere;white-space:pre-wrap}.op-card .kf-keyword{overflow-wrap:anywhere;font-size:clamp(1.3rem,4vw,2rem)}" : "") + "\n.op-card .kf-panel[data-basic-info]:empty{display:none}" + (swatch ? '\n.op-card[data-palette]:not([data-theme="dark"]){' +
       Object.entries({ "--paper":swatch.background,"--panel":swatch.surface,"--panel-soft":swatch.soft,"--ink":swatch.ink,"--muted":swatch.muted,
         "--accent":swatch.accent,"--accent-soft":swatch.soft,"--level":swatch.accent,"--line":swatch.border,
         "--kr-bg":swatch.background,"--kr-surface":swatch.surface,"--kr-soft":swatch.soft,"--kr-text":swatch.ink,
@@ -1587,7 +1614,7 @@ else if (typeof exports === 'object'){
   }
 
   function markup(job, ordinal, answer, val, group, ctx) {
-    const model = models[job.model], lab = model.family === "lab", quiz = model.kind === "quiz";
+    const model = models[job.model], lab = model.family !== "kr", quiz = model.kind === "quiz";
     const kind = model.types[ordinal], family = families[model.family];
     const { included:on, opened, appearance, escape, bank } = ctx;
     const safe = value => escape(value).replaceAll("{","&#123;");
@@ -1602,7 +1629,7 @@ else if (typeof exports === 'object'){
       ' aria-expanded="' + Boolean(opened[id]) + '" class="' + (lab ? "" : "kr-top-button kr-" + (id === "records" ? "record" : id) + "-button") + '">' + names[id] + '</button>';
     const headTools = '<nav class="' + (lab ? "ap-tools" : "kr-meta-actions") + '" aria-label="학습 도구">' +
       (on.records ? panelButton("records") : "") + (on.settings ? panelButton("settings") : "") + '</nav>';
-    const badge = !on.levelBadge ? "" : '<span' + feature("level") + ' class="' + (lab ? (quiz ? "pq-badge" : "kf-badge") : "kr-pill kr-level-pill") + '">' + val("Level") + ' · 학습용</span>';
+    const badge = !on.levelBadge || model.subject && !model.levelRequired ? "" : '<span' + feature("level") + ' class="' + (lab ? (quiz ? "pq-badge" : "kf-badge") : "kr-pill kr-level-pill") + '">' + val("Level") + ' · 학습용</span>';
     const header = lab ? '<header class="' + (quiz ? "pq-topbar" : "kf-topbar") + '"><div class="kf-badges pq-badges">' + badge +
       '<span class="' + (quiz ? "pq-badge subtle" : "kf-mode") + '">' + (quiz ? val("Category") : kind) + (answer ? " · 정답" : "") + '</span></div>' +
       '<div class="kf-index pq-id">' + val("IndexKey") + ' / ' + (job.noteTotal || 1) + group("SchoolGrade"," · " + val("SchoolGrade")) + '</div>' + headTools + '</header>'
@@ -1653,16 +1680,25 @@ else if (typeof exports === 'object'){
       [["start","처음"],["prev","이전"],["play","재생"],["next","다음"],["all","전체"],["numbers","번호"],["arrows","방향"]].map(([key,label]) =>
         '<button type="button" data-stroke-action="' + key + '">' + label + '</button>').join("") + '</div></section>');
     const voice = !quiz && on.voice && answer ? '<button type="button" data-speak>발음 듣기</button><span data-speech-status role="status"></span>' : "";
+    const subjectDetails = () => [
+      ["PartOfSpeech","품사"],["Reading","읽기"],["TaskFocus","회상 목표"],["Formation","접속·형태"],["Register","격식"],
+      ["PromptKO","문제 해석"],["PassageKO","지문 전체 해석"],["Evidence","정답 근거 원문"],["EvidenceKO","근거 해석"],["TOEICUsage","활용 표현"],["MemoryHint","기억 단서"],["Formula","공식"],["Variables","변수"],
+      ["Units","단위"],["Conditions","성립 조건"],["ExplanationSteps","단계별 풀이"],["Comparison","비교"],["Trap","혼동 주의"],
+      ["Image","연상 이미지"],["Audio","음원"],["AudioOrigin","음원 출처"],
+    ].map(([key,label])=>section(key,label)).join("") + fold("SourceCrop","원본 이미지",false);
     let body = "";
-    if (quiz) {
+    if (model.subject && !quiz) {
+      body='<section class="kf-front"><div class="kf-prompt">'+val("Category")+'</div><div class="pq-question">'+val("Prompt")+'</div>'+section("Diagram","문제 도식")+'</section>';
+      if(answer) body+='<section class="kf-panel"><h3>정답</h3><div class="kf-keyword" id="answer">'+val("Answer")+'</div></section>'+explanation+subjectDetails()+sentence;
+    } else if (quiz) {
       const options = ["A","B","C","D"].map((letter,i) => group("Option" + letter,
         '<button type="button" class="' + (lab ? "pq-choice" : "kr-choice") + '" data-choice="' + letter + '" aria-pressed="false"' + (answer ? ' aria-disabled="true"' : "") +
         '><b class="pq-number">' + (i+1) + '</b><span class="kr-choice-copy pq-choice-text">' + val("Option"+letter) + '</span><small data-choice-label></small></button>')).join("");
       const question = text("Instruction","p",lab ? "pq-instruction" : "kr-prompt") + text("Passage","div",lab ? "pq-passage" : "kr-extra") +
         '<div lang="ja" class="' + (lab ? "pq-question" : "kr-quiz-expression kr-expression-compact") + '">' + val("Prompt") + '</div>' + text("Hint","p","kr-extra") +
-        text("VerbGroup","small") + text("TargetForm","small");
+        text("VerbGroup","small") + text("TargetForm","small") + (model.subject ? section("Diagram","문제 도식") : "");
       const info = '<h3' + (answer ? ' id="answer"' : '') + '>정답</h3><div class="' + (lab ? "pq-answer-main" : "kr-answer-main") + '">' + val("Answer") + '</div>' +
-        pair("Reading","읽기") + pair("WordMeaning","뜻") + explanation + (on.comparison ? section("Comparison","비교") + section("Trap","혼동 주의") : "") + sentence;
+        pair("Reading","읽기") + pair("WordMeaning","뜻") + explanation + (on.comparison ? section("Comparison","비교") + section("Trap","혼동 주의") : "") + sentence + (model.subject ? subjectDetails() : "");
       body = '<section class="' + (lab ? "pq-card" : "kr-hero") + '"><div class="' + (lab ? "op-question" : "kr-question-frame") + '">' + question + '</div>' +
         group("OptionA",'<div class="' + (lab ? "pq-choices" : "kr-quiz-options") + '" role="group" aria-label="선택지">' + options + '</div>') +
         '<p class="dc-result" role="status"></p>' +
@@ -1896,7 +1932,7 @@ else if (typeof exports === 'object'){
     };
   }
 
-  return { models, families, parts, columns, featureDefaults, palettes, supports, cssFor, filterControls, nativeFlag, conceptPanel, markup, strokeDrawing, bindExtra,
+  return { models, families, parts, columns, subjectColumns, featureDefaults, palettes, supports, cssFor, filterControls, nativeFlag, conceptPanel, markup, strokeDrawing, bindExtra,
     browserSource:model => "(" + createReleaseProfiles.toString() + ")(" + JSON.stringify(models[model] ? { [models[model].style]:styles[models[model].style] } : {}) + "," + JSON.stringify(palettes) + ")" };
 });
 
@@ -2040,7 +2076,7 @@ else if (typeof exports === 'object'){
   function fieldList(model) {
     const spec = Profiles.models[model];
     if (!spec) return FIELDS;
-    return [...FIELDS,...Profiles.columns.map(([,name]) => name),"SourceText"];
+    return [...FIELDS,...Profiles.columns.map(([,name]) => name),"SourceText",...(spec.subject?Profiles.subjectColumns.map(([,name])=>name):[])];
   }
 
   function practiceTools() {
@@ -2178,6 +2214,14 @@ else if (typeof exports === 'object'){
     if (Profiles.models[job.model]) {
       for (const [key, name] of Profiles.columns) {
         extra[name] = key === "strokeSvg" ? Profiles.strokeDrawing(row[key]) : rich(row[key]);
+      }
+      if (Profiles.models[job.model].subject) {
+        for (const [key,name] of Profiles.subjectColumns) extra[name]=rich(row[key]);
+        for (const [key,name] of [["image","Image"],["diagram","Diagram"],["sourceCrop","SourceCrop"],["audio","Audio"]]) {
+          const file=String(row[key]||"");
+          if(file && !/^[A-Za-z0-9_][A-Za-z0-9_.-]{0,119}\.(png|jpe?g|webp|mp3|wav|ogg)$/i.test(file)) throw Error("Invalid local media filename");
+          extra[name]=file?(key==="audio"?"[sound:"+file+"]":'<img src="'+escape(file)+'" alt="'+({image:"연상 이미지",diagram:"문제 도식",sourceCrop:"원본 이미지"}[key])+'">'):"";
+        }
       }
       extra.SourceText = rich(row.source);
       if (job.learning?.included?.nativeTts) {
@@ -4066,7 +4110,12 @@ else if (typeof exports === 'object'){
 
   function previewCard(row, job, ordinal, answer, bank) {
     const fields = { ...fieldsFor(row,job), Tags:escape(noteTags(row).join(" ")), CardFlag:"" };
-    return markup(job,ordinal,answer,key => fields[key] ?? "",(key,html,empty = "") => fields[key] ? html : empty,bank);
+    let html=markup(job,ordinal,answer,key => fields[key] ?? "",(key,html,empty = "") => fields[key] ? html : empty,bank);
+    if(job.previewMedia) {
+      html=html.replace(/<img src="([A-Za-z0-9_.-]+)"/g,(all,name)=>job.previewMedia[name]?'<img src="'+job.previewMedia[name]+'"':all);
+      html=html.replace(/\[sound:([A-Za-z0-9_.-]+)\]/g,(all,name)=>job.previewMedia[name]?'<audio controls preload="none" src="'+job.previewMedia[name]+'"></audio>':all);
+    }
+    return html;
   }
 
   function ankiCard(job, ordinal, answer, bank) {
@@ -4107,12 +4156,12 @@ else if (typeof exports === 'object'){
 })(globalThis, function (Card, Zip, Excel, initSql, sqlBinary) {
   "use strict";
 
-  const VERSION = "1.1.0";
+  const VERSION = "1.2.0";
   // Reference policy is deliberately separate from the actual renderer baseline.
   const POLICY = Object.freeze({
     target:{"RULE-05":"1.3.0","RULE-06":"1.7.0","RULE-07":"1.3.0"},
-    applied:["explicit-source-sheet","source-row-audit","answer-consistency","card-quality-ledger","identity-and-candidate-gates"],
-    deferred:["new-subject-models","media-pipeline","native-import-and-device-evidence"],
+    applied:["explicit-source-sheet","source-row-audit","answer-consistency","card-quality-ledger","identity-and-candidate-gates","subject-models","local-media-integrity"],
+    deferred:["native-import-and-device-evidence","external-deck-migration","semantic-and-rights-review"],
     status:"PARTIAL", rendererBaseline:"1.3.0",
   });
   function nextProducerVersion(version) {
@@ -4185,7 +4234,7 @@ else if (typeof exports === 'object'){
   };
   const STUDY_ROLES = { "진단":"diagnosis", "보충":"practice", "재시험":"retest", "변형 재시험":"retest" };
 
-  const allColumns = [...COLUMNS,...Profiles.columns];
+  const allColumns = [...COLUMNS,...Profiles.columns,...Profiles.subjectColumns];
   function columnsFor(model) {
     const profile = Profiles.models[model];
     if (!profile) return COLUMNS;
@@ -4472,8 +4521,13 @@ else if (typeof exports === 'object'){
       answer:profile.kind === "kanji" ? ["KoreanKeyword","KoreanMeaningReading"] : ["CorrectAnswer","MeaningKO"], word:["Expression"],
       reading:["AnswerReading"], prompt:["Question","QuestionText"], optionA:["ChoiceA","Choice1"],optionB:["ChoiceB","Choice2"],
       optionC:["ChoiceC","Choice3"],optionD:["ChoiceD","Choice4"],correct:["CorrectChoice","CorrectNumber","CorrectIndex"] } : {};
-    const legacyAliases = { category:["Domain","QuestionType","PartOfSpeech"], id:["LegacyNoteKey"], prompt:["Pattern","PromptJP","PromptRuby","PromptKO"], answer:["MeaningKO","TypeAnswer","AnswerJP","CorrectAnswer","AnswerHTML"], explanation:["CorrectReason","CoreRule"], example:["ExampleJP"], translation:["ExampleKO"], source:["SourceRef","ReferenceLinks","MeaningSource"], tags:["AnkiTags"], correct:["CorrectIndex"], optionA:["Choice1"],optionB:["Choice2"],optionC:["Choice3"],optionD:["Choice4"] };
-    const values = (profile ? allColumns : COLUMNS).map(([key, ...labels]) => [
+    const legacyAliases = { category:["Domain","QuestionType","PartOfSpeech"], id:["LegacyNoteKey"], prompt:["Pattern","PromptJP","PromptRuby","PromptKO"], answer:["MeaningKO","TypeAnswer","AnswerJP","CorrectAnswer","AnswerHTML"], explanation:["CorrectReason","CoreRule"], example:["ExampleJP"], translation:["ExampleKO"], source:["SourceRef","ReferenceLinks","MeaningSource","SourceNote"], tags:["AnkiTags"], correct:["CorrectIndex"], optionA:["Choice1"],optionB:["Choice2"],optionC:["Choice3"],optionD:["Choice4"] };
+    if(profile?.subject) {
+      Object.assign(aliases,{prompt:["QuestionStem","QuestionEN","Question","QuestionText","Pattern","Word","Expression","Headword","AdverbExpression"],answer:["CorrectChoiceText","CorrectAnswer","MeaningKO","Meaning","TypeAnswer","AnswerJP","AnswerHTML"],example:["ExampleEN","ExampleJP","ExampleRuby"],translation:["ExampleKO"],explanation:["ExplanationShort","AnswerExplanation","GrammarRule","CorrectReason","CoreRule"],distractors:["WrongChoiceAnalysis","DistractorExplanation"],id:["QuestionID","SortKey"],category:["Subject","DeckType","Domain","QuestionType"],trap:["TrapNote","CommonTrap","ContrastNote","Confusables"],correct:["CorrectChoice","CorrectIndex","CorrectNumber","OfficialAnswer"],optionA:["ChoiceAEN","ChoiceA","Choice1"],optionB:["ChoiceBEN","ChoiceB","Choice2"],optionC:["ChoiceCEN","ChoiceC","Choice3"],optionD:["ChoiceDEN","ChoiceD","Choice4"],passage:["PassageENHTML"],part:["PartLabel"],memoryHint:["Mnemonic"],translation:["ExampleKO","SentenceKO"],usage:["TOEICExpression","UsageNote","PositionRule"]});
+      if(model==="jlpt-choice"){aliases.prompt=["PromptRuby","PromptJP"];aliases.optionA=["Choice1Ruby","Choice1"];aliases.optionB=["Choice2Ruby","Choice2"];aliases.optionC=["Choice3Ruby","Choice3"];aliases.optionD=["Choice4Ruby","Choice4"];}
+      if(model==="toeic-vocab") aliases.prompt=["Word","Headword","Expression","AdverbExpression"];
+    }
+    const values = (profile?.subject ? allColumns : profile ? [...COLUMNS,...Profiles.columns] : COLUMNS).map(([key, ...labels]) => [
       key, [...labels,...(aliases[key] || []),...(legacyAliases[key] || []),...(profile ? [labelFor(model,key)] : [])].map(normalizeHeader).filter(label => map.has(label)).map(label => map.get(label)),
     ]);
     const required = profile ? ["id",...profile.required.filter(id => id !== "correct")] : model === "kanji"
@@ -4484,7 +4538,7 @@ else if (typeof exports === 'object'){
       if (allowNewIds) continue;
       const entry = values.find(row => row[0] === key);
       if (workbookMode && /^option[A-D]$/.test(key) && map.has("choices")) continue;
-      if (workbookMode && key==="distractors" && (map.has("choicereasons") || ["reason1","reason2","reason3","reason4"].every(k=>map.has(k)))) continue;
+      if (workbookMode && key==="distractors" && (map.has("choicereasons") || ["reason1","reason2","reason3","reason4"].every(k=>map.has(k)) || ["choice1analysis","choice2analysis","choice3analysis","choice4analysis"].every(k=>map.has(k)))) continue;
       if (!entry[1].length && !(key === "answer" && model === "kanji" && map.has("koreankeyword"))) {
         throw new Error("필수 열이 없습니다. " + labelFor(model,key));
       }
@@ -4516,7 +4570,7 @@ else if (typeof exports === 'object'){
               else item[field]=choices[i];
             }
           }
-          const reasons=map.has("choicereasons")?get("ChoiceReasons").split("||").map(v=>v.trim()):["Reason1","Reason2","Reason3","Reason4"].map(get);
+          const reasons=map.has("choicereasons")?get("ChoiceReasons").split("||").map(v=>v.trim()):[1,2,3,4].map(i=>get("Reason"+i)||get("Choice"+i+"Analysis"));
           if(!item.distractors && reasons.length===4 && reasons.every(Boolean))item.distractors=reasons.map((v,i)=>"ABCD"[i]+". "+v).join("\n");
         }
         if (workbookIsLegacy) item.answer = str(map.get("koreankeyword")) || item.answer;
@@ -4769,7 +4823,7 @@ else if (typeof exports === 'object'){
       if (!/^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$/.test(row.id)) issue("NoteID는 영문·숫자·마침표·밑줄·하이픈으로 입력하세요.");
       if (seenIds.has(row.id)) issue("중복 NoteID " + row.id,"DUPLICATE_NOTE","id");
       seenIds.add(row.id);
-      if ((job.model !== "recall" && !/^N[1-5]$/.test(row.level)) || (row.level && !/^N[1-5]$/.test(row.level))) {
+      if (((Profiles.models[job.model]?.subject ? Profiles.models[job.model].levelRequired : job.model !== "recall") && !/^N[1-5]$/.test(row.level)) || (row.level && !/^N[1-5]$/.test(row.level))) {
         issue("급수는 N5~N1이어야 합니다. 기본 회상 모델은 생략할 수 있습니다.");
       }
       const profile = Profiles.models[job.model];
@@ -4785,13 +4839,17 @@ else if (typeof exports === 'object'){
         if (row.strokeCount && !/^[1-9]\d?$/.test(row.strokeCount)) issue("획수는 1~99 사이의 정수로 입력하세요.");
         if (job.model === "kr-kanji" && !row.onReading && !row.kunReading) issue("한자 읽기 카드에 음독이나 훈독이 한 가지 이상 필요합니다.");
       }
+      if (job.model==="electrical-concept" && row.formula) for (const k of ["variables","units","conditions"]) if(!normalized(row[k])) issue("공식 필수값 누락 · "+labelFor(job.model,k),"FORMULA_REQUIRED",k);
+      if(profile?.subject)for(const k of MEDIA_KEYS)if(row[k])try{row[k]=localMediaName(row[k],k);}catch(e){issue(e.message,"MEDIA_NAME",k);}
+      if (profile?.subject && row.audio && !row.audioOrigin) issue("음원 출처를 기록하세요.","MEDIA_ORIGIN","audioOrigin");
+      if(profile?.subject)row.source ||= row._origin?.sourceRef || "";
       const required = profile ? profile.required.filter(id => id !== "correct") : job.model === "kanji" ? ["kanji","answer","word","reading"] : ["prompt","answer"];
       if (job.model === "quiz") required.push("optionA","optionB","optionC","optionD","explanation","distractors");
       for (const key of required) if (!normalized(row[key])) issue("필수 값 누락 · " + labelFor(job.model,key),"REQUIRED",key);
       for (const [key, value] of Object.entries(row)) {
         if (typeof value !== "string") continue;
         if (/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(value)) issue("제어문자가 포함된 필드 · " + key);
-        if (!(profile && key === "strokeSvg") && /<(?:img|audio|video|iframe|svg|object)\b|\[sound:|\[latex\]/i.test(value)) {
+        if (!(profile && key === "strokeSvg") && !(profile?.subject && ["image","diagram","sourceCrop","audio"].includes(key)) && /<(?:img|audio|video|iframe|svg|object)\b|\[sound:|\[latex\]/i.test(value)) {
           issue("미디어·외부 렌더링이 필요한 필드 · " + key);
         }
         if (value.length > 32767) issue("Excel 셀 문자 한도 초과 · " + key);
@@ -4800,11 +4858,11 @@ else if (typeof exports === 'object'){
         const all = [row.optionA,row.optionB,row.optionC,row.optionD], options = all.filter(Boolean);
         if (job.model === "kr-quiz" && !options.length && row.correct === "0") row.correct = "";
         if (options.length) {
-          const min = job.model === "lab-quiz" ? 4 : 2;
+          const min = job.model === "lab-quiz" || profile.subject ? 4 : 2;
           if (options.length < min || all.slice(0,options.length).some(value => !value)) issue("보기는 A부터 빈칸 없이 " + min + (min === 4 ? "개" : "~4개") + " 입력하세요.");
           if (new Set(options.map(normalized)).size !== options.length) issue("각 보기의 내용이 달라야 합니다.");
           consistentAnswer(row,all,issue);
-        } else if (job.model === "lab-quiz" || row.correct || !row.answer) issue("회상형은 보기·정답 번호를 비우고 정답을 입력하세요.");
+        } else if (job.model === "lab-quiz" || profile.subject || row.correct || !row.answer) issue("회상형은 보기·정답 번호를 비우고 정답을 입력하세요.");
         if (row.studyRole && options.length < 2) issue("진단·보충·변형 재시험용 문항에는 보기가 필요합니다.");
       }
       if (job.model === "quiz") {
@@ -4817,7 +4875,7 @@ else if (typeof exports === 'object'){
         : job.model === "kanji" || profile?.kind === "kanji" ? row.kanji
         : job.model === "quiz" ? row.prompt + "|" + [row.optionA,row.optionB,row.optionC,row.optionD].map(normalized).sort().join("|")
         : row.prompt + "|" + row.answer;
-      const key = row.level + "|" + normalized(content);
+      const key = row.level + "|" + normalized(content + (profile?.subject ? "|"+row.taskFocus+"|"+row.promptKO+"|"+row.diagram : ""));
       if (seenContent.has(key)) issue("내용 중복 · " + row.id,"DUPLICATE_CONTENT","prompt");
       seenContent.add(key);
       if (!row.source && !row._origin?.sourceRef) review("출처·검증 근거 미기록 — 입력 위치는 출처 검증이 아님","SOURCE_MISSING","source");
@@ -4847,6 +4905,65 @@ else if (typeof exports === 'object'){
     return { rows, bank, issues, quality, distribution: [...distribution].map(([label, notes]) => ({
       label, notes, cards: notes * Card.MODELS[job.model].types.length,
     })), total: allRows.length, errors: errorCount() };
+  }
+
+  const MEDIA_KEYS=["image","diagram","sourceCrop","audio"];
+  const MAX_MEDIA_FILE=8*1024*1024,MAX_MEDIA_TOTAL=16*1024*1024;
+  function localMediaName(value,key) {
+    let name=String(value||"").trim(); if(!name)return "";
+    if(key==="audio") name=/^\[sound:([^\]]+)\]$/i.exec(name)?.[1]||name;
+    else name=/^<img\s+src=["']([^"']+)["'](?:\s+alt=["'][^"']*["'])?\s*\/?>$/i.exec(name)?.[1]||name;
+    if(!/^[A-Za-z0-9_][A-Za-z0-9_.-]{0,119}\.(png|jpe?g|webp|mp3|wav|ogg)$/i.test(name) || name.includes("..")) throw Error("지원하는 안전한 로컬 파일명만 입력하세요: "+name.slice(0,100));
+    if((key==="audio")!==/\.(mp3|wav|ogg)$/i.test(name)) throw Error("이미지와 음원 필드 형식이 다릅니다: "+name);
+    return name;
+  }
+  function mediaType(name,data) {
+    const ext=name.split(".").pop().toLowerCase(),eq=(i,...v)=>v.every((x,j)=>data[i+j]===x);
+    if(ext==="png" && eq(0,137,80,78,71,13,10,26,10))return "image/png";
+    if(/jpe?g/.test(ext)&&eq(0,255,216,255))return "image/jpeg";
+    if(ext==="webp"&&eq(0,82,73,70,70)&&eq(8,87,69,66,80))return "image/webp";
+    if(ext==="wav"&&eq(0,82,73,70,70)&&eq(8,87,65,86,69))return "audio/wav";
+    if(ext==="ogg"&&eq(0,79,103,103,83))return "audio/ogg";
+    if(ext==="mp3"&&(eq(0,73,68,51)||(data[0]===255&&(data[1]&224)===224)))return "audio/mpeg";
+    throw Error("파일 확장자/시그니처 불일치: "+name);
+  }
+  async function mediaAudit(rows,model,supplied,priorBytes) {
+    const refs=new Map(),files=new Map(),folded=new Set();
+    for(const row of rows) for(const key of MEDIA_KEYS) if(row[key]) {
+      if(!Profiles.models[model]?.subject)throw Error("미디어는 과목별 전문 모델에서만 지원합니다.");
+      const name=localMediaName(row[key],key);row[key]=name;
+      if(!refs.has(name))refs.set(name,[]);
+      refs.get(name).push({noteId:row.id,field:key});
+    }
+    if(supplied?.length && !Profiles.models[model]?.subject)throw Error("과목별 전문 모델에서만 미디어를 첨부하세요.");
+    // Reuse bytes from the prior verified candidate for unchanged files, never from user's collection.
+    if(priorBytes && refs.size) {
+      const z=await Zip.loadAsync(bytes(priorBytes)), m=JSON.parse(await z.file("manifest.json").async("string"));
+      const filename=Object.keys(m.files).find(n=>n.endsWith(".apkg"));
+      const b=await z.file(filename).async("uint8array"); if(await digest(b)!==m.files[filename].sha256)throw Error("이전 APKG 해시 불일치");
+      const pkg=await Zip.loadAsync(b,{checkCRC32:true}), index=JSON.parse(await pkg.file("media").async("string"));
+      for(const [num,name] of Object.entries(index))if(refs.has(name))files.set(name,await pkg.file(num).async("uint8array"));
+    }
+    for(const file of supplied||[]) {
+      const name=String(file.name),lower=name.toLowerCase();
+      if(folded.has(lower))throw Error("첨부 파일명 중복: "+name);folded.add(lower);
+      if(!refs.has(name))throw Error("참조 없는 첨부 파일: "+name);
+      const incoming=bytes(file.data);
+      if(files.has(name) && await digest(files.get(name))!==await digest(incoming))throw Error("이전 후보와 동일 파일명에 다른 내용: 새 파일명으로 변경하세요. "+name);
+      files.set(name,incoming);
+    }
+    const index=[],preview=Object.create(null); let total=0;
+    const base64=data=>{const a="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";let s="";for(let i=0;i<data.length;i+=3){const x=(data[i]<<16)|((data[i+1]||0)<<8)|(data[i+2]||0);s+=a[x>>>18]+a[x>>>12&63]+(i+1<data.length?a[x>>>6&63]:"=")+(i+2<data.length?a[x&63]:"=");}return s;};
+    for(const name of [...refs.keys()].sort()) {
+      const data=files.get(name);if(!data)throw Error("미디어 누락: "+name);
+      if(!data.length||data.length>MAX_MEDIA_FILE||(total+=data.length)>MAX_MEDIA_TOTAL)throw Error("미디어 용량 한도 초과 (파일당 8MB, 합계 16MB)");
+      if(index.some(v=>v.name.toLowerCase()===name.toLowerCase()))throw Error("대소문자 파일명 충돌: "+name);
+      const mime=mediaType(name,data),sha256=await digest(data);
+      // No content inference or licensing claim is made from signature.
+      index.push({name,mime,size:data.length,sha256,refs:refs.get(name),source:"사용자 첨부/이전 후보",rights:"NOT_TESTED"});
+      preview[name]="data:"+mime+";base64,"+base64(data);
+    }
+    return {index,files,preview,total};
   }
 
   async function previousRelease(zipBytes) {
@@ -5165,7 +5282,7 @@ CREATE INDEX ix_revlog_cid ON revlog(cid);`;
     return { sample:inspected, sides:inspected.length * packed.tmpls.length * 2 };
   }
 
-  async function apkgFor(rows, job, data, identities, clock, time, bank) {
+  async function apkgFor(rows, job, data, identities, clock, time, bank, media) {
     const SQL = await sqlite();
     const db = new SQL.Database();
     let collection;
@@ -5208,15 +5325,16 @@ CREATE INDEX ix_revlog_cid ON revlog(cid);`;
     }
     const zip = new Zip();
     addFile(zip, "collection.anki2", collection, date);
-    addFile(zip, "media", "{}", date);
+    const mediaMap={};
+    for(const [i,item] of media.index.entries()){mediaMap[String(i)]=item.name;addFile(zip,String(i),media.files.get(item.name),date);}
+    addFile(zip,"media",JSON.stringify(mediaMap),date);
     const archive = await compress(zip);
     const roundtrip = await Zip.loadAsync(archive, { checkCRC32:true });
     const read = new SQL.Database(await roundtrip.file("collection.anki2").async("uint8array"));
     try {
       checkDb(read, rows.length, numCards, shape);
-      if (Object.keys(JSON.parse(await roundtrip.file("media").async("string"))).length !== 0) {
-        throw new Error("미디어 없이 제작한 APKG의 미디어 목록이 비어 있지 않습니다.");
-      }
+      if(JSON.stringify(JSON.parse(await roundtrip.file("media").async("string")))!==JSON.stringify(mediaMap))throw Error("APKG 미디어 목록 불일치");
+      for(const [i,item] of media.index.entries())if(await digest(await roundtrip.file(String(i)).async("uint8array"))!==item.sha256)throw Error("APKG 미디어 SHA-256 불일치");
       return { archive, parity:verifyCardOutput(read,rows,job,data,identities,bank) };
     } finally {
       read.close();
@@ -5280,7 +5398,7 @@ CREATE INDEX ix_revlog_cid ON revlog(cid);`;
       sheet("MASTER_AUDIT",[["시트",30],["헤더 행",14],["행 수",14],["매핑 가능",15],["선택",14],["사유",80],["매핑 필드",70],["미매핑 원본 열",70],["동일 중복 헤더",40]],(source.sheetAudit??[]).map(v=>[v.sheet,v.headerRow,v.rows,v.compatible?"YES":"NO",v.sheet===source.sheet?"YES":"NO",v.problem||"",v.mapped.join(", "),v.unmapped.join(", "),v.duplicateHeaders.join(", ")]));
       sheet("CARD_QUALITY",[["NoteID",30],["시트",25],["행",14],["상태",16],["검사",26],["필드",26],["내용",80]],(run._qualityIssues??[]).map(v=>[v.noteId,v.sheet,v.line,v.type,v.code,v.field,v.message]));
       sheet("CORRECTION_LOG",[["NoteID",32],["변경 항목",34],["정정 근거",72]],[]);
-      sheet("MEDIA_INDEX",[["파일명",40],["형식",24],["출처",72]],[]);
+      sheet("MEDIA_INDEX",[["파일명",40],["형식",24],["크기",16],["SHA-256",66],["참조 노트·필드",80],["출처",36],["권리 검증",24]],(run.media||[]).map(m=>[m.name,m.mime,m.size,m.sha256,m.refs.map(r=>r.noteId+":"+r.field).join(", "),m.source,m.rights]));
       sheet("QA",[["자동 검사",28],["결과",16],["근거",85]],run.verification.automated.map(gate => [gate.id,gate.status,gate.evidence]));
       const report = job.releaseNotes;
       sheet("RELEASE_NOTES",[["항목",32],[report.previousVersion ? "v"+report.previousVersion : "첫 제작",24],["v"+report.version,24]],[
@@ -5385,9 +5503,9 @@ CREATE INDEX ix_revlog_cid ON revlog(cid);`;
     search();
   }
 
-  function previewHTML(rows, job, dataset, source, bank, identities) {
+  function previewHTML(rows, job, dataset, source, bank, identities, media) {
     const cards = identities.map(item => ({ids:item.cards,change:item.change}));
-    const data = JSON.stringify({ rows,job,bank,cards }).replaceAll("<","\\u003c");
+    const data = JSON.stringify({ rows,job:{...job,previewMedia:media.preview},bank,cards }).replaceAll("<","\\u003c");
     const code = ("globalThis.AnkiOpsCard=" + Card.browserSource(job.model) + ";(" + startStandalonePreview.toString() + ")();")
       .replace(/<\/script/gi, "<\\/script");
     const title = Card.escape(job.name);
@@ -6159,7 +6277,7 @@ copy of the Program in return for a fee.
       quiz:{id:"vocabulary_quiz",version:"1.1.0"},
       recall:{id:"recall",version:shape.template},
     };
-    const model = registered[job.model] ?? {id:"kanji_study",version:"1.1.0"};
+    const model = Profiles.models[job.model]?.subject ? {id:job.model,version:"1.2.0"} : registered[job.model] ?? {id:"kanji_study",version:"1.1.0"};
     const spec = [
       ["ui.settings",["settings"]],["ui.records",["records"]],["study.local_confusion",["records"]],
       ["review.native_filter_helper",["filter"]],["quiz.immediate_feedback",["immediate"]],
@@ -6224,6 +6342,10 @@ copy of the Program in return for a fee.
     if (parsed.externalIdentity && job.mode==="update") throw Error("외부 제작기의 Anki GUID·Note Type이 감지되었습니다. 기존 덱 업데이트 금지: 원래 제작기/원장과 승인된 identity 이관 절차를 사용하세요.");
     if (parsed.externalIdentity && !raw.sheetSelection) throw Error("외부 식별자가 있는 MASTER는 시트 감사에서 직접 선택한 후 신규 후보로만 검사하세요.");
     const result = inspectRows(parsed,job,name);
+    let media={index:[],files:new Map(),preview:{},total:0};
+    try { media=await mediaAudit(result.rows,job.model,arguments[0].mediaFiles,arguments[0].priorBytes); }
+    catch(error){result.errors++;result.issues.push({type:"error",line:0,message:error.message,code:"MEDIA",field:"media",noteId:"",sheet:parsed.sheet||""});result.quality.status="FAIL";result.quality.errors=result.errors;}
+    result.media=media;
     if (Profiles.models[job.model]) {
       job.noteTotal = result.rows.length;
       job.cardTotal = job.noteTotal * Card.MODELS[job.model].types.length;
@@ -6335,7 +6457,7 @@ copy of the Program in return for a fee.
     const { identities, groups, perGroup } = await makeIdentities(rows,mapping,mapping.scope,previous,createdAt,job.model);
     const source = { name, size:bytes(input).byteLength, sha256:await digest(input), form:parsed.form,
       rows:scan.total, selected:rows.length, outOfScope:scan.total - rows.length, sheet:parsed.sheet ?? null, sheetAudit:parsed.audit ?? [], externalIdentity:!!parsed.externalIdentity };
-    const id = "RUN-" + (await digest(asJSON({ job, source, prior:prior?.digest, createdAt }))).slice(0,12).toUpperCase();
+    const id = "RUN-" + (await digest(asJSON({ job, source, prior:prior?.digest, createdAt, media:scan.media.index.map(m=>[m.name,m.sha256]) }))).slice(0,12).toUpperCase();
     const dataset = { notes:rows.length, cards:rows.length*mapping.cards.length,
       distribution:distribution.map(part => ({ ...part, ...perGroup.get(part.label) })), ...groups };
     dataset.counts = releaseCounts(rows,job,prior?.baseline,dataset.distribution,groups,dataset.cards);
@@ -6344,14 +6466,15 @@ copy of the Program in return for a fee.
     const {shape} = meta;
     const standard = operatingProfile(job,shape,bank);
     progress("render");
-    const { archive:apkg,parity } = await apkgFor(rows,job,meta,identities,clock,createdAt,bank);
-    const preview = previewHTML(rows,job,dataset,source,bank,identities);
+    const { archive:apkg,parity } = await apkgFor(rows,job,meta,identities,clock,createdAt,bank,scan.media);
+    const preview = previewHTML(rows,job,dataset,source,bank,identities,scan.media);
     const stem = job.product + "-v" + job.version;
     const apkgName = stem + ".apkg";
     const gates = stageGates(job,evidence);
     const result = {
-      runId:id, packageSHA256:await digest(apkg), source, dataset, issues, quality:scan.quality,
+      runId:id, packageSHA256:await digest(apkg), source, dataset, issues, quality:scan.quality, media:scan.media.index,
       automated:[
+        { id:"MEDIA",status:"PASS",evidence:"로컬 미디어 "+scan.media.index.length+"개 참조·파일명·시그니처·SHA-256·APKG 왕복 대조 (저작권·실제 재생 별도)" },
         { id:"INPUT", status:"PASS", evidence:"필수 값·지원 범위·목표 수량·중복 검사" },
         { id:"STATIC", status:"PASS", evidence:"APKG ZIP CRC, SQLite 무결성, 미디어 목록, 전 노트 필드·태그·GUID, 카드 ID·순서 대조" },
         { id:"PREVIEW_PARITY", status:"PASS", evidence:"APKG와 HTML 공통 템플릿·필드 매핑, 표본 앞뒷면 " + parity.sides + "면 대조",
@@ -6365,7 +6488,7 @@ copy of the Program in return for a fee.
     const verification = { automated:result.automated, gates, quality:scan.quality };
     const run = {
       id, studioVersion:VERSION, createdAt:stamp, job, source, dataset,
-      operatingStandard:standard, releaseNotes:job.releaseNotes, verification, quality:scan.quality,
+      operatingStandard:standard, releaseNotes:job.releaseNotes, verification, quality:scan.quality, media:scan.media.index,
       prior:prior ? { version:prior.manifest.job.version, sha256:prior.digest,
         operatingStandard:prior.manifest.operatingStandard?.version ?? null } : null,
       completed:"CANDIDATE_READY",
@@ -6380,6 +6503,7 @@ copy of the Program in return for a fee.
       "UPDATE_NOTES.html":releaseDocument(job,rows,identities,dataset),
       "UPDATE_NOTES.txt":releaseTXT(job,dataset,gates),
       "QA.json":asJSON(result),
+      "MEDIA_INDEX.json":asJSON(scan.media.index),
       "RUN.json":asJSON(run),
       "CHANGELOG.md":`# v${job.version}\n\n- 추가 ${groups.added} · 수정 ${groups.updated} · 유지 ${groups.unchanged}\n- ${dataset.notes}노트 / ${dataset.cards}카드\n`,
       "RELEASE.md":proofMarkdown(job,result,run),
@@ -6389,11 +6513,11 @@ copy of the Program in return for a fee.
     };
     const manifest = {
       kind:"anki-ops-release", schema:SCHEMA, studioVersion:VERSION,
-      id, job, shape, clock, source, dataset, prior:run.prior, operatingStandard:standard, releaseNotes:job.releaseNotes, verification, quality:scan.quality,
+      id, job, shape, clock, source, dataset, prior:run.prior, operatingStandard:standard, releaseNotes:job.releaseNotes, verification, quality:scan.quality, media:scan.media.index,
       identities:identities.map(({ checksum, ...info }) => info),
     };
     const archive = await archiveFiles(files,manifest,stamp);
-    return { run,result,files,archive,archiveName:stem+"-candidate.zip",apkgName,rows,bank };
+    return { run,result,files,archive,archiveName:stem+"-candidate.zip",apkgName,rows,bank,previewMedia:scan.media.preview };
   }
 
   async function archiveFiles(files,manifest,stamp) {
@@ -7237,10 +7361,19 @@ globalThis.AnkiOpsSampleFor = function (model, Card = globalThis.AnkiOpsCard, Fa
       quiz:[{prompt:"「水」の読み方はどれですか。",optionA:"みず",optionB:"ひ",optionC:"き",optionD:"つき",correct:"A",explanation:"水의 훈독은 みず입니다.",distractors:"ひ는 火, き는 木, つき는 月의 읽기입니다."}],
       recall:[{prompt:"일본어로 ‘매일’은?",answer:"毎日（まいにち）"}],
     };
+    Object.assign(samples,{
+      "toeic-vocab":[{prompt:"allocate",pos:"동사",answer:"배정하다",example:"We allocate funds to training.",translation:"우리는 교육에 자금을 배정한다.",usage:"allocate funds to a project",memoryHint:"자원을 목적별로 나눈다."}],
+      "toeic-rc":[{prompt:"The team ___ the report yesterday.",optionA:"finish",optionB:"finished",optionC:"finishing",optionD:"finishes",correct:"B",explanation:"yesterday는 과거 시제를 요구한다.",distractors:"A 현재형, C 동명사, D 현재 단수형"}],
+      "jlpt-vocab":[{prompt:"予定",reading:"よてい",pos:"명사",answer:"예정",example:"明日の予定を確認する。",translation:"내일 일정을 확인한다."}],
+      "jlpt-grammar":[{prompt:"理由를 나타내는 から의 접속은?",answer:"보통형＋から",formation:"보통형＋から",explanation:"원인·이유를 나타낸다.",example:"雨が降ったから、帰った。",translation:"비가 와서 돌아갔다."}],
+      "jlpt-choice":[{prompt:"昨日、学校へ（　）。",optionA:"行きます",optionB:"行きました",optionC:"行く",optionD:"行って",correct:"B",explanation:"昨日는 과거 시제.",distractors:"A·C 현재, D 연결형"}],
+      "electrical-concept":[{prompt:"저항 양단 전압의 관계는?",answer:"V = IR",explanation:"옴의 법칙",formula:"V = IR",variables:"V: 전압, I: 전류, R: 저항",units:"V, A, Ω",conditions:"정상상태 선형 저항"}],
+      "electrical-cbt":[{prompt:"2Ω 저항에 3A가 흐르면 전압은?",optionA:"2V",optionB:"3V",optionC:"6V",optionD:"9V",correct:"C",explanation:"옴의 법칙",distractors:"A 저항값, B 전류값, D 잘못된 곱셈",steps:"V=IR=3×2=6V"}]
+    });
     const chosen = model === "kr-kanji" ? samples["lab-kanji"].map(r => ({...r,volume:"1",memoryHint:r.explanation})) : samples[model];
-    const rows = chosen.map((row,i) => ({...row,id:"demo-"+model+"-"+(i+1),level:"N5",source:"직접 제작용 예시"}));
+    const rows = chosen.map((row,i) => ({...row,id:"demo-"+model+"-"+(i+1),level:spec?.subject&&!spec.levelRequired?"":"N5",source:"직접 제작용 예시"}));
     return { job:{model,name:(spec ? Card.Profiles.families[spec.family].name + " · " + spec.name : Card.MODELS[model].name) + " 표본",
-      product:"sample-"+model,mode:"new",version:"1.0.0-RC1",level:"N5",expected:rows.length,sample:true}, rows,tsv:Factory.authorSource(rows,model) };
+      product:"sample-"+model,mode:"new",version:"1.0.0-RC1",level:spec?.subject&&!spec.levelRequired?"":"N5",expected:rows.length,sample:true}, rows,tsv:Factory.authorSource(rows,model) };
   };
 
 </script>
@@ -8997,7 +9130,7 @@ globalThis.AnkiOpsSampleFor = function (model, Card = globalThis.AnkiOpsCard, Fa
   const authorFilename = "웹에서_작성한_카드.tsv";
   const author = Author.editor({
     canImport:() => Boolean(state.input && state.file !== authorFilename),
-    sourceNotes:async () => { const scan=await Factory.inspect({input:state.input,name:state.file,job:jobFromForm()}); if(scan.errors || scan.parsed.externalIdentity) throw Error("기존 식별자가 있는 원장은 직접 작성으로 변환하지 말고 원본 시트에서 검수하세요."); return scan.rows; },
+    sourceNotes:async () => { const scan=await Factory.inspect({input:state.input,name:state.file,job:jobFromForm(),mediaFiles:Card.Profiles.models[$("model").value]?.subject?state.mediaFiles:[],priorBytes:state.prior}); if(scan.errors || scan.parsed.externalIdentity) throw Error("기존 식별자가 있는 원장은 직접 작성으로 변환하지 말고 원본 시트에서 검수하세요."); return scan.rows; },
     changed() {
       state.staged = null;
       clearResult();
@@ -9036,7 +9169,7 @@ globalThis.AnkiOpsSampleFor = function (model, Card = globalThis.AnkiOpsCard, Fa
     render:"APKG와 카드 미리보기를 만드는 중", archive:"QA와 후보 ZIP을 정리하는 중",
   };
   const state = {
-    view:"work", file:null, input:null, prior:null, sample:false,
+    view:"work", file:null, input:null, prior:null, sample:false, mediaFiles:[],
     execution:null, staged:null, build:null, preview:null, busy:false, phase:"source", scan:0,
     cursor:0, visibleCards:[], side:false, priorName:"", storageIssue:false,
   };
@@ -9214,6 +9347,8 @@ globalThis.AnkiOpsSampleFor = function (model, Card = globalThis.AnkiOpsCard, Fa
     Author.syncProfile();
     author.sync();
     const spec = Card.Profiles.models[model];
+    $("media-block").hidden=!spec?.subject;
+    if(spec?.subject && !spec.levelRequired) $("level").value="";
     $("load-sample").textContent = model === "kanji" ? "N5 표본 불러오기" : "이 카드 구성의 표본 불러오기";
     $("model-hint").textContent = spec ? (spec.kind === "quiz" ? (spec.family === "kr" ? "회상형 또는 보기 2~4개 · 정답 · 비교 해설" : "지문 · 보기 4개 · 정답 · 핵심 해설") : spec.types.join(" · ")) : model === "kanji"
       ? "한자 인식 · 한자 쓰기 · 대표어 읽기"
@@ -9340,7 +9475,7 @@ globalThis.AnkiOpsSampleFor = function (model, Card = globalThis.AnkiOpsCard, Fa
     try {
       await refreshMaster(tick);
       if(tick!==state.scan)return;
-      const result = await Factory.inspect({ input:state.input, name:state.file, job:jobFromForm() });
+      const result = await Factory.inspect({ input:state.input, name:state.file, job:jobFromForm(),mediaFiles:Card.Profiles.models[$("model").value]?.subject?state.mediaFiles:[],priorBytes:state.prior });
       if (tick !== state.scan || state.busy) return;
       qualityCenter(result);
       const cards = result.rows.length * Card.MODELS[result.job.model].types.length;
@@ -9364,7 +9499,7 @@ globalThis.AnkiOpsSampleFor = function (model, Card = globalThis.AnkiOpsCard, Fa
 
   function changeModel(event) {
     const old = currentModel;
-    if (event.target.hasAttribute("data-model-family")) selectFamily(event.target.value);
+    if (event.target.hasAttribute("data-model-family")) {selectFamily(event.target.value);state.mediaFiles=[];$("media-file").value="";$("media-status").textContent="첨부 없음";}
     const next = $("model").value;
     if (old === next) return;
     if (state.sample && $("mode").value === "new") {
@@ -9472,7 +9607,7 @@ globalThis.AnkiOpsSampleFor = function (model, Card = globalThis.AnkiOpsCard, Fa
   function inputFile(record) {
     return {
       input:record.input, name:record.file, job:record.raw, priorBytes:record.prior,
-      evidence:record.evidence, createdAt:record.createdAt,
+      evidence:record.evidence, createdAt:record.createdAt, mediaFiles:record.mediaFiles||[],
     };
   }
 
@@ -9491,6 +9626,7 @@ globalThis.AnkiOpsSampleFor = function (model, Card = globalThis.AnkiOpsCard, Fa
     state.file = "MASTER.xlsx";
     state.input = candidate.files["MASTER.xlsx"];
     state.prior = candidate.archive;
+    state.mediaFiles=[]; $("media-file").value=""; $("media-status").textContent="이전 후보의 참조 파일을 자동 재사용합니다.";
     state.priorName = candidate.archiveName;
     state.staged = null;
     clearResult();
@@ -9671,8 +9807,8 @@ globalThis.AnkiOpsSampleFor = function (model, Card = globalThis.AnkiOpsCard, Fa
     reveal($("result-area"),$("results-title"));
   }
 
-  function showDraftPreview({job,rows,bank}, anchor) {
-    setPreview(job,rows,bank,anchor);
+  function showDraftPreview({job,rows,bank,media}, anchor) {
+    setPreview({...job,previewMedia:media?.preview},rows,bank,anchor);
     workflow("render");
     const description = [job.name,"v" + job.version,"제작 전 미리보기"].join(" · ");
     showResults("preview","카드 미리보기",description,false);
@@ -9766,6 +9902,7 @@ globalThis.AnkiOpsSampleFor = function (model, Card = globalThis.AnkiOpsCard, Fa
       ["MASTER.xlsx","Excel MASTER","선택한 범위의 편집 가능한 자료"],
       ["NOTES.tsv","노트 TSV","정규화한 제작 데이터"],
       ["QA.json","QA 기록","자동 검사 결과와 입력한 검사 근거"],
+      ...(build.files["MEDIA_INDEX.json"]?[["MEDIA_INDEX.json","미디어 관리대장","파일별 참조·크기·SHA-256"]]:[]),
       ["RUN.json","실행 기록","원본 해시, 범위와 버전"],
       ["manifest.json","후보 매니페스트","적용 기준·검수 결과·파일 해시"],
       ["SHA256SUMS.txt","SHA-256 목록","후보 파일 무결성 대조"],
@@ -9797,7 +9934,7 @@ globalThis.AnkiOpsSampleFor = function (model, Card = globalThis.AnkiOpsCard, Fa
     showQA(build);
     renderFiles(build);
     const identities = build.files["manifest.json"] ? JSON.parse(build.files["manifest.json"]).identities : [];
-    setPreview(job,build.rows,build.bank,undefined,identities);
+    setPreview({...job,previewMedia:build.previewMedia},build.rows,build.bank,undefined,identities);
     showResults(tab,"제작 결과",description,true);
     setStatus("후보 생성 완료",number(dataset.notes) + "노트 · " + number(dataset.cards) + "카드 · 정적 검사 통과");
   }
@@ -9832,7 +9969,7 @@ globalThis.AnkiOpsSampleFor = function (model, Card = globalThis.AnkiOpsCard, Fa
     const starting = Date.now();
     const record = existing ? { ...existing, evidence:evidence ?? existing.evidence }
       : { key:"job-" + starting + "-" + Math.random().toString(36).slice(2,10),
-        input:state.input, file:state.file, prior:state.prior, priorName:state.priorName,
+        input:state.input, file:state.file, prior:state.prior, priorName:state.priorName, mediaFiles:Card.Profiles.models[job.model]?.subject?state.mediaFiles:[],
         createdAt:starting, raw:job, evidence:{} };
     record.when = starting;
     const previousResult = record.result;
@@ -11707,6 +11844,16 @@ globalThis.AnkiOpsSampleFor = function (model, Card = globalThis.AnkiOpsCard, Fa
   });
   $("choose-source").addEventListener("click",() => $("source-file").click());
   $("source-file").addEventListener("change",event => sourceChange(event.target.files[0]));
+  $("media-file").addEventListener("change",async event=>{
+    const files=[...event.target.files];
+    try{
+      if(files.some(f=>f.size>8*1024*1024)||files.reduce((n,f)=>n+f.size,0)>16*1024*1024) throw Error("미디어 파일당 8MB, 총 16MB 이하로 첨부하세요.");
+      state.mediaFiles=await Promise.all(files.map(async f=>({name:f.name,data:new Uint8Array(await f.arrayBuffer())})));
+      $("media-status").textContent=files.length+"개 첨부 · 로컬 검수 대기";
+      state.staged=null;clearResult();await refreshInput();
+    }catch(e){state.mediaFiles=[];event.target.value="";$("media-status").textContent=e.message;showError(e);}
+  });
+  $("media-clear").addEventListener("click",()=>{state.mediaFiles=[];$("media-file").value="";$("media-status").textContent="첨부 없음";state.staged=null;clearResult();refreshInput();});
   $("card-quality-download").addEventListener("click",()=>{if(currentQuality)download(JSON.stringify({quality:currentQuality.quality,issues:currentQuality.issues,sourceSheet:currentQuality.parsed.sheet??null},null,2),"CARD_QUALITY.json","application/json");});
   $("prior-file").addEventListener("change",event => priorChange(event.target.files[0]));
   $("build-form").addEventListener("input",event => {

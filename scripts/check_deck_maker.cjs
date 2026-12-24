@@ -489,3 +489,49 @@ test("producer minor rolls into the next major without rewriting product release
  assert.equal(factory.nextProducerVersion("1.9.0"),"2.1.0");
  assert.equal(factory.compareReleases("1.10.0","1.9.0"),1);
 });
+
+test("seven subject models produce valid candidate APKGs without changing old field lists", async () => {
+ const temp=mkdtempSync(join(tmpdir(),"subject-v12-"));
+ try {
+  const {factory:b,sampleFor}=loadBuilder(temp);
+  for(const model of ["toeic-vocab","toeic-rc","jlpt-vocab","jlpt-grammar","jlpt-choice","electrical-concept","electrical-cbt"]){
+   const sample=sampleFor(model);
+   const built=await b.build({input:sample.tsv,name:"sample.tsv",job:sample.job,createdAt:Date.UTC(2026,11,24)});
+   assert.equal(built.run.dataset.notes,1,model);
+   assert.equal(built.run.dataset.cards,1,model);
+   assert.equal(built.run.operatingStandard.model.id,model);
+   assert.equal(built.result.automated.find(v=>v.id==="STATIC").status,"PASS");
+  }
+  assert.equal(cards.fieldList("lab-kanji").includes("Audio"),false);
+ }finally{rmSync(temp,{recursive:true,force:true});}
+});
+
+test("local image/audio validation, package roundtrip and update preserve identity; invalid media blocks build",async()=>{
+ const temp=mkdtempSync(join(tmpdir(),"media-v12-"));
+ try {
+  const {factory:b,sampleFor}=loadBuilder(temp);
+  // Small original transparent testing PNG. WAV is a silent PCM test fixture, not generated content.
+  const png=Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR4nGP8//8/AwMDEwMDAwMDAwAkBgMB/DXemwAAAABJRU5ErkJggg==","base64");
+  const wav=Buffer.from("524946462600000057415645666d74201000000001000100401f0000803e00000200100064617461020000000000","hex");
+  const sample=sampleFor("toeic-vocab");
+  const row={...sample.rows[0],image:"fixture.png",audio:"fixture.wav",audioOrigin:"Synthetic silence test fixture"};
+  const args={input:b.authorSource([row],sample.job.model),name:"sample.tsv",job:sample.job,createdAt:Date.UTC(2026,11,24),mediaFiles:[{name:"fixture.png",data:png},{name:"fixture.wav",data:wav}]};
+  const first=await b.build(args);
+  assert.equal(first.result.media.length,2);
+  assert.equal(first.result.media[0].sha256,await b.digest(png));
+  assert.match(first.files["preview.html"],/data:image\/png;base64,/);
+  assert.match(first.files["preview.html"],/data:audio\/wav;base64,/);
+  assert.equal(JSON.parse(first.files["manifest.json"]).media.length,2);
+  const next=await b.build({...args,mediaFiles:[],job:{...sample.job,mode:"update",version:"1.0.0-RC2"},createdAt:args.createdAt+1000,priorBytes:first.archive});
+  const ids=x=>JSON.parse(x.files["manifest.json"]).identities.map(({id,nid,guid,cards})=>({id,nid,guid,cards}));
+  assert.deepEqual(ids(first),ids(next));
+  assert.equal(next.result.media.length,2);
+  const sameNameDifferentBytes=await b.inspect({...args,job:{...sample.job,mode:"update",version:"1.0.0-RC2"},priorBytes:first.archive,mediaFiles:[{name:"fixture.png",data:Buffer.concat([png,Buffer.from([0])])}]});
+  assert.ok(sameNameDifferentBytes.errors>0);
+  assert.match(sameNameDifferentBytes.issues.find(i=>i.code==="MEDIA").message,/동일 파일명/);
+  for(const mediaFiles of [[],[{name:"fixture.png",data:wav},{name:"fixture.wav",data:wav}], [...args.mediaFiles,{name:"orphan.png",data:png}], [...args.mediaFiles,{name:"fixture.png",data:png}]]){
+   const inspect=await b.inspect({...args,mediaFiles});assert.ok(inspect.errors>0);
+  }
+  const unsafe=await b.inspect({...args,input:b.authorSource([{...row,image:"https://example.org/a.png"}],sample.job.model)});assert.ok(unsafe.errors>0);
+ }finally{rmSync(temp,{recursive:true,force:true});}
+});
