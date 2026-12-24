@@ -22,7 +22,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url || steps.retry_deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Check catalog and release links
         run: python3 scripts/check_catalog.py
       - name: Verify daily editions and public assets
@@ -52,8 +52,8 @@ jobs:
           cp -R "$RUNNER_TEMP/deck-maker-release/rule-06/." deck-maker/rule-06/
       - name: Stage verified Munkyeol furigana dictionaries
         run: python3 munkyeol/stage-dictionaries.py munkyeol/furigana
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: '.'
           name: ${{ env.PAGES_ARTIFACT_NAME }}
@@ -70,7 +70,7 @@ jobs:
           done
           echo '::error::The uploaded Pages artifact is missing from this workflow run.'
           exit 1
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v5
         id: deployment
         continue-on-error: true
         with:
@@ -78,7 +78,7 @@ jobs:
       - name: Allow the uploaded Pages artifact to propagate
         if: steps.deployment.outcome == 'failure'
         run: sleep 12
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v5
         id: retry_deployment
         if: steps.deployment.outcome == 'failure'
         with:
@@ -91,7 +91,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Archive each published deck maker version
         env:
           GH_TOKEN: ${{ github.token }}
