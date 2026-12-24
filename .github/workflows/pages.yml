@@ -12,13 +12,43 @@ concurrency:
   group: pages-${{ github.event_name == 'pull_request' && github.ref || 'publish' }}
   cancel-in-progress: true
 jobs:
+  quality:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Check reviewed action SHAs
+        run: python3 scripts/check_action_pins.py
+      - name: Reproduce two synthetic producer samples from MASTER
+        run: node scripts/verify_producer_reproduction.cjs "$RUNNER_TEMP/producer-reproduction"
+      - name: Validate study metrics against synthetic backups
+        run: node scripts/study_metrics_report.cjs --self-test
+      - name: Install reviewed Chromium test dependency
+        run: |
+          npm install --prefix "$RUNNER_TEMP/quality-tools" playwright@1.55.1
+          "$RUNNER_TEMP/quality-tools/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Run browser quality regressions on disposable records
+        env:
+          NODE_PATH: ${{ runner.temp }}/quality-tools/node_modules
+        run: node scripts/verify_quality_browser.cjs "$RUNNER_TEMP/browser-quality" "$RUNNER_TEMP/producer-reproduction"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: synthetic-quality-regression
+          path: |
+            ${{ runner.temp }}/producer-reproduction/RUN.json
+            ${{ runner.temp }}/browser-quality/browser-report.json
   preflight:
+    needs: quality
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       - name: Check public candidate and study links
         run: |
           python3 scripts/check_catalog.py
@@ -35,11 +65,12 @@ jobs:
           python3 munkyeol/stage-dictionaries.py munkyeol/furigana
           python3 scripts/stage_pages.py "$RUNNER_TEMP/pages-dist" --report "$RUNNER_TEMP/pages-manifest.json"
       - name: Retain reviewed public staging manifest
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: public-preflight-manifest
           path: ${{ runner.temp }}/pages-manifest.json
   publish:
+    needs: quality
     if: github.event_name != 'pull_request'
     permissions:
       contents: read
@@ -53,7 +84,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url || steps.retry_deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       - name: Check catalog and release links
         run: python3 scripts/check_catalog.py
       - name: Verify daily editions and public assets
@@ -88,12 +119,12 @@ jobs:
           python3 scripts/test_stage_pages.py
           python3 scripts/stage_pages.py "$RUNNER_TEMP/pages-dist" --report "$RUNNER_TEMP/pages-manifest.json"
       - name: Retain deployed public staging manifest
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: public-pages-manifest
           path: ${{ runner.temp }}/pages-manifest.json
-      - uses: actions/configure-pages@v6
-      - uses: actions/upload-pages-artifact@v5
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
         with:
           path: ${{ runner.temp }}/pages-dist
           name: ${{ env.PAGES_ARTIFACT_NAME }}
@@ -110,7 +141,7 @@ jobs:
           done
           echo '::error::The uploaded Pages artifact is missing from this workflow run.'
           exit 1
-      - uses: actions/deploy-pages@v5
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
         id: deployment
         continue-on-error: true
         with:
@@ -118,7 +149,7 @@ jobs:
       - name: Allow the uploaded Pages artifact to propagate
         if: steps.deployment.outcome == 'failure'
         run: sleep 12
-      - uses: actions/deploy-pages@v5
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
         id: retry_deployment
         if: steps.deployment.outcome == 'failure'
         with:
@@ -131,7 +162,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       - name: Archive each published deck maker version
         env:
           GH_TOKEN: ${{ github.token }}

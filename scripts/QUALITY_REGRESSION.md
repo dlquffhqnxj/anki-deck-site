@@ -1,0 +1,8 @@
+# Quality regression (synthetic, 2026-12-24)
+
+This tooling does not edit released decks, production question banks or learner records. It is excluded from public Pages staging.
+
+- `node scripts/verify_producer_reproduction.cjs NEW_OUTPUT_DIR`: compare exact bytes for each of two synthetic makers (N5 Kanji and English RC-shaped generic quiz, using a synthetic required level selector; not TOEIC classification). Fixed input bytes, producer, time and prior archive, then replay from last checkpoint. Do not claim full production master or interrupted mid-build recovery.
+- `node scripts/study_metrics_report.cjs SUBJECT EXPORTED.json`: read-only analysis of a voluntarily exported local study backup. First daily core response in KST, no-hint denominators, confidence, distinct mature seven-day retests, pending and small samples. No personal backup in GitHub. No causal learning-effect claim. `--self-test` tests synthetic events for three subjects.
+- Browser regression (Playwright Chromium) in the Pages quality job: 3 subject routes, 5 widths, 2 themes, 3 views, synthetic backup validation and offline generated samples. Reports visual overflow, mobile target sizes, keyboard focus and 200% text scaling. Headless measurements are not actual devices, screen reader, or lab performance measurements. Browser findings are reviewed separately before UI changes; production UI is not modified in this tooling-only change.
+- All workflow external actions use reviewed complete commit SHAs, independently verified action.yml node24 or composite dependency. New action versions require source/dependency review. Existing approved published deck maker code is unchanged. Existing publication and learning records are not re-created.
