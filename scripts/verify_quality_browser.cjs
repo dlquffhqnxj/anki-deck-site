@@ -127,6 +127,7 @@ const {chromium}=require('playwright');
  require('node:child_process').execFileSync(process.execPath,[path.join(__dirname,'qa-v24-browser.cjs'),path.join(out,'jlpt-v24-report.json')],{stdio:'inherit'});
  require('node:child_process').execFileSync(process.execPath,[path.join(__dirname,'qa-v25-browser.cjs'),path.join(out,'jlpt-v25-report.json')],{stdio:'inherit'})
  require('node:child_process').execFileSync(process.execPath,[path.join(__dirname,'qa-v26-browser.cjs'),path.join(out,'jlpt-v26-report.json')],{stdio:'inherit'});
+ require('node:child_process').execFileSync(process.execPath,[path.join(__dirname,'qa-v27-browser.cjs'),path.join(out,'jlpt-v27-report.json')],{stdio:'inherit'});
 })().catch(e=>{console.error(e);process.exitCode=1;});
 
 

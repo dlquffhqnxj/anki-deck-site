@@ -111,6 +111,11 @@ def validate():
         allowed.add('jlpt/' + name)
     parser = Page(); parser.directory = v24; parser.feed((v24 / 'index-v26.html').read_text())
     subprocess.run(['node', str(SITE / 'scripts' / 'qa-v26.cjs')], check=True)
+    for name in ['index-v27.html','study-v27.js','style-v27.css']:
+        allowed.add('jlpt/' + name)
+        assert (v24 / name).is_file(), name
+    parser = Page(); parser.directory = v24; parser.feed((v24 / 'index-v27.html').read_text())
+    subprocess.run(['node', str(SITE / 'scripts' / 'qa-v27.cjs')], check=True)
     for f in DAILY.rglob('*'):
         if f.is_file() and (f.relative_to(DAILY).as_posix() not in allowed or EMBEDDED.search(f.read_bytes())):
             raise ValueError('Unexpected public file or embedded download: ' + str(f))
