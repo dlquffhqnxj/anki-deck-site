@@ -84,6 +84,38 @@ const {chromium}=require('playwright');
    results.push({sample:'maker-master-audit-'+width,offline:true,widths:[{width,overflow}],sheet_selection:'PASS',card_quality:'PASS'});
    await context.close();
   }
+
+  // Professional models and local media rendering in disposable offline Chromium.
+  for (const width of [375,1440]) {
+   const context=await browser.newContext({offline:true,viewport:{width,height:1000}}),page=await context.newPage(),errors=[];
+   page.on('pageerror',e=>errors.push(e.message));
+   await page.goto(pathToFileURL(path.resolve(__dirname,'../deck-maker/index.html')).href);
+   await page.locator('[data-view="work"]').first().click();
+   await page.locator('[data-model-family][value="subject"]').evaluate(e=>e.click());
+   assert.equal(await page.locator('#model option').count(),7);
+   await page.locator('#model').selectOption('toeic-vocab');
+   const tsv='NoteID\tPrompt\tPartOfSpeech\tAnswer\tExample\tTranslation\tTOEICUsage\tMemoryHint\tSource\tImage\tAudio\tAudioOrigin\nTEST-1\tallocate\tverb\t배정하다\tWe allocate funds.\t자금을 배정한다.\tallocate funds\t자원을 배분한다\tSynthetic test\tfixture.png\tfixture.wav\tSilent fixture';
+   await page.locator('#source-file').setInputFiles({name:'synthetic.tsv',mimeType:'text/tab-separated-values',buffer:Buffer.from(tsv)});
+   await page.locator('#media-file').setInputFiles([
+    {name:'fixture.png',mimeType:'image/png',buffer:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR4nGP8//8/AwMDEwMDAwMDAwAkBgMB/DXemwAAAABJRU5ErkJggg==','base64')},
+    {name:'fixture.wav',mimeType:'audio/wav',buffer:Buffer.from('524946462600000057415645666d74201000000001000100401f0000803e00000200100064617461020000000000','hex')}
+   ]);
+   await page.waitForFunction(()=>document.querySelector('#media-status').textContent.includes('2개')&&!document.querySelector('#card-quality-center').hidden&&document.querySelector('#card-quality-summary').textContent.includes('1노트'));
+   await page.locator('#step-preview').click();
+   await page.locator('#card-turn').waitFor({state:'visible'});
+   assert.equal(await page.locator('#card-mount img').count(),0);
+   await page.locator('#card-turn').click();
+   const image=page.locator('#card-mount img'), audio=page.locator('#card-mount audio');
+   await image.waitFor({state:'visible'});await audio.waitFor({state:'visible'});
+   await image.evaluate(el=>el.decode());
+   assert.equal(await image.evaluate(el=>el.naturalWidth),2);
+   assert.match(await audio.getAttribute('src'),/^data:audio\/wav;base64,/);
+   assert.deepEqual(errors,[]);
+   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);
+   assert.equal(overflow,false,'Professional model horizontal overflow '+width);
+   results.push({sample:'maker-subject-media-'+width,offline:true,widths:[{width,overflow}],image_decode:'PASS',audio_element:'PASS'});
+   await context.close();
+  }
  }finally{await browser.close();}
  const coreFindings=results.flatMap(r=>(r.layout||[]).flatMap(x=>x.core_targets_below_44px||[]));
  const findings=results.flatMap(r=>(r.layout||r.widths||[]).filter(x=>x.overflow));
