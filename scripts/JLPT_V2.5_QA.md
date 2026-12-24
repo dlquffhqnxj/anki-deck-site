@@ -20,3 +20,11 @@
 - Original publish job cancelled by concurrent Deck Maker merge 21c2f2e303f956998d9a6e1ed6eb1a29c962a6f3; use the newer combined-head publish result, never revert unrelated Deck Maker work.
 - Additional rollback/restore test seeds prior date, actual revision-specific mock sessions, retry and flags, daily grammar and fixed grammar course; final status is recorded after the next GitHub run.
 - Bridge actual three source APKG collection-copy tests: each modified one note and matched remaining 719, skipped 1, SHA256 unchanged; duplicate GUID registry rejected.
+
+## Extended browser evidence
+- Code/first QA commit: 606d377a89bbdc050289d72f2b8907f6397383f8. Extended regression commit: c8ef52b811ba961b09a550d7f9c27b094200ac5f.
+- Run: https://github.com/dlquffhqnxj/anki-deck-site/actions/runs/51485981635 — quality job 159109836149 succeeded.
+- V2.4 and V2.5 both PASS: prior date restore; retry/mark; separate R1/R2 mock sessions; 30-question daily grammar record; 20-question fixed grammar record; original and revision-specific backup restore; viewport overflow 0 at 375/768/1440px.
+- V2.5 additionally passed cumulative scope/level filters; synthetic local index search; imported bridge restore; R1 route. Cumulative analysis observed 120ms and 1 edition request with the test profile (two studied dates, existing revision cached). These are test-environment observations, not a speedup or device forecast. Whole tests 5,003ms (V2.4) and 6,081ms (V2.5) are not page-load times.
+- Publish job 159110420333: PASS. Actual deployed public page https://dlquffhqnxj.github.io/anki-deck-site/daily/jlpt/index-v25.html?date=2026-12-24 checked in live browser: 12/24 R2, V2.5 metadata and heading, cumulative analysis, 3,100 expression search and Anki bridge controls visible.
+- Keep V2.5 opt-in REVIEW: no real user data, physical devices or offline browser verification. Existing route preserved.
