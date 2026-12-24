@@ -59,6 +59,31 @@ const {chromium}=require('playwright');
    const widths=[];for(const width of [375,768,1440]){await page.setViewportSize({width,height:1000});widths.push({width,overflow:await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)});}
    assert.deepEqual(errors,[]);results.push({sample:name,offline:true,widths});await context.close();
   }
+  // New maker UI: real XLSX loading and a selected source sheet, on disposable browser state.
+  for (const width of [375,1440]) {
+   const context=await browser.newContext({offline:true,viewport:{width,height:1000}}),page=await context.newPage(),errors=[];
+   page.on('pageerror',e=>errors.push(e.message));
+   await page.goto(pathToFileURL(path.resolve(__dirname,'../deck-maker/index.html')).href);
+   await page.locator('[data-view="work"]').first().click();
+   await page.locator('[data-model-family][value="studio"]').evaluate(e=>e.click());
+   await page.locator('#model').selectOption('recall');
+   const data=await page.evaluate(async()=>{
+    const w=new ExcelJS.Workbook();
+    const a=w.addWorksheet('NOTES');a.getCell('A2').value='Synthetic heading';a.getRow(6).values=['NoteID','Level','Prompt','Answer','Explanation','Source'];a.addRow(['test-a','N3','First question','First response','Explanation','Synthetic source']);
+    const b=w.addWorksheet('TYPING_NOTES');b.addRow(['NoteID','Level','Prompt','Answer','Explanation','Source']);b.addRow(['test-b','N3','Second question','Second response','Explanation','Synthetic source']);
+    return Array.from(new Uint8Array(await w.xlsx.writeBuffer()));
+   });
+   await page.locator('#source-file').setInputFiles({name:'synthetic.xlsx',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',buffer:Buffer.from(data)});
+   await page.locator('#master-sheets li').first().waitFor();
+   assert.equal(await page.locator('#master-sheet option').count(),3);
+   await page.locator('#master-sheet').selectOption('TYPING_NOTES');
+   await page.waitForFunction(()=>!document.querySelector('#card-quality-center').hidden && document.querySelector('#card-quality-summary').textContent.includes('1노트'));
+   assert.deepEqual(errors,[]);
+   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);
+   assert.equal(overflow,false,'Maker MASTER audit horizontal overflow '+width);
+   results.push({sample:'maker-master-audit-'+width,offline:true,widths:[{width,overflow}],sheet_selection:'PASS',card_quality:'PASS'});
+   await context.close();
+  }
  }finally{await browser.close();}
  const coreFindings=results.flatMap(r=>(r.layout||[]).flatMap(x=>x.core_targets_below_44px||[]));
  const findings=results.flatMap(r=>(r.layout||r.widths||[]).filter(x=>x.overflow));
