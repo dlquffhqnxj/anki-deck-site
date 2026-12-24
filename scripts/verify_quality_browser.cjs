@@ -67,5 +67,6 @@ const {chromium}=require('playwright');
  assert.equal(findings.length,0,'Responsive overflow');
  assert.equal(coreFindings.length,0,'Primary study touch targets below 44px: '+JSON.stringify(coreFindings.slice(0,10)));
  require('node:child_process').execFileSync(process.execPath,[path.join(__dirname,'qa-v24-browser.cjs'),path.join(out,'jlpt-v24-report.json')],{stdio:'inherit'});
+ require('node:child_process').execFileSync(process.execPath,[path.join(__dirname,'qa-v25-browser.cjs'),path.join(out,'jlpt-v25-report.json')],{stdio:'inherit'})
 })().catch(e=>{console.error(e);process.exitCode=1;});
 
