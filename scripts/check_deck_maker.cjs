@@ -526,6 +526,9 @@ test("local image/audio validation, package roundtrip and update preserve identi
   const ids=x=>JSON.parse(x.files["manifest.json"]).identities.map(({id,nid,guid,cards})=>({id,nid,guid,cards}));
   assert.deepEqual(ids(first),ids(next));
   assert.equal(next.result.media.length,2);
+  const sameNameDifferentBytes=await b.inspect({...args,job:{...sample.job,mode:"update",version:"1.0.0-RC2"},priorBytes:first.archive,mediaFiles:[{name:"fixture.png",data:Buffer.concat([png,Buffer.from([0])])}]});
+  assert.ok(sameNameDifferentBytes.errors>0);
+  assert.match(sameNameDifferentBytes.issues.find(i=>i.code==="MEDIA").message,/동일 파일명/);
   for(const mediaFiles of [[],[{name:"fixture.png",data:wav},{name:"fixture.wav",data:wav}], [...args.mediaFiles,{name:"orphan.png",data:png}], [...args.mediaFiles,{name:"fixture.png",data:png}]]){
    const inspect=await b.inspect({...args,mediaFiles});assert.ok(inspect.errors>0);
   }
