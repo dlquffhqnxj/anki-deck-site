@@ -29,6 +29,11 @@ def stage(root, dest, report):
         raise ValueError("staging destination must be new and outside checkout")
     tracked=subprocess.check_output(["git","ls-files","-z"],cwd=root).decode().split("\0")
     paths={x for x in tracked if x and allowed(x)}
+    approved=json.loads((root/"scripts/pages-paths.json").read_text())["approved_paths"]
+    if len(approved)!=len(set(approved)) or any(not allowed(x) for x in approved):
+        raise ValueError("invalid exact public path allowlist")
+    if paths!=set(approved):
+        raise ValueError("review exact public path additions/removals: "+", ".join(sorted(paths^set(approved))))
     # Reject unexpected tracked files inside a public content root rather than silently dropping.
     excluded={x for x in tracked if x and not allowed(x)}
     unexpected={x for x in excluded if PurePosixPath(x).parts[0] in ROOTS and x!="munkyeol/stage-dictionaries.py"}
