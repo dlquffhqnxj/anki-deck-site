@@ -298,5 +298,16 @@
     "questions": 300,
     "release": null,
     "webOnly": true
+  },
+  {
+    "id": "2026-12-24",
+    "date": "2026-12-24",
+    "version": "v1.6.0",
+    "revision": "r1",
+    "file": "editions/2026-12-24-r1.json",
+    "sha256": "fdec54a3d004315a87d640f314d43c5c37ca3e44fa86536e08eef26c5a2b5440",
+    "questions": 300,
+    "release": null,
+    "webOnly": true
   }
 ]
